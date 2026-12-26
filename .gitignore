@@ -1,0 +1,8 @@
+.vscode/sftp.json
+.DS_Store
+.env
+.env.*
+_reference/
+*.zip
+*.log
+temp/

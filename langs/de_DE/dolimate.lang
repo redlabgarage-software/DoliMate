@@ -1,0 +1,398 @@
+# Translation file
+CHARSET=UTF-8
+
+#
+# Generic
+#
+
+# Module label 'ModuleDolimateName'
+ModuleDolimateName = DoliMate
+# Module description 'ModuleDolimateDesc'
+ModuleDolimateDesc = Natives KI-Assistentenmodul für Dolibarr ERP
+
+#
+# Admin page
+#
+DolimateSetup = DoliMate-Einrichtung
+Settings = Einstellungen
+DolimateSetupPage = Konfigurieren Sie den KI-Anbieter, den API-Schlüssel und das von DoliMate verwendete Modell.
+DolimateAIProvider = KI-Anbieter
+DolimateAIProviderTooltip = Wählen Sie den KI-Anbieter für den Chat und die Dokumentenverarbeitung aus.
+DolimateProviderGemini = Google Gemini
+DolimateProviderOpenAI = OpenAI
+DolimateAIApiKey = API-Schlüssel
+DolimateAIApiKeyTooltip = API-Schlüssel für den ausgewählten Anbieter. Wird verschlüsselt in der Dolibarr-Datenbank gespeichert und niemals im Klartext angezeigt.
+DolimateAIApiKeyPlaceholderSaved = Neuen API-Schlüssel eingeben, um den gespeicherten zu ersetzen
+DolimateAIApiKeyPlaceholderEmpty = API-Schlüssel eingeben
+DolimateAIApiKeyConfigured = Ein API-Schlüssel ist derzeit gespeichert. Leer lassen, um den vorhandenen Schlüssel beizubehalten.
+DolimateAIApiKeyNotConfigured = Es ist noch kein API-Schlüssel konfiguriert.
+DolimateAIModel = Modellname
+DolimateAIModelTooltip = Modellkennung für den ausgewählten Anbieter (z. B. gemini-2.5-flash oder gpt-4o-mini).
+DolimateTestConnection = Verbindung testen
+DolimateTestConnectionSuccess = Verbindung zu %s erfolgreich hergestellt (Modell: %s).
+DolimateTestConnectionError = Verbindung zu %s fehlgeschlagen (HTTP %s): %s
+DolimateErrorApiKeyMissing = Bitte speichern Sie einen API-Schlüssel, bevor Sie die Verbindung testen.
+DolimateErrorApiKeyMissingForModels = Bitte geben Sie einen API-Schlüssel ein oder speichern Sie ihn, um verfügbare Modelle zu laden.
+DolimateErrorCurlMissing = Die PHP-Erweiterung cURL ist auf diesem Server nicht verfügbar.
+DolimateErrorUnknown = Unbekannter Fehler
+DolimateRefreshModels = Modelle aktualisieren
+DolimateModelsLoading = Modelle werden geladen...
+DolimateModelsLoaded = %s Modelle geladen.
+DolimateModelsEmpty = Vom Anbieter wurden keine kompatiblen Modelle zurückgegeben.
+DolimateModelsFetchError = Modelle konnten nicht geladen werden (HTTP %s): %s
+DolimateTagAiRecords = Von KI erstellte Finanzbelege kennzeichnen
+DolimateTagAiRecordsTooltip = Wenn aktiviert, werden von DoliMate erstellte Lieferanten- und Kundenrechnungen mit dem Zusatzfeld „Erstellt von DoliMate KI“ gekennzeichnet. Beim Deaktivieren wird das Feld ausgeblendet, ohne vorhandene Daten zu löschen.
+DolimateTagAiRecordsHelp = Kennzeichnet von KI erstellte Lieferanten- und Kundenrechnungen mit dem Zusatzfeld dolimate_ai. Beim Deaktivieren wird das Feld ausgeblendet, ohne bestehende Werte zu löschen.
+DolimateSupplierInvoiceAccounting = Direkte Kontierung auf Lieferantenrechnungen
+DolimateSupplierInvoiceAccountingTooltip = Wenn aktiviert, wird auf Lieferantenrechnungen im Status Entwurf oder Freigegeben eine direkte Sachkontenauswahl für Benutzer mit Kontierungsberechtigung angezeigt.
+DolimateSupplierInvoiceAccountingHelp = Ermöglicht die direkte Kontierung auf Lieferantenrechnungen im Status Entwurf und Freigegeben vor der Übertragung ins Hauptbuch.
+DolimateFloatingWidget = Globale schwebende Assistenten-Seitenleiste
+DolimateFloatingWidgetTooltip = Wenn aktiviert, wird unten rechts auf Dolibarr-Seiten eine schwebende DoliMate-Schaltfläche angezeigt, über die eine einklappbare, seitenbewusste Assistenten-Seitenleiste geöffnet werden kann.
+DolimateFloatingWidgetHelp = Zeigt auf Dolibarr-Seiten eine schwebende Schaltfläche und eine ausfahrbare DoliMate-Chat-Seitenleiste für Benutzer mit Chat-Berechtigung an.
+DolimateErrorExtraFieldInit = Zusatzfeld dolimate_ai konnte für %s nicht registriert werden: %s
+DolimateSetupGuideTitle = Schnellstart & Leitfaden für API-Schlüssel
+DolimateSetupGuideIntro = DoliMate nutzt das „Bring Your Own API Key“-Modell (BYOK) — es fällt keine monatliche Abonnementgebühr für DoliMate an. Sie zahlen lediglich direkt an Ihren gewählten KI-Anbieter entsprechend Ihrer tatsächlichen API-Nutzung.
+DolimateSetupGuideStepGeminiTitle = Google-Gemini-API-Schlüssel erhalten (empfohlen)
+DolimateSetupGuideStepGeminiDesc = Öffnen Sie %s, melden Sie sich mit Ihrem Google-Konto an und klicken Sie auf „Create API key“. Google AI Studio bietet ein kostenloses Kontingent zum Einstieg sowie günstige nutzungsbasierte Abrechnung — ohne monatliche Gebühren für DoliMate.
+DolimateSetupGuideStepOpenAITitle = Oder einen OpenAI-API-Schlüssel erhalten
+DolimateSetupGuideStepOpenAIDesc = Öffnen Sie %s, melden Sie sich in Ihrem OpenAI-Platform-Konto an und erstellen Sie einen neuen geheimen Schlüssel (erfordert API-Guthaben in Ihrem OpenAI-Konto).
+DolimateSetupGuideStepActivateTitle = Konfigurieren, testen und für Benutzer freischalten
+DolimateSetupGuideStepActivateSave = Fügen Sie Ihren API-Schlüssel unten ein, klicken Sie auf „%s“, klicken Sie auf „%s“, um verfügbare Modelle zu laden (speichern Sie anschließend Ihr bevorzugtes Modell), und klicken Sie auf „%s“, um die Verbindung zu prüfen.
+DolimateSetupGuideStepActivatePerms = Erteilen Sie internen Benutzern die Berechtigung „%s“ unter Benutzer & Gruppen -> Berechtigungen.
+DolimateSetupGuideStepActivatePwa = Optional: Öffnen Sie den DoliMate-Chat auf Ihrem Smartphone und wählen Sie „Zum Startbildschirm hinzufügen“, um die mobile PWA mit direkter Kamera-Belegerfassung und Spracheingabe zu installieren.
+
+#
+# ExtraFields
+#
+DoliMateCreatedByAI = Erstellt von DoliMate KI
+DoliMateCreatedByAITooltip = Zeigt an, dass dieser Finanzbeleg vom DoliMate-KI-Assistenten erstellt wurde.
+
+#
+# Supplier invoice accounting binding
+#
+DolimateAccountingPanelTitle = Kontierung
+DolimateAccountingStatusBooked = Im Hauptbuch gebucht
+DolimateAccountingStatusAllBound = Kontiert: %s / %s
+DolimateAccountingStatusPartialBound = Kontiert: %s / %s
+DolimateAccountingBookedNotice = Diese Lieferantenrechnung wurde bereits ins Hauptbuch übertragen. Die Kontierungen sind schreibgeschützt gesperrt.
+DolimateAccountingBulkLabel = Konto auf alle Positionen anwenden:
+DolimateAccountingApplyAll = Auf alle Positionen anwenden
+DolimateAccountingColLine = Beschreibung / Produkt
+DolimateAccountingColAmountHT = Betrag (netto)
+DolimateAccountingColVatRate = MwSt.
+DolimateAccountingColAccount = Sachkonto
+DolimateAccountingNotBound = Nicht kontiert
+DolimateAccountingInactiveAccountNote = Derzeit zugewiesen (inaktiv): %s
+DolimateAccountingNoLines = Diese Rechnung enthält keine Positionen.
+DolimateAccountingSaveButton = Kontierung speichern
+DolimateAccountingSaveSuccess = Kontierungen gespeichert.
+DolimateAccountingSaveError = Kontierungen konnten nicht gespeichert werden.
+DolimateAccountingErrorNoPermission = Sie haben keine Berechtigung zur Kontierung.
+DolimateAccountingErrorNotValidated = Die Kontierung kann bei diesem Status der Lieferantenrechnung nicht geändert werden.
+DolimateAccountingErrorAlreadyBooked = Diese Lieferantenrechnung ist bereits im Hauptbuch gebucht und kann nicht mehr geändert werden.
+DolimateAccountingErrorNoLinesSubmitted = Es wurden keine Rechnungspositionen übermittelt.
+DolimateAccountingErrorInvalidLine = Eine oder mehrere übermittelte Positionen gehören nicht zu dieser Lieferantenrechnung.
+DolimateAccountingErrorInvalidAccount = Ein oder mehrere ausgewählte Sachkonten existieren nicht oder sind inaktiv.
+
+#
+# AI Service
+#
+DolimateAIErrorNotConfigured = Der KI-API-Schlüssel ist nicht konfiguriert. Bitte konfigurieren Sie DoliMate in den Moduleinstellungen.
+DolimateAIErrorUnsupportedProvider = Nicht unterstützter KI-Anbieter konfiguriert: %s
+DolimateAIErrorEmptyMessages = Eine leere Unterhaltung kann nicht an den KI-Anbieter gesendet werden.
+DolimateAIErrorUnsupportedAttachment = Nicht unterstützter Dateianhangstyp: %s. Zulässige Typen sind Bilder (JPG, PNG, WebP), PDF und Audio.
+DolimateAIErrorInvalidAttachmentData = Ungültige oder leere Base64-Daten im Dateianhang.
+DolimateAIErrorCurlInit = HTTP-Client (cURL) konnte nicht initialisiert werden.
+DolimateAIErrorNetwork = Netzwerkfehler bei der Verbindung zu %s: %s
+DolimateAIErrorTimeout = Zeitüberschreitung bei der Anfrage an %s. Bitte versuchen Sie es erneut.
+DolimateAIErrorTimeoutRetriesExhausted = %s konnte nach mehreren automatischen Versuchen aufgrund einer vorübergehenden Zeitüberschreitung nicht erreicht werden. Bitte versuchen Sie es in einem Moment erneut.
+DolimateAIErrorTransientExhausted = %s verzeichnet derzeit eine hohe Auslastung oder eine kurze Störung (HTTP %s). Automatische Wiederholungen sind fehlgeschlagen; bitte versuchen Sie es in einem Moment erneut.
+DolimateAIErrorHttp = API-Anfrage an %s fehlgeschlagen (HTTP %s): %s
+DolimateAIErrorInvalidResponse = Ungültige oder nicht lesbare Antwort von %s erhalten.
+DolimateAIErrorBlocked = Die KI-Antwort von %s wurde blockiert (Grund: %s).
+DolimateAIErrorJsonEncode = Anfrage-Nutzdaten konnten nicht als JSON kodiert werden.
+
+#
+# Permissions
+#
+DolimatePermChatRead = DoliMate-KI-Chat verwenden
+
+#
+# Left sidebar menu
+#
+DolimateMenuChat = Chat
+DolimateMenuHistory = Chat-Verlauf
+DolimateMenuSettings = Einstellungen
+
+#
+# Chat interface
+#
+DolimateChatTitle = DoliMate-KI-Assistent
+DolimateChatNewChat = Neuer Chat
+DolimateChatNewChatTooltip = Neue Unterhaltung starten
+DolimateChatClearChat = Chat löschen
+DolimateChatClearChatTooltip = Diese Unterhaltung löschen
+DolimateChatClearConfirm = Möchten Sie diese Unterhaltung wirklich löschen? Dies kann nicht rückgängig gemacht werden.
+DolimateChatConversationNotFound = Die angeforderte Unterhaltung wurde nicht gefunden. Ein neuer Chat wird gestartet.
+DolimateChatLoadingHistory = Chat-Verlauf wird geladen...
+DolimateChatWelcomeTitle = Wie kann ich Ihnen heute helfen?
+DolimateChatWelcomeDesc = Stellen Sie eine Frage, nehmen Sie eine Sprachnachricht auf oder hängen Sie Belege und Dokumente (Bilder, PDF oder Audio) an, um zu beginnen.
+DolimateChatSenderUser = Sie
+DolimateChatThinking = Denkt nach...
+DolimateChatPlaceholder = Nachricht eingeben...
+DolimateChatSend = Senden
+DolimateChatAttachFile = Dateien anhängen (Bilder, PDF, Audio)
+DolimateChatTakePhoto = Foto aufnehmen
+DolimateChatTakePhotoTooltip = Foto mit der Kamera aufnehmen
+DolimatePwaNavLabel = DoliMate-Schnellnavigation
+DolimatePwaHistory = Verlauf
+DolimatePwaHistoryTooltip = Chat-Verlauf öffnen
+DolimatePwaFullDolibarr = Vollständiges Dolibarr
+DolimatePwaFullDolibarrTooltip = In der vollständigen Dolibarr-Oberfläche öffnen
+DolimatePwaBackToChat = Chat
+DolimatePwaBackToChatTooltip = Zurück zum Chat
+DolimateChatRemoveAttachment = Anhang entfernen
+DolimateChatPreviewAttachment = Anhangsvorschau
+DolimateChatPreviewAudio = Audioanhang abspielen
+DolimateChatClosePreview = Schließen
+DolimateChatOpenInNewTab = In neuem Tab öffnen
+DolimateChatQualityLabel = Bildqualität
+DolimateChatQualityTooltip = Wählen Sie, wie angehängte Bilder vor dem Hochladen komprimiert werden
+DolimateChatQualityReceipt = Beleg / Dokument (~250 KB)
+DolimateChatQualityHigh = Hohe Qualität (max. 2 MB)
+DolimateChatCompressing = Bilder werden komprimiert...
+DolimateChatRecordVoice = Sprachnachricht aufnehmen
+DolimateChatRecording = Aufnahme läuft...
+DolimateChatStopRecording = Stopp
+DolimateChatCancelRecording = Abbrechen
+DolimateChatInputHint = Enter zum Senden, Umschalt+Enter für Zeilenumbruch. Dateien per Drag & Drop oder Einfügen hinzufügen (Bilder, PDF, Audio; max. 10 MB pro Datei).
+DolimateChatDismissError = Fehler schließen
+DolimateChatOpenSetup = DoliMate-Einrichtung öffnen
+DolimateChatErrorModuleDisabled = Das DoliMate-Modul ist nicht aktiviert.
+DolimateChatErrorMethodNotAllowed = Methode nicht zulässig.
+DolimateChatErrorInvalidToken = Ungültiges oder abgelaufenes Sicherheitstoken. Bitte laden Sie die Seite neu und versuchen Sie es erneut.
+DolimateChatErrorInvalidAction = Ungültige Chat-Aktion angefordert.
+DolimateChatErrorEmptyMessage = Bitte geben Sie eine Nachricht ein oder hängen Sie eine Datei an, bevor Sie senden.
+DolimateChatErrorInvalidFileType = Nicht unterstützter Dateityp. Zulässige Typen sind Bilder (JPG, PNG, WebP), PDF und Audio.
+DolimateChatErrorFileEmpty = Die ausgewählte Datei ist leer.
+DolimateChatErrorFileTooLarge = Die ausgewählte Datei überschreitet die maximal zulässige Größe (%s).
+DolimateChatErrorTooManyFiles = Sie können maximal %s Dateien pro Nachricht anhängen.
+DolimateChatErrorTotalSizeTooLarge = Die Gesamtgröße der Anhänge überschreitet das zulässige Maximum (%s).
+DolimateChatErrorCompressionFailed = Bild „%s“ konnte nicht komprimiert werden. Bitte versuchen Sie ein anderes Bild.
+DolimateChatErrorMicUnsupported = Sprachaufnahmen werden in diesem Browser nicht unterstützt oder erfordern eine sichere HTTPS-Verbindung.
+DolimateChatErrorMicPermissionDenied = Der Mikrofonzugriff wurde verweigert. Bitte erlauben Sie den Mikrofonzugriff in Ihren Browsereinstellungen.
+DolimateChatErrorMicNotFound = Auf diesem Gerät wurde kein Mikrofon gefunden.
+DolimateChatErrorMicStartFailed = Sprachaufnahme konnte nicht gestartet werden. Bitte überprüfen Sie Ihr Mikrofon und versuchen Sie es erneut.
+DolimateChatErrorMicEmpty = Die aufgenommene Sprachnachricht war leer. Bitte versuchen Sie es erneut.
+DolimateChatErrorUploadFailed = Hochladen der angehängten Datei fehlgeschlagen. Bitte versuchen Sie es erneut.
+DolimateChatErrorEmptyReply = Der KI-Anbieter hat eine leere Antwort zurückgegeben.
+DolimateChatErrorNetwork = Der Server konnte nicht erreicht werden. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.
+DolimateChatErrorOffline = Sie scheinen offline zu sein. Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.
+DolimateChatErrorTimeout = Zeitüberschreitung des Servers bei der Verarbeitung Ihrer Anfrage. Bitte versuchen Sie es erneut.
+DolimateChatErrorServer = Auf dem Server ist ein Fehler aufgetreten (HTTP %s). Bitte versuchen Sie es erneut.
+DolimateChatErrorInvalidResponse = Ungültige Antwort vom Server erhalten. Bitte versuchen Sie es erneut.
+DolimateChatErrorUnexpected = Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.
+DolimateChatErrorHistoryLoad = Chat-Verlauf konnte nicht geladen werden. Bitte versuchen Sie es erneut.
+DolimateChatErrorHistorySave = Unterhaltung konnte nicht in der Datenbank gespeichert werden.
+DolimateChatErrorHistorySaveDetail = Unterhaltung konnte nicht in der Datenbank gespeichert werden (%s).
+DolimateChatErrorClearFailed = Chat-Verlauf konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.
+DolimateChatErrorMaxToolIterations = Der KI-Assistent hat die maximale Anzahl an Werkzeugschritten erreicht, ohne eine Antwort abzuschließen. Bitte versuchen Sie es erneut.
+
+#
+# Floating side panel & page context
+#
+DolimateDrawerTitle = DoliMate
+DolimateDrawerOpenTooltip = DoliMate-KI-Assistenten öffnen
+DolimateDrawerCloseTooltip = DoliMate-Seitenleiste schließen
+DolimateDrawerOpenFullScreen = Im Vollbild öffnen
+DolimateDrawerClose = Schließen
+DolimateDrawerIframeTitle = DoliMate-KI-Assistent
+DolimateContextDetach = Seitenkontext lösen
+DolimateContextCurrentPage = Aktuelle Seite
+DolimateContextElementInvoiceSupplier = Lieferantenrechnung
+DolimateContextElementCustomerInvoice = Kundenrechnung
+DolimateContextElementThirdparty = Geschäftspartner
+DolimateContextElementProposal = Angebot
+DolimateContextElementOrder = Kundenauftrag
+DolimateContextElementSupplierOrder = Lieferantenbestellung
+DolimateContextElementProduct = Produkt / Dienstleistung
+DolimateContextElementProject = Projekt
+DolimateContextElementContact = Kontakt
+DolimateContextElementContract = Vertrag
+DolimateContextElementExpenseReport = Spesenabrechnung
+DolimateContextElementBankAccount = Bankkonto
+DolimateContextElementAccounting = Buchhaltung
+DolimateContextElementTicket = Ticket
+DolimateContextListSuffix = (Liste)
+DolimateContextGenericList = Listenansicht
+DolimateContextListInvoiceSupplier = Lieferantenrechnungen (Liste)
+DolimateContextListCustomerInvoice = Kundenrechnungen (Liste)
+DolimateContextListThirdparty = Geschäftspartner (Liste)
+DolimateContextListProposal = Angebote (Liste)
+DolimateContextListOrder = Kundenaufträge (Liste)
+DolimateContextListSupplierOrder = Lieferantenbestellungen (Liste)
+DolimateContextListProduct = Produkte / Dienstleistungen (Liste)
+DolimateContextListProject = Projekte (Liste)
+DolimateContextListContact = Kontakte (Liste)
+DolimateContextListContract = Verträge (Liste)
+DolimateContextListExpenseReport = Spesenabrechnungen (Liste)
+DolimateContextListBankAccount = Bankkonten (Liste)
+DolimateContextListAccounting = Buchhaltung (Liste)
+DolimateContextListTicket = Tickets (Liste)
+
+#
+# Chat history page
+#
+DolimateHistoryTitle = Chat-Verlauf
+DolimateHistoryColTitle = Unterhaltung
+DolimateHistoryColDate = Letzte Aktivität
+DolimateHistoryColMessages = Nachrichten
+DolimateHistoryColActions = Aktionen
+DolimateHistoryOpen = Öffnen
+DolimateHistoryDelete = Löschen
+DolimateHistoryDeleteTitle = Unterhaltung löschen
+DolimateHistoryDeleteConfirm = Möchten Sie diese Unterhaltung und alle darin enthaltenen Nachrichten wirklich löschen? Dies kann nicht rückgängig gemacht werden.
+DolimateHistoryDeleteSuccess = Unterhaltung gelöscht.
+DolimateHistoryDeleteError = Unterhaltung konnte nicht gelöscht werden.
+DolimateHistoryEmpty = Noch keine vorherigen Unterhaltungen vorhanden.
+DolimateHistoryStartChat = Neuen Chat starten
+DolimateHistoryUntitledConversation = Unbenannte Unterhaltung
+DolimateHistoryLoadError = Unterhaltungsverlauf konnte nicht geladen werden.
+
+#
+# ERP Tools
+#
+DolimateToolErrorUnknownTool = Unbekanntes ERP-Werkzeug angefordert: %s
+DolimateToolErrorMissingParam = Fehlender oder ungültiger Pflichtparameter: %s
+DolimateToolErrorInvalidParam = Ungültiger Wert für Parameter: %s
+DolimateToolErrorModuleDisabled = Erforderliches Dolibarr-Modul ist nicht aktiviert: %s
+DolimateToolErrorNoPermissionThirdpartyRead = Sie haben keine Berechtigung, Geschäftspartner anzuzeigen.
+DolimateToolErrorNoPermissionThirdpartyCreate = Sie haben keine Berechtigung, Geschäftspartner anzulegen.
+DolimateToolErrorNoPermissionThirdpartyEdit = Sie haben keine Berechtigung, Geschäftspartner zu bearbeiten.
+DolimateToolErrorNoPermissionSupplierInvoiceCreate = Sie haben keine Berechtigung, Lieferantenrechnungen zu erstellen.
+DolimateToolErrorNoPermissionSupplierInvoiceEdit = Sie haben keine Berechtigung, Lieferantenrechnungen zu bearbeiten.
+DolimateToolErrorNoPermissionProductRead = Sie haben keine Berechtigung, Produkte oder Dienstleistungen anzuzeigen.
+DolimateToolErrorNoPermissionCustomerInvoiceRead = Sie haben keine Berechtigung, Kundenrechnungen anzuzeigen.
+DolimateToolErrorNoPermissionSupplierInvoiceRead = Sie haben keine Berechtigung, Lieferantenrechnungen anzuzeigen.
+DolimateToolErrorNoPermissionSupplierInvoiceValidate = Sie haben keine Berechtigung, Lieferantenrechnungen freizugeben.
+DolimateToolErrorNoPermissionProposalRead = Sie haben keine Berechtigung, Angebote anzuzeigen.
+DolimateToolErrorNoPermissionProposalCreate = Sie haben keine Berechtigung, Angebote zu erstellen.
+DolimateToolErrorNoPermissionProposalEdit = Sie haben keine Berechtigung, Angebote zu bearbeiten.
+DolimateToolErrorNoPermissionProposalValidate = Sie haben keine Berechtigung, Angebote freizugeben.
+DolimateToolErrorNoPermissionCustomerInvoiceCreate = Sie haben keine Berechtigung, Kundenrechnungen zu erstellen.
+DolimateToolErrorNoPermissionCustomerInvoiceEdit = Sie haben keine Berechtigung, Kundenrechnungen zu bearbeiten.
+DolimateToolErrorNoPermissionCustomerInvoiceValidate = Sie haben keine Berechtigung, Kundenrechnungen freizugeben.
+DolimateToolErrorDbQuery = Datenbankabfrage fehlgeschlagen: %s
+DolimateToolErrorThirdpartyNotFound = Geschäftspartner mit ID %s wurde nicht gefunden.
+DolimateToolErrorSupplierInvoiceNotFound = Lieferantenrechnung mit ID %s wurde nicht gefunden.
+DolimateToolErrorSupplierInvoiceRefNotFound = Lieferantenrechnung „%s“ wurde nicht gefunden.
+DolimateToolErrorCustomerInvoiceNotFound = Kundenrechnung „%s“ wurde nicht gefunden.
+DolimateToolErrorProposalNotFound = Angebot „%s“ wurde nicht gefunden.
+DolimateToolErrorSupplierInvoiceNotDraft = Nur Lieferantenrechnungen im Status Entwurf können bearbeitet oder freigegeben werden.
+DolimateToolErrorSupplierInvoiceNoLines = Eine Lieferantenrechnung ohne Positionen kann nicht freigegeben werden.
+DolimateToolErrorSupplierInvoiceValidateFailed = Lieferantenrechnung konnte nicht freigegeben werden: %s
+DolimateToolErrorSupplierInvoiceInvalidLine = Die angegebene Positions-ID gehört nicht zu dieser Lieferantenrechnung.
+DolimateToolErrorSupplierInvoiceLineUpdateFailed = Position der Lieferantenrechnung konnte nicht aktualisiert werden: %s
+DolimateToolErrorSupplierInvoiceLineDeleteFailed = Position der Lieferantenrechnung konnte nicht gelöscht werden: %s
+DolimateToolErrorCustomerInvoiceNotDraft = Nur Kundenrechnungen im Status Entwurf können bearbeitet oder freigegeben werden.
+DolimateToolErrorCustomerInvoiceNoLines = Eine Kundenrechnung ohne Positionen kann nicht freigegeben werden.
+DolimateToolErrorCustomerInvoiceValidateFailed = Kundenrechnung konnte nicht freigegeben werden: %s
+DolimateToolErrorCustomerInvoiceInvalidLine = Die angegebene Positions-ID gehört nicht zu dieser Kundenrechnung.
+DolimateToolErrorCustomerInvoiceLineUpdateFailed = Position der Kundenrechnung konnte nicht aktualisiert werden: %s
+DolimateToolErrorCustomerInvoiceLineDeleteFailed = Position der Kundenrechnung konnte nicht gelöscht werden: %s
+DolimateToolErrorProposalNotDraft = Nur Angebote im Status Entwurf können bearbeitet oder freigegeben werden.
+DolimateToolErrorProposalNoLines = Ein Angebot ohne Positionen kann nicht freigegeben werden.
+DolimateToolErrorProposalValidateFailed = Angebot konnte nicht freigegeben werden: %s
+DolimateToolErrorProposalInvalidLine = Die angegebene Positions-ID gehört nicht zu diesem Angebot.
+DolimateToolErrorProposalLineUpdateFailed = Angebotsposition konnte nicht aktualisiert werden: %s
+DolimateToolErrorProposalLineDeleteFailed = Angebotsposition konnte nicht gelöscht werden: %s
+DolimateToolErrorReopenNotValidated = Nur freigegebene Dokumente können in den Status Entwurf zurückgesetzt werden.
+DolimateToolErrorReopenAlreadyPaid = Bezahlte Rechnungen können nicht in den Status Entwurf zurückgesetzt werden.
+DolimateToolErrorReopenAlreadyBooked = Diese Rechnung ist bereits im Hauptbuch gebucht und kann nicht in den Status Entwurf zurückgesetzt werden.
+DolimateToolErrorReopenFailed = Dokument konnte nicht in den Status Entwurf zurückgesetzt werden: %s
+DolimateToolErrorProductNotFound = Produkt oder Dienstleistung mit ID %s wurde nicht gefunden.
+DolimateToolErrorThirdpartyCreateFailed = Geschäftspartner konnte nicht angelegt werden: %s
+DolimateToolErrorThirdpartyUpdateFailed = Geschäftspartner konnte nicht aktualisiert werden: %s
+DolimateToolErrorThirdpartyNoFieldsToUpdate = Es wurden keine zu aktualisierenden Felder angegeben.
+DolimateToolErrorSupplierInvoiceCreateFailed = Lieferantenrechnungs-Entwurf konnte nicht erstellt werden: %s
+DolimateToolErrorSupplierInvoiceLineFailed = Rechnungsposition „%s“ konnte nicht hinzugefügt werden: %s
+DolimateToolErrorProposalCreateFailed = Angebots-Entwurf konnte nicht erstellt werden: %s
+DolimateToolErrorProposalLineFailed = Angebotsposition „%s“ konnte nicht hinzugefügt werden: %s
+DolimateToolErrorCustomerInvoiceCreateFailed = Kundenrechnungs-Entwurf konnte nicht erstellt werden: %s
+DolimateToolErrorCustomerInvoiceLineFailed = Position der Kundenrechnung „%s“ konnte nicht hinzugefügt werden: %s
+DolimateToolErrorExtraFieldSaveFailed = KI-Zusatzfeld konnte auf der Rechnung nicht gespeichert werden: %s
+DolimateToolErrorInvalidDate = Ungültiges Datumsformat für %s (erwartet JJJJ-MM-TT).
+DolimateToolErrorInvalidLine = Ungültige Rechnungsposition an Index %s: %s
+DolimateToolErrorInvalidProposalLine = Ungültige Angebotsposition an Index %s: %s
+DolimateToolErrorLineMustBeObject = Position muss ein Objekt sein
+DolimateToolErrorInvalidVatRate = Der MwSt.-Satz muss zwischen 0 und 100 liegen.
+DolimateToolErrorAttachmentDirFailed = Dokumentenverzeichnis der Rechnung für den Anhang konnte nicht erstellt werden.
+DolimateToolErrorAttachmentWriteFailed = Beleganhang „%s“ konnte nicht an der Rechnung gespeichert werden.
+DolimateToolErrorUnexpected = Beim Ausführen des Werkzeugs %s ist ein unerwarteter Fehler aufgetreten.
+
+#
+# Company Registry
+#
+DolimateRegistryNameFiYtj = Finnland YTJ (PRH)
+DolimateRegistryNameEuVies = EU VIES
+DolimateRegistryErrorNetwork = Unternehmensregister %s konnte nicht erreicht werden: %s
+DolimateRegistryErrorHttp = Unternehmensregister %s hat einen Fehler zurückgegeben (HTTP %s).
+DolimateRegistryErrorUnavailable = Unternehmensregister %s ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.
+DolimateRegistryErrorInvalidResponse = Ungültige oder nicht lesbare Antwort vom Unternehmensregister %s erhalten.
+DolimateRegistryErrorInvalidVatFormat = Ungültiges Format für EU-USt-IdNr.: %s. Erwartet wird ein 2-stelliger EU-Ländercode gefolgt von Ziffern (z. B. FI12345678 oder DE123456789).
+DolimateRegistryErrorVatNotValid = Die USt-IdNr. %s ist laut EU VIES nicht gültig.
+DolimateRegistryErrorNoAdapterForCountry = Für das Land %s ist kein lokaler Unternehmensregister-Adapter verfügbar. Sie können EU-Unternehmen dennoch über deren EU-USt-IdNr. prüfen.
+DolimateRegistryErrorUnknownRegistry = Nicht unterstütztes Unternehmensregister: %s
+DolimateRegistryWarningViesUnavailable = Die EU-VIES-USt-IdNr.-Prüfung ist vorübergehend nicht verfügbar; Daten wurden nur aus %s geladen.
+DolimateRegistryWarningYtjUnavailable = Die Finnland-YTJ-Anreicherung ist vorübergehend nicht verfügbar; Daten wurden nur aus EU VIES geladen.
+DolimateWebContactErrorGeminiRequired = Für die öffentliche Web-Kontaktsuche muss Google Gemini als KI-Anbieter konfiguriert sein.
+DolimateWebContactErrorUnavailable = Die öffentliche Web-Kontaktsuche ist vorübergehend nicht verfügbar: %s
+DolimateWebContactErrorParseFailed = Verifizierte Kontaktdaten konnten aus der Websuchantwort nicht ausgelesen werden.
+DolimateWebContactNotFound = Für %s wurden keine verifizierten öffentlichen Kontaktdaten gefunden.
+DolimateWebContactNoticePublicSources = Kontaktdaten wurden aus öffentlichen Webquellen abgerufen.
+
+#
+# About page
+#
+About = Über
+DolimateAbout = Über DoliMate
+DolimateAboutPage = DoliMate-Infoseite
+DolimateAboutModuleInfo = Modulinformationen
+DolimateAboutFieldModule = Modul
+DolimateAboutFieldVersion = Version
+DolimateAboutFieldAuthor = Autor / Herausgeber
+DolimateAboutFieldLicense = Lizenz
+DolimateAboutFieldRequirements = Voraussetzungen
+DolimateAboutFieldPricingModel = API- & Abrechnungsmodell
+DolimateAboutLicenseValue = Lizenziert unter %s (siehe Datei COPYING für vollständige Details).
+DolimateAboutRequirementsValue = Dolibarr ERP & CRM 20–24, PHP 8.1+, PHP-cURL-Erweiterung sowie ein eigener Google-Gemini- oder OpenAI-API-Schlüssel.
+DolimateAboutPricingModelValue = Einmalzahlung, eigener API-Schlüssel (BYOK) — keine monatlichen Gebühren an DoliMate.
+DolimateAboutLinkSetup = Einrichtung öffnen
+DolimateAboutLinkChat = DoliMate-Chat öffnen
+DolimateAboutLinkDocs = Dokumentation anzeigen (README)
+DolimateAboutFeaturesTitle = Hauptfunktionen
+DolimateAboutFeatureSidePanelTitle = Globale Seitenleiste mit Seitenkontext
+DolimateAboutFeatureSidePanelDesc = Einklappbare, größenveränderbare KI-Assistenten-Seitenleiste, erreichbar von jeder Dolibarr-Seite mit automatischer Erkennung des aktiven Datensatzes oder der Liste.
+DolimateAboutFeatureOcrTitle = Beleg-OCR & Lieferantenrechnungen
+DolimateAboutFeatureOcrDesc = Verarbeitung mehrerer Belegbilder und PDFs mit 6-stelliger Netto-MwSt.-Rundung, Erstellung von Lieferantenrechnungs-Entwürfen, dauerhafter Belegablage und optionaler KI-Zusatzfeld-Kennzeichnung.
+DolimateAboutFeatureAccountingTitle = Kontierung
+DolimateAboutFeatureAccountingDesc = Automatische Kontenvorschläge aus dem Kontenplan und KI-Kontierungswerkzeuge sowie ein optionales direktes Kontierungspanel auf Lieferantenrechnungen.
+DolimateAboutFeatureSalesTitle = Kundenrechnungen & Angebote
+DolimateAboutFeatureSalesDesc = Erstellen Sie Entwürfe für Kundenrechnungen und Angebote, fügen Sie Positionen hinzu, bearbeiten oder löschen Sie diese, geben Sie Dokumente frei und setzen Sie unbezahlte, nicht gebuchte Belege auf Entwurf zurück.
+DolimateAboutFeatureRegistryTitle = YTJ- / VIES-Abfrage & Kontaktanreicherung
+DolimateAboutFeatureRegistryDesc = Integrierte Register-Adapter für Finnland PRH/YTJ v3 und EU VIES sowie verifizierte öffentliche Kontaktsuche über Gemini Google Search Grounding.
+DolimateAboutFeaturePwaTitle = Mobile PWA & Spracheingabe
+DolimateAboutFeaturePwaDesc = Installierbare eigenständige mobile Web-App mit direkter Kamera-Belegerfassung, clientseitiger Bildkomprimierung und Sprachaufnahme im Browser.
+DolimateAboutReadmeTitle = Vollständige Dokumentation (README)
+
+#
+# Sample page
+#
+DolimateArea = DoliMate-Startseite
+MyPageName = Mein Seitenname
+
+#
+# Sample widget
+#
+MyWidget = Mein Widget
+MyWidgetDescription = Beschreibung meines Widgets

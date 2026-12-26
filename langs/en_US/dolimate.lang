@@ -1,0 +1,397 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleDolimateName'
+ModuleDolimateName = DoliMate
+# Module description 'ModuleDolimateDesc'
+ModuleDolimateDesc = Native AI Assistant module for Dolibarr ERP
+
+#
+# Admin page
+#
+DolimateSetup = DoliMate setup
+Settings = Settings
+DolimateSetupPage = Configure the AI provider, API key, and model used by DoliMate.
+DolimateAIProvider = AI Provider
+DolimateAIProviderTooltip = Select the AI provider used for chat and document processing.
+DolimateProviderGemini = Google Gemini
+DolimateProviderOpenAI = OpenAI
+DolimateAIApiKey = API Key
+DolimateAIApiKeyTooltip = API key for the selected provider. Stored encrypted in the Dolibarr database and never displayed in plain text.
+DolimateAIApiKeyPlaceholderSaved = Enter a new API key to replace the saved key
+DolimateAIApiKeyPlaceholderEmpty = Enter your API key
+DolimateAIApiKeyConfigured = An API key is currently saved. Leave blank to keep the existing key.
+DolimateAIApiKeyNotConfigured = No API key is configured yet.
+DolimateAIModel = Model Name
+DolimateAIModelTooltip = Model identifier to use with the selected provider (for example, gemini-2.5-flash or gpt-4o-mini).
+DolimateTestConnection = Test Connection
+DolimateTestConnectionSuccess = Connection to %s succeeded (model: %s).
+DolimateTestConnectionError = Connection to %s failed (HTTP %s): %s
+DolimateErrorApiKeyMissing = Please save an API key before testing the connection.
+DolimateErrorApiKeyMissingForModels = Please enter or save an API key to load available models.
+DolimateErrorCurlMissing = The PHP cURL extension is not available on this server.
+DolimateErrorUnknown = Unknown error
+DolimateRefreshModels = Refresh Models
+DolimateModelsLoading = Loading models...
+DolimateModelsLoaded = %s models loaded.
+DolimateModelsEmpty = No compatible models were returned by the provider.
+DolimateModelsFetchError = Failed to load models (HTTP %s): %s
+DolimateTagAiRecords = Tag AI-created financial records
+DolimateTagAiRecordsTooltip = When enabled, supplier invoices and customer invoices created by DoliMate are marked with the "Created by DoliMate AI" extra field. Disabling hides the field without deleting historical data.
+DolimateTagAiRecordsHelp = Marks AI-created supplier and customer invoices with the dolimate_ai extra field. Turning this off hides the field without deleting existing values.
+DolimateSupplierInvoiceAccounting = Inline supplier invoice accounting binding
+DolimateSupplierInvoiceAccountingTooltip = When enabled, displays an inline accounting account selector on draft and validated supplier invoice cards for users with accounting binding permissions.
+DolimateSupplierInvoiceAccountingHelp = Allows binding accounting accounts directly on draft and validated supplier invoices before they are transferred to the general ledger.
+DolimateFloatingWidget = Global floating assistant side panel
+DolimateFloatingWidgetTooltip = When enabled, displays a floating DoliMate button at the bottom-right corner of Dolibarr pages to open a collapsible, page-aware assistant side panel.
+DolimateFloatingWidgetHelp = Shows a floating button and slide-over DoliMate chat drawer across Dolibarr pages for users with chat permission.
+DolimateErrorExtraFieldInit = Failed to register the dolimate_ai extra field for %s: %s
+DolimateSetupGuideTitle = Quick Start & API Key Guide
+DolimateSetupGuideIntro = DoliMate uses a Bring Your Own API Key model — there is no monthly subscription fee to DoliMate. You only pay your chosen AI provider directly for actual API usage.
+DolimateSetupGuideStepGeminiTitle = Get a Google Gemini API key (recommended)
+DolimateSetupGuideStepGeminiDesc = Visit %s, sign in with your Google account, and click "Create API key". Google AI Studio offers a free tier for getting started as well as low-cost pay-as-you-go billing — with zero monthly subscription to DoliMate.
+DolimateSetupGuideStepOpenAITitle = Or get an OpenAI API key
+DolimateSetupGuideStepOpenAIDesc = Visit %s, sign in to your OpenAI platform account, and create a new secret key (requires API billing credits on your OpenAI account).
+DolimateSetupGuideStepActivateTitle = Configure, test, and enable for users
+DolimateSetupGuideStepActivateSave = Paste your API key below, click "%s", click "%s" to load available models (then save your preferred model), and click "%s" to verify connectivity.
+DolimateSetupGuideStepActivatePerms = Grant the "%s" permission to internal users under Users & Groups -> Permissions.
+DolimateSetupGuideStepActivatePwa = Optional: Open DoliMate Chat on your phone and choose "Add to Home Screen" to install the Mobile PWA with direct camera receipt capture and voice input.
+
+#
+# ExtraFields
+#
+DoliMateCreatedByAI = Created by DoliMate AI
+DoliMateCreatedByAITooltip = Indicates that this financial document was created by the DoliMate AI assistant.
+
+#
+# Supplier invoice accounting binding
+#
+DolimateAccountingPanelTitle = Accounting Binding
+DolimateAccountingStatusBooked = Booked in general ledger
+DolimateAccountingStatusAllBound = Bound: %s / %s
+DolimateAccountingStatusPartialBound = Bound: %s / %s
+DolimateAccountingBookedNotice = This supplier invoice has already been transferred to the general ledger. Accounting bindings are locked in read-only mode.
+DolimateAccountingBulkLabel = Apply account to all lines:
+DolimateAccountingApplyAll = Apply to all lines
+DolimateAccountingColLine = Description / Product
+DolimateAccountingColAmountHT = Amount (excl. tax)
+DolimateAccountingColVatRate = VAT
+DolimateAccountingColAccount = Accounting Account
+DolimateAccountingNotBound = Not bound
+DolimateAccountingInactiveAccountNote = Currently bound (inactive): %s
+DolimateAccountingNoLines = This invoice has no lines.
+DolimateAccountingSaveButton = Save Accounting Binding
+DolimateAccountingSaveSuccess = Accounting bindings saved.
+DolimateAccountingSaveError = Failed to save accounting bindings.
+DolimateAccountingErrorNoPermission = You do not have permission to bind accounting accounts.
+DolimateAccountingErrorNotValidated = Accounting bindings cannot be modified for this supplier invoice status.
+DolimateAccountingErrorAlreadyBooked = This supplier invoice is already booked in the general ledger and cannot be modified.
+DolimateAccountingErrorNoLinesSubmitted = No invoice lines were submitted.
+DolimateAccountingErrorInvalidLine = One or more submitted invoice lines do not belong to this supplier invoice.
+DolimateAccountingErrorInvalidAccount = One or more selected accounting accounts do not exist or are inactive.
+
+#
+# AI Service
+#
+DolimateAIErrorNotConfigured = AI API key is not configured. Please configure DoliMate in module setup.
+DolimateAIErrorUnsupportedProvider = Unsupported AI provider configured: %s
+DolimateAIErrorEmptyMessages = Cannot send an empty conversation to the AI provider.
+DolimateAIErrorUnsupportedAttachment = Unsupported file attachment type: %s. Allowed types are images (JPG, PNG, WebP), PDF, and audio.
+DolimateAIErrorInvalidAttachmentData = Invalid or empty base64 data in file attachment.
+DolimateAIErrorCurlInit = Failed to initialize HTTP client (cURL).
+DolimateAIErrorNetwork = Network error while contacting %s: %s
+DolimateAIErrorTimeout = The request to %s timed out. Please try again.
+DolimateAIErrorTimeoutRetriesExhausted = Could not reach %s after multiple automatic attempts due to a temporary connection timeout. Please try again in a moment.
+DolimateAIErrorTransientExhausted = %s is temporarily experiencing high demand or a brief service interruption (HTTP %s). Automatic retries failed; please try again in a moment.
+DolimateAIErrorHttp = %s API request failed (HTTP %s): %s
+DolimateAIErrorInvalidResponse = Received an invalid or unreadable response from %s.
+DolimateAIErrorBlocked = The AI response from %s was blocked (reason: %s).
+DolimateAIErrorJsonEncode = Failed to encode request payload as JSON.
+
+#
+# Permissions
+#
+DolimatePermChatRead = Use DoliMate AI chat
+
+#
+# Left sidebar menu
+#
+DolimateMenuChat = Chat
+DolimateMenuHistory = Chat History
+DolimateMenuSettings = Settings
+
+#
+# Chat interface
+#
+DolimateChatTitle = DoliMate AI Assistant
+DolimateChatNewChat = New Chat
+DolimateChatNewChatTooltip = Start a new conversation
+DolimateChatClearChat = Clear chat
+DolimateChatClearChatTooltip = Delete this conversation
+DolimateChatClearConfirm = Are you sure you want to delete this conversation? This cannot be undone.
+DolimateChatConversationNotFound = The requested conversation was not found. Starting a new chat.
+DolimateChatLoadingHistory = Loading chat history...
+DolimateChatWelcomeTitle = How can I help you today?
+DolimateChatWelcomeDesc = Ask a question, record a voice message, or attach receipts and documents (images, PDF, or audio) to get started.
+DolimateChatSenderUser = You
+DolimateChatThinking = Thinking...
+DolimateChatPlaceholder = Type a message...
+DolimateChatSend = Send
+DolimateChatAttachFile = Attach files (images, PDF, audio)
+DolimateChatTakePhoto = Take photo
+DolimateChatTakePhotoTooltip = Take a photo with camera
+DolimatePwaNavLabel = DoliMate quick navigation
+DolimatePwaHistory = History
+DolimatePwaHistoryTooltip = Open chat history
+DolimatePwaFullDolibarr = Full Dolibarr
+DolimatePwaFullDolibarrTooltip = Open in full Dolibarr interface
+DolimatePwaBackToChat = Chat
+DolimatePwaBackToChatTooltip = Back to chat
+DolimateChatRemoveAttachment = Remove attachment
+DolimateChatPreviewAttachment = Preview attachment
+DolimateChatPreviewAudio = Play audio attachment
+DolimateChatClosePreview = Close
+DolimateChatOpenInNewTab = Open in new tab
+DolimateChatQualityLabel = Image quality
+DolimateChatQualityTooltip = Choose how attached images are compressed before upload
+DolimateChatQualityReceipt = Receipt / Doc (~250 KB)
+DolimateChatQualityHigh = High Quality (max 2 MB)
+DolimateChatCompressing = Compressing images...
+DolimateChatRecordVoice = Record voice message
+DolimateChatRecording = Recording...
+DolimateChatStopRecording = Stop
+DolimateChatCancelRecording = Cancel
+DolimateChatInputHint = Enter to send, Shift+Enter for new line. Drag, drop, or paste files (images, PDF, audio; max 10 MB each).
+DolimateChatDismissError = Dismiss error
+DolimateChatOpenSetup = Open DoliMate setup
+DolimateChatErrorModuleDisabled = The DoliMate module is not enabled.
+DolimateChatErrorMethodNotAllowed = Method not allowed.
+DolimateChatErrorInvalidToken = Invalid or expired security token. Please reload the page and try again.
+DolimateChatErrorInvalidAction = Invalid chat action requested.
+DolimateChatErrorEmptyMessage = Please enter a message or attach a file before sending.
+DolimateChatErrorInvalidFileType = Unsupported file type. Allowed types are images (JPG, PNG, WebP), PDF, and audio.
+DolimateChatErrorFileEmpty = The selected file is empty.
+DolimateChatErrorFileTooLarge = The selected file exceeds the maximum allowed size (%s).
+DolimateChatErrorTooManyFiles = You can attach at most %s files per message.
+DolimateChatErrorTotalSizeTooLarge = Total attachment size exceeds the maximum allowed (%s).
+DolimateChatErrorCompressionFailed = Could not compress image "%s". Please try another image.
+DolimateChatErrorMicUnsupported = Voice recording is not supported in this browser or requires a secure HTTPS connection.
+DolimateChatErrorMicPermissionDenied = Microphone permission was denied. Please allow microphone access in your browser settings.
+DolimateChatErrorMicNotFound = No microphone was found on this device.
+DolimateChatErrorMicStartFailed = Could not start voice recording. Please check your microphone and try again.
+DolimateChatErrorMicEmpty = The recorded voice clip was empty. Please try recording again.
+DolimateChatErrorUploadFailed = Failed to upload the attached file. Please try again.
+DolimateChatErrorEmptyReply = The AI provider returned an empty response.
+DolimateChatErrorNetwork = Could not reach the server. Please check your connection and try again.
+DolimateChatErrorOffline = You appear to be offline. Please check your internet connection and try again.
+DolimateChatErrorTimeout = The server timed out while processing your request. Please try again.
+DolimateChatErrorServer = The server encountered an error (HTTP %s). Please try again.
+DolimateChatErrorInvalidResponse = Received an invalid response from the server. Please try again.
+DolimateChatErrorUnexpected = An unexpected error occurred. Please try again.
+DolimateChatErrorHistoryLoad = Failed to load chat history. Please try again.
+DolimateChatErrorHistorySave = Failed to save the conversation to the database.
+DolimateChatErrorHistorySaveDetail = Failed to save the conversation to the database (%s).
+DolimateChatErrorClearFailed = Failed to clear chat history. Please try again.
+DolimateChatErrorMaxToolIterations = The AI assistant reached the maximum number of tool steps without completing a response. Please try again.
+
+#
+# Floating side panel & page context
+#
+DolimateDrawerTitle = DoliMate
+DolimateDrawerOpenTooltip = Open DoliMate AI Assistant
+DolimateDrawerCloseTooltip = Close DoliMate panel
+DolimateDrawerOpenFullScreen = Open full screen
+DolimateDrawerClose = Close
+DolimateDrawerIframeTitle = DoliMate AI Assistant
+DolimateContextDetach = Detach page context
+DolimateContextCurrentPage = Current page
+DolimateContextElementInvoiceSupplier = Supplier invoice
+DolimateContextElementCustomerInvoice = Customer invoice
+DolimateContextElementThirdparty = Third party
+DolimateContextElementProposal = Proposal
+DolimateContextElementOrder = Sales order
+DolimateContextElementSupplierOrder = Purchase order
+DolimateContextElementProduct = Product / Service
+DolimateContextElementProject = Project
+DolimateContextElementContact = Contact
+DolimateContextElementContract = Contract
+DolimateContextElementExpenseReport = Expense report
+DolimateContextElementBankAccount = Bank account
+DolimateContextElementAccounting = Accounting
+DolimateContextElementTicket = Ticket
+DolimateContextListSuffix = (list)
+DolimateContextGenericList = List view
+DolimateContextListInvoiceSupplier = Supplier invoices (list)
+DolimateContextListCustomerInvoice = Customer invoices (list)
+DolimateContextListThirdparty = Third parties (list)
+DolimateContextListProposal = Proposals (list)
+DolimateContextListOrder = Sales orders (list)
+DolimateContextListSupplierOrder = Purchase orders (list)
+DolimateContextListProduct = Products / Services (list)
+DolimateContextListProject = Projects (list)
+DolimateContextListContact = Contacts (list)
+DolimateContextListContract = Contracts (list)
+DolimateContextListExpenseReport = Expense reports (list)
+DolimateContextListBankAccount = Bank accounts (list)
+DolimateContextListAccounting = Accounting (list)
+DolimateContextListTicket = Tickets (list)
+
+#
+# Chat history page
+#
+DolimateHistoryTitle = Chat History
+DolimateHistoryColTitle = Conversation
+DolimateHistoryColDate = Last activity
+DolimateHistoryColMessages = Messages
+DolimateHistoryColActions = Actions
+DolimateHistoryOpen = Open
+DolimateHistoryDelete = Delete
+DolimateHistoryDeleteTitle = Delete conversation
+DolimateHistoryDeleteConfirm = Are you sure you want to delete this conversation and all its messages? This cannot be undone.
+DolimateHistoryDeleteSuccess = Conversation deleted.
+DolimateHistoryDeleteError = Failed to delete conversation.
+DolimateHistoryEmpty = No previous conversations yet.
+DolimateHistoryStartChat = Start a new chat
+DolimateHistoryUntitledConversation = Untitled conversation
+DolimateHistoryLoadError = Failed to load conversation history.
+
+#
+# ERP Tools
+#
+DolimateToolErrorUnknownTool = Unknown ERP tool requested: %s
+DolimateToolErrorMissingParam = Missing or invalid required parameter: %s
+DolimateToolErrorInvalidParam = Invalid value for parameter: %s
+DolimateToolErrorModuleDisabled = Required Dolibarr module is not enabled: %s
+DolimateToolErrorNoPermissionThirdpartyRead = You do not have permission to view third parties.
+DolimateToolErrorNoPermissionThirdpartyCreate = You do not have permission to create third parties.
+DolimateToolErrorNoPermissionThirdpartyEdit = You do not have permission to modify third parties.
+DolimateToolErrorNoPermissionSupplierInvoiceCreate = You do not have permission to create supplier invoices.
+DolimateToolErrorNoPermissionSupplierInvoiceEdit = You do not have permission to modify supplier invoices.
+DolimateToolErrorNoPermissionProductRead = You do not have permission to view products or services.
+DolimateToolErrorNoPermissionCustomerInvoiceRead = You do not have permission to view customer invoices.
+DolimateToolErrorNoPermissionSupplierInvoiceRead = You do not have permission to view supplier invoices.
+DolimateToolErrorNoPermissionSupplierInvoiceValidate = You do not have permission to validate supplier invoices.
+DolimateToolErrorNoPermissionProposalRead = You do not have permission to view commercial proposals.
+DolimateToolErrorNoPermissionProposalCreate = You do not have permission to create commercial proposals.
+DolimateToolErrorNoPermissionProposalEdit = You do not have permission to modify commercial proposals.
+DolimateToolErrorNoPermissionProposalValidate = You do not have permission to validate commercial proposals.
+DolimateToolErrorNoPermissionCustomerInvoiceCreate = You do not have permission to create customer invoices.
+DolimateToolErrorNoPermissionCustomerInvoiceEdit = You do not have permission to modify customer invoices.
+DolimateToolErrorNoPermissionCustomerInvoiceValidate = You do not have permission to validate customer invoices.
+DolimateToolErrorDbQuery = Database query failed: %s
+DolimateToolErrorThirdpartyNotFound = Third party with ID %s was not found.
+DolimateToolErrorSupplierInvoiceNotFound = Supplier invoice with ID %s was not found.
+DolimateToolErrorSupplierInvoiceRefNotFound = Supplier invoice "%s" was not found.
+DolimateToolErrorCustomerInvoiceNotFound = Customer invoice "%s" was not found.
+DolimateToolErrorProposalNotFound = Commercial proposal "%s" was not found.
+DolimateToolErrorSupplierInvoiceNotDraft = Only draft supplier invoices can be modified or validated.
+DolimateToolErrorSupplierInvoiceNoLines = Cannot validate a supplier invoice that has no lines.
+DolimateToolErrorSupplierInvoiceValidateFailed = Failed to validate supplier invoice: %s
+DolimateToolErrorSupplierInvoiceInvalidLine = The specified line ID does not belong to this supplier invoice.
+DolimateToolErrorSupplierInvoiceLineUpdateFailed = Failed to update supplier invoice line: %s
+DolimateToolErrorSupplierInvoiceLineDeleteFailed = Failed to delete supplier invoice line: %s
+DolimateToolErrorCustomerInvoiceNotDraft = Only draft customer invoices can be modified or validated.
+DolimateToolErrorCustomerInvoiceNoLines = Cannot validate a customer invoice that has no lines.
+DolimateToolErrorCustomerInvoiceValidateFailed = Failed to validate customer invoice: %s
+DolimateToolErrorCustomerInvoiceInvalidLine = The specified line ID does not belong to this customer invoice.
+DolimateToolErrorCustomerInvoiceLineUpdateFailed = Failed to update customer invoice line: %s
+DolimateToolErrorCustomerInvoiceLineDeleteFailed = Failed to delete customer invoice line: %s
+DolimateToolErrorProposalNotDraft = Only draft commercial proposals can be modified or validated.
+DolimateToolErrorProposalNoLines = Cannot validate a commercial proposal that has no lines.
+DolimateToolErrorProposalValidateFailed = Failed to validate commercial proposal: %s
+DolimateToolErrorProposalInvalidLine = The specified line ID does not belong to this commercial proposal.
+DolimateToolErrorProposalLineUpdateFailed = Failed to update proposal line: %s
+DolimateToolErrorProposalLineDeleteFailed = Failed to delete proposal line: %s
+DolimateToolErrorReopenNotValidated = Only validated documents can be reverted to draft status.
+DolimateToolErrorReopenAlreadyPaid = Paid invoices cannot be reverted to draft status.
+DolimateToolErrorReopenAlreadyBooked = This invoice is already booked in the general ledger and cannot be reverted to draft status.
+DolimateToolErrorReopenFailed = Failed to revert document to draft status: %s
+DolimateToolErrorProductNotFound = Product or service with ID %s was not found.
+DolimateToolErrorThirdpartyCreateFailed = Failed to create third party: %s
+DolimateToolErrorThirdpartyUpdateFailed = Failed to update third party: %s
+DolimateToolErrorThirdpartyNoFieldsToUpdate = No fields were provided to update.
+DolimateToolErrorSupplierInvoiceCreateFailed = Failed to create draft supplier invoice: %s
+DolimateToolErrorSupplierInvoiceLineFailed = Failed to add invoice line "%s": %s
+DolimateToolErrorProposalCreateFailed = Failed to create draft commercial proposal: %s
+DolimateToolErrorProposalLineFailed = Failed to add proposal line "%s": %s
+DolimateToolErrorCustomerInvoiceCreateFailed = Failed to create draft customer invoice: %s
+DolimateToolErrorCustomerInvoiceLineFailed = Failed to add customer invoice line "%s": %s
+DolimateToolErrorExtraFieldSaveFailed = Failed to save the AI tracking extra field on the invoice: %s
+DolimateToolErrorInvalidDate = Invalid date format for %s (expected YYYY-MM-DD).
+DolimateToolErrorInvalidLine = Invalid invoice line at index %s: %s
+DolimateToolErrorInvalidProposalLine = Invalid proposal line at index %s: %s
+DolimateToolErrorLineMustBeObject = line must be an object
+DolimateToolErrorInvalidVatRate = VAT rate must be between 0 and 100.
+DolimateToolErrorAttachmentDirFailed = Could not create invoice document directory for attachment.
+DolimateToolErrorAttachmentWriteFailed = Could not save receipt attachment "%s" to the invoice.
+DolimateToolErrorUnexpected = An unexpected error occurred while executing tool %s.
+
+#
+# Company Registry
+#
+DolimateRegistryNameFiYtj = Finland YTJ (PRH)
+DolimateRegistryNameEuVies = EU VIES
+DolimateRegistryErrorNetwork = Could not reach company registry %s: %s
+DolimateRegistryErrorHttp = Company registry %s returned an error (HTTP %s).
+DolimateRegistryErrorUnavailable = Company registry %s is temporarily unavailable. Please try again later.
+DolimateRegistryErrorInvalidResponse = Received an invalid or unreadable response from company registry %s.
+DolimateRegistryErrorInvalidVatFormat = Invalid EU VAT number format: %s. Expected a 2-letter EU country prefix followed by digits (for example, FI12345678 or DE123456789).
+DolimateRegistryErrorVatNotValid = VAT number %s is not valid according to EU VIES.
+DolimateRegistryErrorNoAdapterForCountry = No local company registry adapter is available for country %s. You can still validate EU companies by providing their EU VAT number.
+DolimateRegistryErrorUnknownRegistry = Unsupported company registry: %s
+DolimateRegistryWarningViesUnavailable = EU VIES VAT validation is temporarily unavailable; details were loaded from %s only.
+DolimateRegistryWarningYtjUnavailable = Finland YTJ enrichment is temporarily unavailable; details were loaded from EU VIES only.
+DolimateWebContactErrorGeminiRequired = Public web contact lookup requires Google Gemini to be configured as the AI provider.
+DolimateWebContactErrorUnavailable = Public web contact lookup is temporarily unavailable: %s
+DolimateWebContactErrorParseFailed = Could not parse verified contact details from the web search response.
+DolimateWebContactNotFound = No verified public contact details were found for %s.
+DolimateWebContactNoticePublicSources = Contact details were fetched from public web sources.
+
+#
+# About page
+#
+About = About
+DolimateAbout = About DoliMate
+DolimateAboutPage = DoliMate about page
+DolimateAboutModuleInfo = Module Information
+DolimateAboutFieldModule = Module
+DolimateAboutFieldVersion = Version
+DolimateAboutFieldAuthor = Author / Editor
+DolimateAboutFieldLicense = License
+DolimateAboutFieldRequirements = Requirements
+DolimateAboutFieldPricingModel = API & Billing Model
+DolimateAboutLicenseValue = Licensed under %s (see COPYING file for full details).
+DolimateAboutRequirementsValue = Dolibarr ERP & CRM 20–24, PHP 8.1+, PHP cURL extension, and your own Google Gemini or OpenAI API key.
+DolimateAboutPricingModelValue = Pay once, Bring Your Own API Key (BYOK) — zero monthly fees to DoliMate.
+DolimateAboutLinkSetup = Open Setup
+DolimateAboutLinkChat = Open DoliMate Chat
+DolimateAboutLinkDocs = View Documentation (README)
+DolimateAboutFeaturesTitle = Key Features
+DolimateAboutFeatureSidePanelTitle = Global Side Panel with Page Context
+DolimateAboutFeatureSidePanelDesc = Collapsible, resizable AI assistant drawer accessible from any Dolibarr page with automatic awareness of the active record or list.
+DolimateAboutFeatureOcrTitle = Receipt OCR & Supplier Invoicing
+DolimateAboutFeatureOcrDesc = Multi-file receipt and PDF parsing with 6-decimal HT VAT rounding, draft supplier invoice creation, permanent document attachment, and optional AI extra field tagging.
+DolimateAboutFeatureAccountingTitle = Accounting Binding
+DolimateAboutFeatureAccountingDesc = Automatic chart-of-accounts suggestions and AI binding tools, plus an opt-in inline accounting binding panel on supplier invoice cards.
+DolimateAboutFeatureSalesTitle = Sales Invoicing & Quotes
+DolimateAboutFeatureSalesDesc = Create draft customer invoices and commercial proposals, add/edit/delete lines, validate documents, and reopen unpaid, unbooked documents to draft.
+DolimateAboutFeatureRegistryTitle = YTJ / VIES Lookup & Contact Enrichment
+DolimateAboutFeatureRegistryDesc = Built-in Finland PRH/YTJ v3 and EU VIES VAT registry adapters, plus verified public contact lookup via Gemini Google Search Grounding.
+DolimateAboutFeaturePwaTitle = Mobile PWA & Voice Input
+DolimateAboutFeaturePwaDesc = Installable standalone mobile web app with direct camera receipt capture, client-side image compression, and browser voice recording.
+DolimateAboutReadmeTitle = Full Documentation (README)
+
+#
+# Sample page
+#
+DolimateArea = Home DoliMate
+MyPageName = My page name
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description

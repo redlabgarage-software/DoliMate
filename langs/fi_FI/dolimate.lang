@@ -1,0 +1,397 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleDolimateName'
+ModuleDolimateName = DoliMate
+# Module description 'ModuleDolimateDesc'
+ModuleDolimateDesc = Natiivi tekoälyavustajamoduuli Dolibarr ERP:lle
+
+#
+# Admin page
+#
+DolimateSetup = DoliMate-asetukset
+Settings = Asetukset
+DolimateSetupPage = Määritä DoliMaten käyttämä tekoälypalveluntarjoaja, API-avain ja malli.
+DolimateAIProvider = Tekoälypalveluntarjoaja
+DolimateAIProviderTooltip = Valitse keskusteluun ja dokumenttien käsittelyyn käytettävä tekoälypalveluntarjoaja.
+DolimateProviderGemini = Google Gemini
+DolimateProviderOpenAI = OpenAI
+DolimateAIApiKey = API-avain
+DolimateAIApiKeyTooltip = Valitun palveluntarjoajan API-avain. Tallennetaan salattuna Dolibarrin tietokantaan eikä näytetä selkokielisenä.
+DolimateAIApiKeyPlaceholderSaved = Syötä uusi API-avain korvataksesi tallennetun avaimen
+DolimateAIApiKeyPlaceholderEmpty = Syötä API-avain
+DolimateAIApiKeyConfigured = API-avain on tallennettu. Jätä kenttä tyhjäksi säilyttääksesi nykyisen avaimen.
+DolimateAIApiKeyNotConfigured = API-avainta ei ole vielä määritetty.
+DolimateAIModel = Mallin nimi
+DolimateAIModelTooltip = Valitun palveluntarjoajan mallin tunniste (esimerkiksi gemini-2.5-flash tai gpt-4o-mini).
+DolimateTestConnection = Testaa yhteys
+DolimateTestConnectionSuccess = Yhteys palveluun %s onnistui (malli: %s).
+DolimateTestConnectionError = Yhteys palveluun %s epäonnistui (HTTP %s): %s
+DolimateErrorApiKeyMissing = Tallenna API-avain ennen yhteyden testaamista.
+DolimateErrorApiKeyMissingForModels = Syötä tai tallenna API-avain ladataksesi saatavilla olevat mallit.
+DolimateErrorCurlMissing = PHP:n cURL-laajennus ei ole käytettävissä tällä palvelimella.
+DolimateErrorUnknown = Tuntematon virhe
+DolimateRefreshModels = Päivitä mallit
+DolimateModelsLoading = Ladataan malleja...
+DolimateModelsLoaded = %s mallia ladattu.
+DolimateModelsEmpty = Palveluntarjoaja ei palauttanut yhteensopivia malleja.
+DolimateModelsFetchError = Mallien lataus epäonnistui (HTTP %s): %s
+DolimateTagAiRecords = Merkitse tekoälyn luomat talousdokumentit
+DolimateTagAiRecordsTooltip = Kun käytössä, DoliMaten luomat ostolaskut ja myyntilaskut merkitään "Luotu DoliMate AI:lla" -lisäkentällä. Asetuksen poistaminen käytöstä piilottaa kentän poistamatta aiempia tietoja.
+DolimateTagAiRecordsHelp = Merkitsee tekoälyn luomat osto- ja myyntilaskut dolimate_ai-lisäkentällä. Asetuksen poistaminen käytöstä piilottaa kentän poistamatta tallennettuja tietoja.
+DolimateSupplierInvoiceAccounting = Ostolaskujen kirjanpitotilien tiliöinti kortilla
+DolimateSupplierInvoiceAccountingTooltip = Kun käytössä, näyttää luonnos- ja hyväksyttyjen ostolaskujen kortilla kirjanpitotilin valitsimen käyttäjille, joilla on tiliöintioikeudet.
+DolimateSupplierInvoiceAccountingHelp = Mahdollistaa kirjanpitotilien kohdistamisen suoraan luonnos- ja hyväksytyillä ostolaskuilla ennen siirtoa pääkirjaan.
+DolimateFloatingWidget = Kelluva tekoälyavustajan sivupaneeli
+DolimateFloatingWidgetTooltip = Kun käytössä, näyttää Dolibarr-sivujen oikeassa alakulmassa kelluvan DoliMate-painikkeen, josta voi avata sivutietoisen avustajan sivupaneelin.
+DolimateFloatingWidgetHelp = Näyttää kelluvan painikkeen ja liukuvan DoliMate-keskustelupaneelin Dolibarr-sivuilla käyttäjille, joilla on keskusteluoikeus.
+DolimateErrorExtraFieldInit = Lisäkentän dolimate_ai rekisteröinti kohteelle %s epäonnistui: %s
+DolimateSetupGuideTitle = Pikaopas ja API-avaimen käyttöönotto
+DolimateSetupGuideIntro = DoliMate toimii omalla API-avaimella (BYOK) — DoliMatesta ei peritä kuukausimaksua. Maksat vain valitsemallesi tekoälypalveluntarjoajalle todellisen API-käytön mukaan.
+DolimateSetupGuideStepGeminiTitle = Hanki Google Gemini API-avain (suositeltu)
+DolimateSetupGuideStepGeminiDesc = Avaa %s, kirjaudu Google-tililläsi ja napsauta "Create API key". Google AI Studio tarjoaa ilmaisen aloitustason sekä edullisen käyttöperusteisen laskutuksen — ilman DoliMaten kuukausimaksua.
+DolimateSetupGuideStepOpenAITitle = Tai hanki OpenAI API-avain
+DolimateSetupGuideStepOpenAIDesc = Avaa %s, kirjaudu OpenAI-alustatilillesi ja luo uusi salainen avain (edellyttää API-saldoa OpenAI-tililläsi).
+DolimateSetupGuideStepActivateTitle = Määritä, testaa ja ota käyttöön käyttäjille
+DolimateSetupGuideStepActivateSave = Liitä API-avain alle, napsauta "%s", napsauta "%s" ladataksesi saatavilla olevat mallit (ja tallenna haluamasi malli) sekä napsauta "%s" varmistaaksesi yhteyden.
+DolimateSetupGuideStepActivatePerms = Anna sisäisille käyttäjille oikeus "%s" kohdassa Käyttäjät ja ryhmät -> Oikeudet.
+DolimateSetupGuideStepActivatePwa = Valinnainen: Avaa DoliMate-keskustelu puhelimella ja valitse "Lisää aloitusnäyttöön" asentaaksesi mobiili-PWA:n kamerakuvausta ja äänisyötettä varten.
+
+#
+# ExtraFields
+#
+DoliMateCreatedByAI = Luotu DoliMate AI:lla
+DoliMateCreatedByAITooltip = Osoittaa, että tämä talousdokumentti on luotu DoliMate-tekoälyavustajalla.
+
+#
+# Supplier invoice accounting binding
+#
+DolimateAccountingPanelTitle = Kirjanpidon tiliöinti
+DolimateAccountingStatusBooked = Kirjattu pääkirjaan
+DolimateAccountingStatusAllBound = Tiliöity: %s / %s
+DolimateAccountingStatusPartialBound = Tiliöity: %s / %s
+DolimateAccountingBookedNotice = Tämä ostolasku on jo siirretty pääkirjaan. Kirjanpidon tiliöinnit ovat lukittuina vain luku -tilassa.
+DolimateAccountingBulkLabel = Käytä tiliä kaikille riveille:
+DolimateAccountingApplyAll = Käytä kaikille riveille
+DolimateAccountingColLine = Kuvaus / Tuote
+DolimateAccountingColAmountHT = Summa (ALV 0 %)
+DolimateAccountingColVatRate = ALV
+DolimateAccountingColAccount = Kirjanpitotili
+DolimateAccountingNotBound = Ei tiliöity
+DolimateAccountingInactiveAccountNote = Nykyinen tiliöinti (ei aktiivinen): %s
+DolimateAccountingNoLines = Tällä laskulla ei ole rivejä.
+DolimateAccountingSaveButton = Tallenna tiliöinti
+DolimateAccountingSaveSuccess = Kirjanpidon tiliöinnit tallennettu.
+DolimateAccountingSaveError = Kirjanpidon tiliöintien tallentaminen epäonnistui.
+DolimateAccountingErrorNoPermission = Sinulla ei ole oikeuksia muokata kirjanpidon tiliöintejä.
+DolimateAccountingErrorNotValidated = Kirjanpidon tiliöintejä ei voi muokata tämän ostolaskun tilassa.
+DolimateAccountingErrorAlreadyBooked = Tämä ostolasku on jo kirjattu pääkirjaan eikä sitä voi enää muokata.
+DolimateAccountingErrorNoLinesSubmitted = Laskurivejä ei lähetetty.
+DolimateAccountingErrorInvalidLine = Yksi tai useampi lähetetty laskurivi ei kuulu tälle ostolaskulle.
+DolimateAccountingErrorInvalidAccount = Yksi tai useampi valittu kirjanpitotili ei ole olemassa tai ei ole aktiivinen.
+
+#
+# AI Service
+#
+DolimateAIErrorNotConfigured = Tekoälyn API-avainta ei ole määritetty. Määritä DoliMate moduulin asetuksissa.
+DolimateAIErrorUnsupportedProvider = Määritetty tekoälypalveluntarjoaja ei ole tuettu: %s
+DolimateAIErrorEmptyMessages = Tyhjää keskustelua ei voi lähettää tekoälypalveluntarjoajalle.
+DolimateAIErrorUnsupportedAttachment = Liitetiedoston tyyppiä ei tueta: %s. Sallitut tyypit ovat kuvat (JPG, PNG, WebP), PDF ja ääni.
+DolimateAIErrorInvalidAttachmentData = Virheellinen tai tyhjä base64-data liitetiedostossa.
+DolimateAIErrorCurlInit = HTTP-asiakasohjelman (cURL) alustus epäonnistui.
+DolimateAIErrorNetwork = Verkkovirhe otettaessa yhteyttä palveluun %s: %s
+DolimateAIErrorTimeout = Pyyntö palveluun %s aikakatkaistiin. Yritä uudelleen.
+DolimateAIErrorTimeoutRetriesExhausted = Palveluun %s ei saatu yhteyttä usean automaattisen yrityksen jälkeen tilapäisen yhteysaikakatkaisun vuoksi. Yritä hetken kuluttua uudelleen.
+DolimateAIErrorTransientExhausted = Palvelussa %s on tilapäistä ruuhkaa tai lyhyt häiriö (HTTP %s). Automaattiset uudelleenyritykset epäonnistuivat; yritä hetken kuluttua uudelleen.
+DolimateAIErrorHttp = Palvelun %s API-pyyntö epäonnistui (HTTP %s): %s
+DolimateAIErrorInvalidResponse = Palvelulta %s saatiin virheellinen tai lukukelvoton vastaus.
+DolimateAIErrorBlocked = Palvelun %s tekoälyvastaus estettiin (syy: %s).
+DolimateAIErrorJsonEncode = Pyyntödatan muuntaminen JSON-muotoon epäonnistui.
+
+#
+# Permissions
+#
+DolimatePermChatRead = Käytä DoliMate-tekoälykeskustelua
+
+#
+# Left sidebar menu
+#
+DolimateMenuChat = Keskustelu
+DolimateMenuHistory = Keskusteluhistoria
+DolimateMenuSettings = Asetukset
+
+#
+# Chat interface
+#
+DolimateChatTitle = DoliMate-tekoälyavustaja
+DolimateChatNewChat = Uusi keskustelu
+DolimateChatNewChatTooltip = Aloita uusi keskustelu
+DolimateChatClearChat = Tyhjennä keskustelu
+DolimateChatClearChatTooltip = Poista tämä keskustelu
+DolimateChatClearConfirm = Haluatko varmasti poistaa tämän keskustelun? Toimintoa ei voi perua.
+DolimateChatConversationNotFound = Pyydettyä keskustelua ei löytynyt. Aloitetaan uusi keskustelu.
+DolimateChatLoadingHistory = Ladataan keskusteluhistoriaa...
+DolimateChatWelcomeTitle = Miten voin auttaa sinua tänään?
+DolimateChatWelcomeDesc = Esitä kysymys, äänitä ääniviesti tai liitä kuitteja ja dokumentteja (kuvat, PDF tai ääni) aloittaaksesi.
+DolimateChatSenderUser = Sinä
+DolimateChatThinking = Ajatellaan...
+DolimateChatPlaceholder = Kirjoita viesti...
+DolimateChatSend = Lähetä
+DolimateChatAttachFile = Liitä tiedostoja (kuvat, PDF, ääni)
+DolimateChatTakePhoto = Ota kuva
+DolimateChatTakePhotoTooltip = Ota kuva kameralla
+DolimatePwaNavLabel = DoliMate-pikanavigointi
+DolimatePwaHistory = Historia
+DolimatePwaHistoryTooltip = Avaa keskusteluhistoria
+DolimatePwaFullDolibarr = Koko Dolibarr
+DolimatePwaFullDolibarrTooltip = Avaa koko Dolibarr-käyttöliittymässä
+DolimatePwaBackToChat = Keskustelu
+DolimatePwaBackToChatTooltip = Takaisin keskusteluun
+DolimateChatRemoveAttachment = Poista liite
+DolimateChatPreviewAttachment = Esikatsele liite
+DolimateChatPreviewAudio = Toista ääniliite
+DolimateChatClosePreview = Sulje
+DolimateChatOpenInNewTab = Avaa uudessa välilehdessä
+DolimateChatQualityLabel = Kuvanlaatu
+DolimateChatQualityTooltip = Valitse miten liitetyt kuvat pakataan ennen lähetystä
+DolimateChatQualityReceipt = Kuitti / Dokumentti (~250 kt)
+DolimateChatQualityHigh = Korkea laatu (enint. 2 Mt)
+DolimateChatCompressing = Pakataan kuvia...
+DolimateChatRecordVoice = Äänitä ääniviesti
+DolimateChatRecording = Äänitetään...
+DolimateChatStopRecording = Lopeta
+DolimateChatCancelRecording = Peruuta
+DolimateChatInputHint = Lähetä Enterillä, uusi rivi Shift+Enter. Vedä, pudota tai liitä tiedostoja (kuvat, PDF, ääni; enint. 10 Mt/tiedosto).
+DolimateChatDismissError = Sulje virheilmoitus
+DolimateChatOpenSetup = Avaa DoliMate-asetukset
+DolimateChatErrorModuleDisabled = DoliMate-moduuli ei ole käytössä.
+DolimateChatErrorMethodNotAllowed = Pyyntötapa ei ole sallittu.
+DolimateChatErrorInvalidToken = Virheellinen tai vanhentunut tietoturvatunniste. Lataa sivu uudelleen ja yritä uudelleen.
+DolimateChatErrorInvalidAction = Virheellinen keskustelutoiminto.
+DolimateChatErrorEmptyMessage = Kirjoita viesti tai liitä tiedosto ennen lähettämistä.
+DolimateChatErrorInvalidFileType = Tiedostotyyppiä ei tueta. Sallitut tyypit ovat kuvat (JPG, PNG, WebP), PDF ja ääni.
+DolimateChatErrorFileEmpty = Valittu tiedosto on tyhjä.
+DolimateChatErrorFileTooLarge = Valittu tiedosto ylittää suurimman sallitun koon (%s).
+DolimateChatErrorTooManyFiles = Voit liittää enintään %s tiedostoa viestiä kohden.
+DolimateChatErrorTotalSizeTooLarge = Liitteiden kokonaiskoko ylittää suurimman sallitun koon (%s).
+DolimateChatErrorCompressionFailed = Kuvan "%s" pakkaaminen epäonnistui. Yritä toista kuvaa.
+DolimateChatErrorMicUnsupported = Äänitys ei ole tuettu tässä selaimessa tai se vaatii suojatun HTTPS-yhteyden.
+DolimateChatErrorMicPermissionDenied = Mikrofonin käyttöoikeus evättiin. Salli mikrofonin käyttö selaimesi asetuksissa.
+DolimateChatErrorMicNotFound = Tällä laitteella ei löytynyt mikrofonia.
+DolimateChatErrorMicStartFailed = Äänityksen aloittaminen epäonnistui. Tarkista mikrofoni ja yritä uudelleen.
+DolimateChatErrorMicEmpty = Äänitetty äänileike oli tyhjä. Yritä äänittää uudelleen.
+DolimateChatErrorUploadFailed = Liitetiedoston lataaminen epäonnistui. Yritä uudelleen.
+DolimateChatErrorEmptyReply = Tekoälypalveluntarjoaja palautti tyhjän vastauksen.
+DolimateChatErrorNetwork = Palvelimeen ei saatu yhteyttä. Tarkista verkkoyhteys ja yritä uudelleen.
+DolimateChatErrorOffline = Verkkoyhteys näyttää olevan poikki. Tarkista internetyhteytesi ja yritä uudelleen.
+DolimateChatErrorTimeout = Palvelin aikakatkaisi pyynnön käsittelyn. Yritä uudelleen.
+DolimateChatErrorServer = Palvelimella tapahtui virhe (HTTP %s). Yritä uudelleen.
+DolimateChatErrorInvalidResponse = Palvelimelta saatiin virheellinen vastaus. Yritä uudelleen.
+DolimateChatErrorUnexpected = Tapahtui odottamaton virhe. Yritä uudelleen.
+DolimateChatErrorHistoryLoad = Keskusteluhistorian lataaminen epäonnistui. Yritä uudelleen.
+DolimateChatErrorHistorySave = Keskustelun tallentaminen tietokantaan epäonnistui.
+DolimateChatErrorHistorySaveDetail = Keskustelun tallentaminen tietokantaan epäonnistui (%s).
+DolimateChatErrorClearFailed = Keskusteluhistorian tyhjentäminen epäonnistui. Yritä uudelleen.
+DolimateChatErrorMaxToolIterations = Tekoälyavustaja saavutti työkaluvaiheiden enimmäismäärän ennen vastauksen valmistumista. Yritä uudelleen.
+
+#
+# Floating side panel & page context
+#
+DolimateDrawerTitle = DoliMate
+DolimateDrawerOpenTooltip = Avaa DoliMate-tekoälyavustaja
+DolimateDrawerCloseTooltip = Sulje DoliMate-paneeli
+DolimateDrawerOpenFullScreen = Avaa koko näytöllä
+DolimateDrawerClose = Sulje
+DolimateDrawerIframeTitle = DoliMate-tekoälyavustaja
+DolimateContextDetach = Irrota sivun konteksti
+DolimateContextCurrentPage = Nykyinen sivu
+DolimateContextElementInvoiceSupplier = Ostolasku
+DolimateContextElementCustomerInvoice = Myyntilasku
+DolimateContextElementThirdparty = Kolmas osapuoli
+DolimateContextElementProposal = Tarjous
+DolimateContextElementOrder = Myyntitilaus
+DolimateContextElementSupplierOrder = Ostotilaus
+DolimateContextElementProduct = Tuote / Palvelu
+DolimateContextElementProject = Projekti
+DolimateContextElementContact = Yhteyshenkilö
+DolimateContextElementContract = Sopimus
+DolimateContextElementExpenseReport = Kulukorvaus
+DolimateContextElementBankAccount = Pankkitili
+DolimateContextElementAccounting = Kirjanpito
+DolimateContextElementTicket = Tiketti
+DolimateContextListSuffix = (lista)
+DolimateContextGenericList = Listanäkymä
+DolimateContextListInvoiceSupplier = Ostolaskut (lista)
+DolimateContextListCustomerInvoice = Myyntilaskut (lista)
+DolimateContextListThirdparty = Kolmannet osapuolet (lista)
+DolimateContextListProposal = Tarjoukset (lista)
+DolimateContextListOrder = Myyntitilaukset (lista)
+DolimateContextListSupplierOrder = Ostotilaukset (lista)
+DolimateContextListProduct = Tuotteet ja palvelut (lista)
+DolimateContextListProject = Projektit (lista)
+DolimateContextListContact = Yhteyshenkilöt (lista)
+DolimateContextListContract = Sopimukset (lista)
+DolimateContextListExpenseReport = Kulukorvaukset (lista)
+DolimateContextListBankAccount = Pankkitilit (lista)
+DolimateContextListAccounting = Kirjanpito (lista)
+DolimateContextListTicket = Tiketit (lista)
+
+#
+# Chat history page
+#
+DolimateHistoryTitle = Keskusteluhistoria
+DolimateHistoryColTitle = Keskustelu
+DolimateHistoryColDate = Viimeisin tapahtuma
+DolimateHistoryColMessages = Viestit
+DolimateHistoryColActions = Toiminnot
+DolimateHistoryOpen = Avaa
+DolimateHistoryDelete = Poista
+DolimateHistoryDeleteTitle = Poista keskustelu
+DolimateHistoryDeleteConfirm = Haluatko varmasti poistaa tämän keskustelun ja kaikki sen viestit? Toimintoa ei voi perua.
+DolimateHistoryDeleteSuccess = Keskustelu poistettu.
+DolimateHistoryDeleteError = Keskustelun poistaminen epäonnistui.
+DolimateHistoryEmpty = Ei aiempia keskusteluja vielä.
+DolimateHistoryStartChat = Aloita uusi keskustelu
+DolimateHistoryUntitledConversation = Nimetön keskustelu
+DolimateHistoryLoadError = Keskusteluhistorian lataaminen epäonnistui.
+
+#
+# ERP Tools
+#
+DolimateToolErrorUnknownTool = Tuntematon ERP-työkalu: %s
+DolimateToolErrorMissingParam = Puuttuva tai virheellinen pakollinen parametri: %s
+DolimateToolErrorInvalidParam = Virheellinen arvo parametrille: %s
+DolimateToolErrorModuleDisabled = Vaadittu Dolibarr-moduuli ei ole käytössä: %s
+DolimateToolErrorNoPermissionThirdpartyRead = Sinulla ei ole oikeuksia tarkastella kolmansia osapuolia.
+DolimateToolErrorNoPermissionThirdpartyCreate = Sinulla ei ole oikeuksia luoda kolmansia osapuolia.
+DolimateToolErrorNoPermissionThirdpartyEdit = Sinulla ei ole oikeuksia muokata kolmansia osapuolia.
+DolimateToolErrorNoPermissionSupplierInvoiceCreate = Sinulla ei ole oikeuksia luoda ostolaskuja.
+DolimateToolErrorNoPermissionSupplierInvoiceEdit = Sinulla ei ole oikeuksia muokata ostolaskuja.
+DolimateToolErrorNoPermissionProductRead = Sinulla ei ole oikeuksia tarkastella tuotteita tai palveluita.
+DolimateToolErrorNoPermissionCustomerInvoiceRead = Sinulla ei ole oikeuksia tarkastella myyntilaskuja.
+DolimateToolErrorNoPermissionSupplierInvoiceRead = Sinulla ei ole oikeuksia tarkastella ostolaskuja.
+DolimateToolErrorNoPermissionSupplierInvoiceValidate = Sinulla ei ole oikeuksia hyväksyä ostolaskuja.
+DolimateToolErrorNoPermissionProposalRead = Sinulla ei ole oikeuksia tarkastella tarjouksia.
+DolimateToolErrorNoPermissionProposalCreate = Sinulla ei ole oikeuksia luoda tarjouksia.
+DolimateToolErrorNoPermissionProposalEdit = Sinulla ei ole oikeuksia muokata tarjouksia.
+DolimateToolErrorNoPermissionProposalValidate = Sinulla ei ole oikeuksia hyväksyä tarjouksia.
+DolimateToolErrorNoPermissionCustomerInvoiceCreate = Sinulla ei ole oikeuksia luoda myyntilaskuja.
+DolimateToolErrorNoPermissionCustomerInvoiceEdit = Sinulla ei ole oikeuksia muokata myyntilaskuja.
+DolimateToolErrorNoPermissionCustomerInvoiceValidate = Sinulla ei ole oikeuksia hyväksyä myyntilaskuja.
+DolimateToolErrorDbQuery = Tietokantakysely epäonnistui: %s
+DolimateToolErrorThirdpartyNotFound = Kolmatta osapuolta tunnisteella %s ei löytynyt.
+DolimateToolErrorSupplierInvoiceNotFound = Ostolaskua tunnisteella %s ei löytynyt.
+DolimateToolErrorSupplierInvoiceRefNotFound = Ostolaskua "%s" ei löytynyt.
+DolimateToolErrorCustomerInvoiceNotFound = Myyntilaskua "%s" ei löytynyt.
+DolimateToolErrorProposalNotFound = Tarjousta "%s" ei löytynyt.
+DolimateToolErrorSupplierInvoiceNotDraft = Vain luonnostilassa olevia ostolaskuja voidaan muokata tai hyväksyä.
+DolimateToolErrorSupplierInvoiceNoLines = Ostolaskua ei voi hyväksyä ilman laskurivejä.
+DolimateToolErrorSupplierInvoiceValidateFailed = Ostolaskun hyväksyminen epäonnistui: %s
+DolimateToolErrorSupplierInvoiceInvalidLine = Määritetty rivitunniste ei kuulu tälle ostolaskulle.
+DolimateToolErrorSupplierInvoiceLineUpdateFailed = Ostolaskurivin päivittäminen epäonnistui: %s
+DolimateToolErrorSupplierInvoiceLineDeleteFailed = Ostolaskurivin poistaminen epäonnistui: %s
+DolimateToolErrorCustomerInvoiceNotDraft = Vain luonnostilassa olevia myyntilaskuja voidaan muokata tai hyväksyä.
+DolimateToolErrorCustomerInvoiceNoLines = Myyntilaskua ei voi hyväksyä ilman laskurivejä.
+DolimateToolErrorCustomerInvoiceValidateFailed = Myyntilaskun hyväksyminen epäonnistui: %s
+DolimateToolErrorCustomerInvoiceInvalidLine = Määritetty rivitunniste ei kuulu tälle myyntilaskulle.
+DolimateToolErrorCustomerInvoiceLineUpdateFailed = Myyntilaskurivin päivittäminen epäonnistui: %s
+DolimateToolErrorCustomerInvoiceLineDeleteFailed = Myyntilaskurivin poistaminen epäonnistui: %s
+DolimateToolErrorProposalNotDraft = Vain luonnostilassa olevia tarjouksia voidaan muokata tai hyväksyä.
+DolimateToolErrorProposalNoLines = Tarjousta ei voi hyväksyä ilman rivejä.
+DolimateToolErrorProposalValidateFailed = Tarjouksen hyväksyminen epäonnistui: %s
+DolimateToolErrorProposalInvalidLine = Määritetty rivitunniste ei kuulu tälle tarjoukselle.
+DolimateToolErrorProposalLineUpdateFailed = Tarjousrivin päivittäminen epäonnistui: %s
+DolimateToolErrorProposalLineDeleteFailed = Tarjousrivin poistaminen epäonnistui: %s
+DolimateToolErrorReopenNotValidated = Vain hyväksytyt dokumentit voidaan palauttaa luonnostilaan.
+DolimateToolErrorReopenAlreadyPaid = Maksettuja laskuja ei voi palauttaa luonnostilaan.
+DolimateToolErrorReopenAlreadyBooked = Tämä lasku on jo kirjattu pääkirjaan eikä sitä voi palauttaa luonnostilaan.
+DolimateToolErrorReopenFailed = Dokumentin palauttaminen luonnostilaan epäonnistui: %s
+DolimateToolErrorProductNotFound = Tuotetta tai palvelua tunnisteella %s ei löytynyt.
+DolimateToolErrorThirdpartyCreateFailed = Kolmannen osapuolen luominen epäonnistui: %s
+DolimateToolErrorThirdpartyUpdateFailed = Kolmannen osapuolen päivittäminen epäonnistui: %s
+DolimateToolErrorThirdpartyNoFieldsToUpdate = Päivitettäviä kenttiä ei annettu.
+DolimateToolErrorSupplierInvoiceCreateFailed = Ostolaskuluonnoksen luominen epäonnistui: %s
+DolimateToolErrorSupplierInvoiceLineFailed = Laskurivin "%s" lisääminen epäonnistui: %s
+DolimateToolErrorProposalCreateFailed = Tarjousluonnoksen luominen epäonnistui: %s
+DolimateToolErrorProposalLineFailed = Tarjousrivin "%s" lisääminen epäonnistui: %s
+DolimateToolErrorCustomerInvoiceCreateFailed = Myyntilaskuluonnoksen luominen epäonnistui: %s
+DolimateToolErrorCustomerInvoiceLineFailed = Myyntilaskurivin "%s" lisääminen epäonnistui: %s
+DolimateToolErrorExtraFieldSaveFailed = Tekoälymerkinnän lisäkentän tallentaminen laskulle epäonnistui: %s
+DolimateToolErrorInvalidDate = Virheellinen päivämäärämuoto kentässä %s (odotettu VVVV-KK-PP).
+DolimateToolErrorInvalidLine = Virheellinen laskurivi kohdassa %s: %s
+DolimateToolErrorInvalidProposalLine = Virheellinen tarjousrivi kohdassa %s: %s
+DolimateToolErrorLineMustBeObject = rivin on oltava objekti
+DolimateToolErrorInvalidVatRate = ALV-prosentin on oltava välillä 0–100.
+DolimateToolErrorAttachmentDirFailed = Laskun dokumenttikansiota ei voitu luoda liitettä varten.
+DolimateToolErrorAttachmentWriteFailed = Kuittiliitteen "%s" tallentaminen laskulle epäonnistui.
+DolimateToolErrorUnexpected = Odottamaton virhe suoritettaessa työkalua %s.
+
+#
+# Company Registry
+#
+DolimateRegistryNameFiYtj = Suomi YTJ (PRH)
+DolimateRegistryNameEuVies = EU VIES
+DolimateRegistryErrorNetwork = Yritysrekisteriin %s ei saatu yhteyttä: %s
+DolimateRegistryErrorHttp = Yritysrekisteri %s palautti virheen (HTTP %s).
+DolimateRegistryErrorUnavailable = Yritysrekisteri %s on tilapäisesti poissa käytöstä. Yritä myöhemmin uudelleen.
+DolimateRegistryErrorInvalidResponse = Yritysrekisteristä %s saatiin virheellinen tai lukukelvoton vastaus.
+DolimateRegistryErrorInvalidVatFormat = Virheellinen EU:n ALV-numeron muoto: %s. Odotettu 2-kirjaiminen EU-maatunnus ja numerot (esimerkiksi FI12345678 tai DE123456789).
+DolimateRegistryErrorVatNotValid = ALV-numero %s ei ole voimassa EU VIES -rekisterin mukaan.
+DolimateRegistryErrorNoAdapterForCountry = Maalle %s ei ole käytettävissä paikallista yritysrekisterisovitinta. Voit silti tarkistaa EU-yritysten tiedot syöttämällä EU:n ALV-numeron.
+DolimateRegistryErrorUnknownRegistry = Tukematon yritysrekisteri: %s
+DolimateRegistryWarningViesUnavailable = EU VIES ALV-tarkistus on tilapäisesti poissa käytöstä; tiedot haettiin vain rekisteristä %s.
+DolimateRegistryWarningYtjUnavailable = Suomen YTJ-tietojen täydennys on tilapäisesti poissa käytöstä; tiedot haettiin vain EU VIES -rekisteristä.
+DolimateWebContactErrorGeminiRequired = Julkisten yhteystietojen haku edellyttää, että Google Gemini on määritetty tekoälypalveluntarjoajaksi.
+DolimateWebContactErrorUnavailable = Julkisten yhteystietojen haku on tilapäisesti poissa käytöstä: %s
+DolimateWebContactErrorParseFailed = Vahvistettuja yhteystietoja ei voitu jäsentää verkkohaun vastauksesta.
+DolimateWebContactNotFound = Yritykselle %s ei löytynyt vahvistettuja julkisia yhteystietoja.
+DolimateWebContactNoticePublicSources = Yhteystiedot haettiin julkisista verkkolähteistä.
+
+#
+# About page
+#
+About = Tietoja
+DolimateAbout = Tietoja DoliMatesta
+DolimateAboutPage = DoliMate-tietosivu
+DolimateAboutModuleInfo = Moduulin tiedot
+DolimateAboutFieldModule = Moduuli
+DolimateAboutFieldVersion = Versio
+DolimateAboutFieldAuthor = Tekijä / Julkaisija
+DolimateAboutFieldLicense = Lisenssi
+DolimateAboutFieldRequirements = Vaatimukset
+DolimateAboutFieldPricingModel = API- ja hinnoittelumalli
+DolimateAboutLicenseValue = Lisensoitu lisenssillä %s (katso täydelliset tiedot COPYING-tiedostosta).
+DolimateAboutRequirementsValue = Dolibarr ERP & CRM 20–24, PHP 8.1+, PHP cURL -laajennus sekä oma Google Gemini- tai OpenAI-API-avain.
+DolimateAboutPricingModelValue = Kertamaksu, oma API-avain (BYOK) — ei kuukausimaksuja DoliMatelle.
+DolimateAboutLinkSetup = Avaa asetukset
+DolimateAboutLinkChat = Avaa DoliMate-keskustelu
+DolimateAboutLinkDocs = Näytä dokumentaatio (README)
+DolimateAboutFeaturesTitle = Keskeiset ominaisuudet
+DolimateAboutFeatureSidePanelTitle = Globaali sivupaneeli sivukontekstilla
+DolimateAboutFeatureSidePanelDesc = Suljettava ja koonmuutettava tekoälyavustajan sivupaneeli käytettävissä kaikilla Dolibarr-sivuilla automaattisella sivun ja kortin kontekstilla.
+DolimateAboutFeatureOcrTitle = Kuittien OCR ja ostolaskutus
+DolimateAboutFeatureOcrDesc = Useiden kuittikuvien ja PDF-tiedostojen tulkinta 6 desimaalin verottomalla ALV-pyöristyksellä, ostolaskuluonnosten luonti, liitteiden pysyvä tallennus ja valinnainen tekoälymerkintä.
+DolimateAboutFeatureAccountingTitle = Kirjanpidon tiliöinti
+DolimateAboutFeatureAccountingDesc = Automaattiset tiliehdotukset ja tekoälypohjainen tiliöinti tilikartasta sekä valinnainen tiliöintipaneeli suoraan ostolaskun kortilla.
+DolimateAboutFeatureSalesTitle = Myyntilaskutus ja tarjoukset
+DolimateAboutFeatureSalesDesc = Luo myyntilasku- ja tarjousluonnoksia, muokkaa tai poista rivejä, hyväksy dokumentteja ja palauta maksamattomat, kirjaamattomat dokumentit luonnokseksi.
+DolimateAboutFeatureRegistryTitle = YTJ- ja VIES-haku sekä yhteystietojen täydennys
+DolimateAboutFeatureRegistryDesc = Sisäänrakennetut Suomen PRH/YTJ v3- ja EU VIES -yritysrekisterihaut sekä varmennettujen julkisten yhteystietojen haku Gemini-verkkohaulla.
+DolimateAboutFeaturePwaTitle = Mobiili-PWA ja äänisyöte
+DolimateAboutFeaturePwaDesc = Aloitusnäytölle asennettava mobiilisovellus suoralla kamerakuvauksella, automaattisella kuvanpakkauksella ja selaimen ääniviestin nauhoituksella.
+DolimateAboutReadmeTitle = Koko dokumentaatio (README)
+
+#
+# Sample page
+#
+DolimateArea = DoliMate etusivu
+MyPageName = Sivuni nimi
+
+#
+# Sample widget
+#
+MyWidget = Pienoisohjelmani
+MyWidgetDescription = Pienoisohjelman kuvaus

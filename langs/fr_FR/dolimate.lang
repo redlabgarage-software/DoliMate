@@ -1,0 +1,398 @@
+# Translation file
+CHARSET=UTF-8
+
+#
+# Generic
+#
+
+# Module label 'ModuleDolimateName'
+ModuleDolimateName = DoliMate
+# Module description 'ModuleDolimateDesc'
+ModuleDolimateDesc = Module d'assistant IA natif pour Dolibarr ERP
+
+#
+# Admin page
+#
+DolimateSetup = Configuration de DoliMate
+Settings = Paramètres
+DolimateSetupPage = Configurez le fournisseur d'IA, la clé API et le modèle utilisés par DoliMate.
+DolimateAIProvider = Fournisseur d'IA
+DolimateAIProviderTooltip = Sélectionnez le fournisseur d'IA utilisé pour le chat et le traitement des documents.
+DolimateProviderGemini = Google Gemini
+DolimateProviderOpenAI = OpenAI
+DolimateAIApiKey = Clé API
+DolimateAIApiKeyTooltip = Clé API du fournisseur sélectionné. Stockée chiffrée dans la base de données Dolibarr et jamais affichée en clair.
+DolimateAIApiKeyPlaceholderSaved = Saisissez une nouvelle clé API pour remplacer la clé enregistrée
+DolimateAIApiKeyPlaceholderEmpty = Saisissez votre clé API
+DolimateAIApiKeyConfigured = Une clé API est actuellement enregistrée. Laissez vide pour conserver la clé existante.
+DolimateAIApiKeyNotConfigured = Aucune clé API n'est encore configurée.
+DolimateAIModel = Nom du modèle
+DolimateAIModelTooltip = Identifiant du modèle à utiliser avec le fournisseur sélectionné (par exemple, gemini-2.5-flash ou gpt-4o-mini).
+DolimateTestConnection = Tester la connexion
+DolimateTestConnectionSuccess = La connexion à %s a réussi (modèle : %s).
+DolimateTestConnectionError = Échec de la connexion à %s (HTTP %s) : %s
+DolimateErrorApiKeyMissing = Veuillez enregistrer une clé API avant de tester la connexion.
+DolimateErrorApiKeyMissingForModels = Veuillez saisir ou enregistrer une clé API pour charger les modèles disponibles.
+DolimateErrorCurlMissing = L'extension PHP cURL n'est pas disponible sur ce serveur.
+DolimateErrorUnknown = Erreur inconnue
+DolimateRefreshModels = Actualiser les modèles
+DolimateModelsLoading = Chargement des modèles...
+DolimateModelsLoaded = %s modèles chargés.
+DolimateModelsEmpty = Aucun modèle compatible n'a été renvoyé par le fournisseur.
+DolimateModelsFetchError = Échec du chargement des modèles (HTTP %s) : %s
+DolimateTagAiRecords = Marquer les pièces financières créées par l'IA
+DolimateTagAiRecordsTooltip = Lorsque cette option est activée, les factures fournisseurs et factures clients créées par DoliMate sont marquées avec l'attribut supplémentaire « Créé par DoliMate IA ». La désactivation masque le champ sans supprimer les données historiques.
+DolimateTagAiRecordsHelp = Marque les factures fournisseurs et clients créées par l'IA avec l'attribut supplémentaire dolimate_ai. La désactivation masque le champ sans supprimer les valeurs existantes.
+DolimateSupplierInvoiceAccounting = Ventilation comptable intégrée sur les factures fournisseurs
+DolimateSupplierInvoiceAccountingTooltip = Lorsque cette option est activée, affiche un sélecteur de compte comptable directement sur les fiches des factures fournisseurs au statut brouillon ou validé pour les utilisateurs disposant des droits de ventilation comptable.
+DolimateSupplierInvoiceAccountingHelp = Permet d'affecter les comptes comptables directement sur les factures fournisseurs brouillon et validées avant leur transfert dans le grand livre.
+DolimateFloatingWidget = Panneau latéral flottant global de l'assistant
+DolimateFloatingWidgetTooltip = Lorsque cette option est activée, affiche un bouton flottant DoliMate en bas à droite des pages Dolibarr pour ouvrir un panneau latéral rétractable tenant compte du contexte de la page.
+DolimateFloatingWidgetHelp = Affiche un bouton flottant et un tiroir de chat DoliMate sur les pages Dolibarr pour les utilisateurs disposant de la permission de chat.
+DolimateErrorExtraFieldInit = Échec de l'enregistrement de l'attribut supplémentaire dolimate_ai pour %s : %s
+DolimateSetupGuideTitle = Guide de démarrage rapide et clé API
+DolimateSetupGuideIntro = DoliMate fonctionne selon un modèle « Apportez votre propre clé API » (BYOK) — aucun abonnement mensuel n'est facturé par DoliMate. Vous payez uniquement votre fournisseur d'IA selon votre consommation réelle.
+DolimateSetupGuideStepGeminiTitle = Obtenir une clé API Google Gemini (recommandé)
+DolimateSetupGuideStepGeminiDesc = Rendez-vous sur %s, connectez-vous avec votre compte Google et cliquez sur « Create API key ». Google AI Studio propose une offre gratuite pour démarrer ainsi qu'une facturation à l'usage très abordable — sans aucun abonnement mensuel à DoliMate.
+DolimateSetupGuideStepOpenAITitle = Ou obtenir une clé API OpenAI
+DolimateSetupGuideStepOpenAIDesc = Rendez-vous sur %s, connectez-vous à votre compte OpenAI Platform et créez une nouvelle clé secrète (nécessite des crédits de facturation API sur votre compte OpenAI).
+DolimateSetupGuideStepActivateTitle = Configurer, tester et activer pour les utilisateurs
+DolimateSetupGuideStepActivateSave = Collez votre clé API ci-dessous, cliquez sur « %s », cliquez sur « %s » pour charger les modèles disponibles (puis enregistrez votre modèle préféré), et cliquez sur « %s » pour vérifier la connexion.
+DolimateSetupGuideStepActivatePerms = Accordez la permission « %s » aux utilisateurs internes dans Utilisateurs & Groupes -> Permissions.
+DolimateSetupGuideStepActivatePwa = Facultatif : ouvrez le chat DoliMate sur votre téléphone et choisissez « Ajouter à l'écran d'accueil » pour installer la PWA mobile avec capture photo directe des justificatifs et dictée vocale.
+
+#
+# ExtraFields
+#
+DoliMateCreatedByAI = Créé par DoliMate IA
+DoliMateCreatedByAITooltip = Indique que cette pièce financière a été créée par l'assistant DoliMate IA.
+
+#
+# Supplier invoice accounting binding
+#
+DolimateAccountingPanelTitle = Ventilation comptable
+DolimateAccountingStatusBooked = Transférée en comptabilité
+DolimateAccountingStatusAllBound = Ventilé : %s / %s
+DolimateAccountingStatusPartialBound = Ventilé : %s / %s
+DolimateAccountingBookedNotice = Cette facture fournisseur a déjà été transférée dans le grand livre. Les affectations comptables sont verrouillées en lecture seule.
+DolimateAccountingBulkLabel = Appliquer un compte à toutes les lignes :
+DolimateAccountingApplyAll = Appliquer à toutes les lignes
+DolimateAccountingColLine = Description / Produit
+DolimateAccountingColAmountHT = Montant HT
+DolimateAccountingColVatRate = TVA
+DolimateAccountingColAccount = Compte comptable
+DolimateAccountingNotBound = Non ventilé
+DolimateAccountingInactiveAccountNote = Actuellement affecté (inactif) : %s
+DolimateAccountingNoLines = Cette facture ne contient aucune ligne.
+DolimateAccountingSaveButton = Enregistrer la ventilation comptable
+DolimateAccountingSaveSuccess = Ventilation comptable enregistrée.
+DolimateAccountingSaveError = Échec de l'enregistrement de la ventilation comptable.
+DolimateAccountingErrorNoPermission = Vous n'avez pas la permission de modifier la ventilation comptable.
+DolimateAccountingErrorNotValidated = La ventilation comptable ne peut pas être modifiée pour ce statut de facture fournisseur.
+DolimateAccountingErrorAlreadyBooked = Cette facture fournisseur est déjà transférée dans le grand livre et ne peut plus être modifiée.
+DolimateAccountingErrorNoLinesSubmitted = Aucune ligne de facture n'a été transmise.
+DolimateAccountingErrorInvalidLine = Une ou plusieurs lignes transmises n'appartiennent pas à cette facture fournisseur.
+DolimateAccountingErrorInvalidAccount = Un ou plusieurs comptes comptables sélectionnés n'existent pas ou sont inactifs.
+
+#
+# AI Service
+#
+DolimateAIErrorNotConfigured = La clé API d'IA n'est pas configurée. Veuillez configurer DoliMate dans les paramètres du module.
+DolimateAIErrorUnsupportedProvider = Fournisseur d'IA configuré non pris en charge : %s
+DolimateAIErrorEmptyMessages = Impossible d'envoyer une conversation vide au fournisseur d'IA.
+DolimateAIErrorUnsupportedAttachment = Type de pièce jointe non pris en charge : %s. Les types autorisés sont les images (JPG, PNG, WebP), PDF et audio.
+DolimateAIErrorInvalidAttachmentData = Données base64 invalides ou vides dans la pièce jointe.
+DolimateAIErrorCurlInit = Échec de l'initialisation du client HTTP (cURL).
+DolimateAIErrorNetwork = Erreur réseau lors de la connexion à %s : %s
+DolimateAIErrorTimeout = La requête vers %s a expiré. Veuillez réessayer.
+DolimateAIErrorTimeoutRetriesExhausted = Impossible de joindre %s après plusieurs tentatives automatiques en raison d'un délai de connexion temporairement dépassé. Veuillez réessayer dans un instant.
+DolimateAIErrorTransientExhausted = %s rencontre actuellement une forte demande ou une brève interruption de service (HTTP %s). Les tentatives automatiques ont échoué ; veuillez réessayer dans un instant.
+DolimateAIErrorHttp = Échec de la requête API %s (HTTP %s) : %s
+DolimateAIErrorInvalidResponse = Réponse invalide ou illisible reçue de %s.
+DolimateAIErrorBlocked = La réponse IA de %s a été bloquée (motif : %s).
+DolimateAIErrorJsonEncode = Échec de l'encodage JSON de la requête.
+
+#
+# Permissions
+#
+DolimatePermChatRead = Utiliser le chat DoliMate IA
+
+#
+# Left sidebar menu
+#
+DolimateMenuChat = Chat
+DolimateMenuHistory = Historique des chats
+DolimateMenuSettings = Paramètres
+
+#
+# Chat interface
+#
+DolimateChatTitle = Assistant IA DoliMate
+DolimateChatNewChat = Nouveau chat
+DolimateChatNewChatTooltip = Démarrer une nouvelle conversation
+DolimateChatClearChat = Effacer le chat
+DolimateChatClearChatTooltip = Supprimer cette conversation
+DolimateChatClearConfirm = Êtes-vous sûr de vouloir supprimer cette conversation ? Cette action est irréversible.
+DolimateChatConversationNotFound = La conversation demandée est introuvable. Démarrage d'un nouveau chat.
+DolimateChatLoadingHistory = Chargement de l'historique...
+DolimateChatWelcomeTitle = Comment puis-je vous aider aujourd'hui ?
+DolimateChatWelcomeDesc = Posez une question, enregistrez un message vocal ou joignez des justificatifs et documents (images, PDF ou audio) pour commencer.
+DolimateChatSenderUser = Vous
+DolimateChatThinking = Réflexion en cours...
+DolimateChatPlaceholder = Écrivez un message...
+DolimateChatSend = Envoyer
+DolimateChatAttachFile = Joindre des fichiers (images, PDF, audio)
+DolimateChatTakePhoto = Prendre une photo
+DolimateChatTakePhotoTooltip = Prendre une photo avec l'appareil photo
+DolimatePwaNavLabel = Navigation rapide DoliMate
+DolimatePwaHistory = Historique
+DolimatePwaHistoryTooltip = Ouvrir l'historique des chats
+DolimatePwaFullDolibarr = Dolibarr complet
+DolimatePwaFullDolibarrTooltip = Ouvrir dans l'interface Dolibarr complète
+DolimatePwaBackToChat = Chat
+DolimatePwaBackToChatTooltip = Retour au chat
+DolimateChatRemoveAttachment = Supprimer la pièce jointe
+DolimateChatPreviewAttachment = Prévisualiser la pièce jointe
+DolimateChatPreviewAudio = Lire la pièce jointe audio
+DolimateChatClosePreview = Fermer
+DolimateChatOpenInNewTab = Ouvrir dans un nouvel onglet
+DolimateChatQualityLabel = Qualité d'image
+DolimateChatQualityTooltip = Choisissez le mode de compression des images jointes avant l'envoi
+DolimateChatQualityReceipt = Justificatif / Doc (~250 Ko)
+DolimateChatQualityHigh = Haute qualité (max. 2 Mo)
+DolimateChatCompressing = Compression des images...
+DolimateChatRecordVoice = Enregistrer un message vocal
+DolimateChatRecording = Enregistrement...
+DolimateChatStopRecording = Arrêter
+DolimateChatCancelRecording = Annuler
+DolimateChatInputHint = Entrée pour envoyer, Maj+Entrée pour un saut de ligne. Glissez-déposez ou collez des fichiers (images, PDF, audio ; max. 10 Mo par fichier).
+DolimateChatDismissError = Fermer l'erreur
+DolimateChatOpenSetup = Ouvrir la configuration de DoliMate
+DolimateChatErrorModuleDisabled = Le module DoliMate n'est pas activé.
+DolimateChatErrorMethodNotAllowed = Méthode non autorisée.
+DolimateChatErrorInvalidToken = Jeton de sécurité invalide ou expiré. Veuillez recharger la page et réessayer.
+DolimateChatErrorInvalidAction = Action de chat demandée invalide.
+DolimateChatErrorEmptyMessage = Veuillez saisir un message ou joindre un fichier avant d'envoyer.
+DolimateChatErrorInvalidFileType = Type de fichier non pris en charge. Les types autorisés sont les images (JPG, PNG, WebP), PDF et audio.
+DolimateChatErrorFileEmpty = Le fichier sélectionné est vide.
+DolimateChatErrorFileTooLarge = Le fichier sélectionné dépasse la taille maximale autorisée (%s).
+DolimateChatErrorTooManyFiles = Vous pouvez joindre au maximum %s fichiers par message.
+DolimateChatErrorTotalSizeTooLarge = La taille totale des pièces jointes dépasse le maximum autorisé (%s).
+DolimateChatErrorCompressionFailed = Impossible de compresser l'image « %s ». Veuillez essayer une autre image.
+DolimateChatErrorMicUnsupported = L'enregistrement vocal n'est pas pris en charge par ce navigateur ou nécessite une connexion HTTPS sécurisée.
+DolimateChatErrorMicPermissionDenied = L'accès au microphone a été refusé. Veuillez autoriser le microphone dans les paramètres de votre navigateur.
+DolimateChatErrorMicNotFound = Aucun microphone n'a été détecté sur cet appareil.
+DolimateChatErrorMicStartFailed = Impossible de démarrer l'enregistrement vocal. Veuillez vérifier votre microphone et réessayer.
+DolimateChatErrorMicEmpty = L'enregistrement vocal était vide. Veuillez réessayer.
+DolimateChatErrorUploadFailed = Échec du téléversement de la pièce jointe. Veuillez réessayer.
+DolimateChatErrorEmptyReply = Le fournisseur d'IA a renvoyé une réponse vide.
+DolimateChatErrorNetwork = Impossible de joindre le serveur. Veuillez vérifier votre connexion et réessayer.
+DolimateChatErrorOffline = Vous semblez être hors ligne. Veuillez vérifier votre connexion Internet et réessayer.
+DolimateChatErrorTimeout = Le serveur a dépassé le délai d'attente lors du traitement de votre demande. Veuillez réessayer.
+DolimateChatErrorServer = Le serveur a rencontré une erreur (HTTP %s). Veuillez réessayer.
+DolimateChatErrorInvalidResponse = Réponse invalide reçue du serveur. Veuillez réessayer.
+DolimateChatErrorUnexpected = Une erreur inattendue s'est produite. Veuillez réessayer.
+DolimateChatErrorHistoryLoad = Échec du chargement de l'historique des chats. Veuillez réessayer.
+DolimateChatErrorHistorySave = Échec de l'enregistrement de la conversation dans la base de données.
+DolimateChatErrorHistorySaveDetail = Échec de l'enregistrement de la conversation dans la base de données (%s).
+DolimateChatErrorClearFailed = Échec de la suppression de l'historique des chats. Veuillez réessayer.
+DolimateChatErrorMaxToolIterations = L'assistant IA a atteint le nombre maximal d'étapes d'outils sans terminer sa réponse. Veuillez réessayer.
+
+#
+# Floating side panel & page context
+#
+DolimateDrawerTitle = DoliMate
+DolimateDrawerOpenTooltip = Ouvrir l'assistant IA DoliMate
+DolimateDrawerCloseTooltip = Fermer le panneau DoliMate
+DolimateDrawerOpenFullScreen = Ouvrir en plein écran
+DolimateDrawerClose = Fermer
+DolimateDrawerIframeTitle = Assistant IA DoliMate
+DolimateContextDetach = Détacher le contexte de la page
+DolimateContextCurrentPage = Page actuelle
+DolimateContextElementInvoiceSupplier = Facture fournisseur
+DolimateContextElementCustomerInvoice = Facture client
+DolimateContextElementThirdparty = Tiers
+DolimateContextElementProposal = Devis
+DolimateContextElementOrder = Commande client
+DolimateContextElementSupplierOrder = Commande fournisseur
+DolimateContextElementProduct = Produit / Service
+DolimateContextElementProject = Projet
+DolimateContextElementContact = Contact
+DolimateContextElementContract = Contrat
+DolimateContextElementExpenseReport = Note de frais
+DolimateContextElementBankAccount = Compte bancaire
+DolimateContextElementAccounting = Comptabilité
+DolimateContextElementTicket = Ticket
+DolimateContextListSuffix = (liste)
+DolimateContextGenericList = Vue liste
+DolimateContextListInvoiceSupplier = Factures fournisseurs (liste)
+DolimateContextListCustomerInvoice = Factures clients (liste)
+DolimateContextListThirdparty = Tiers (liste)
+DolimateContextListProposal = Devis (liste)
+DolimateContextListOrder = Commandes clients (liste)
+DolimateContextListSupplierOrder = Commandes fournisseurs (liste)
+DolimateContextListProduct = Produits / Services (liste)
+DolimateContextListProject = Projets (liste)
+DolimateContextListContact = Contacts (liste)
+DolimateContextListContract = Contrats (liste)
+DolimateContextListExpenseReport = Notes de frais (liste)
+DolimateContextListBankAccount = Comptes bancaires (liste)
+DolimateContextListAccounting = Comptabilité (liste)
+DolimateContextListTicket = Tickets (liste)
+
+#
+# Chat history page
+#
+DolimateHistoryTitle = Historique des chats
+DolimateHistoryColTitle = Conversation
+DolimateHistoryColDate = Dernière activité
+DolimateHistoryColMessages = Messages
+DolimateHistoryColActions = Actions
+DolimateHistoryOpen = Ouvrir
+DolimateHistoryDelete = Supprimer
+DolimateHistoryDeleteTitle = Supprimer la conversation
+DolimateHistoryDeleteConfirm = Êtes-vous sûr de vouloir supprimer cette conversation et tous ses messages ? Cette action est irréversible.
+DolimateHistoryDeleteSuccess = Conversation supprimée.
+DolimateHistoryDeleteError = Échec de la suppression de la conversation.
+DolimateHistoryEmpty = Aucune conversation précédente pour le moment.
+DolimateHistoryStartChat = Démarrer un nouveau chat
+DolimateHistoryUntitledConversation = Conversation sans titre
+DolimateHistoryLoadError = Échec du chargement de l'historique des conversations.
+
+#
+# ERP Tools
+#
+DolimateToolErrorUnknownTool = Outil ERP demandé inconnu : %s
+DolimateToolErrorMissingParam = Paramètre obligatoire manquant ou invalide : %s
+DolimateToolErrorInvalidParam = Valeur invalide pour le paramètre : %s
+DolimateToolErrorModuleDisabled = Le module Dolibarr requis n'est pas activé : %s
+DolimateToolErrorNoPermissionThirdpartyRead = Vous n'avez pas la permission de consulter les tiers.
+DolimateToolErrorNoPermissionThirdpartyCreate = Vous n'avez pas la permission de créer des tiers.
+DolimateToolErrorNoPermissionThirdpartyEdit = Vous n'avez pas la permission de modifier les tiers.
+DolimateToolErrorNoPermissionSupplierInvoiceCreate = Vous n'avez pas la permission de créer des factures fournisseurs.
+DolimateToolErrorNoPermissionSupplierInvoiceEdit = Vous n'avez pas la permission de modifier les factures fournisseurs.
+DolimateToolErrorNoPermissionProductRead = Vous n'avez pas la permission de consulter les produits ou services.
+DolimateToolErrorNoPermissionCustomerInvoiceRead = Vous n'avez pas la permission de consulter les factures clients.
+DolimateToolErrorNoPermissionSupplierInvoiceRead = Vous n'avez pas la permission de consulter les factures fournisseurs.
+DolimateToolErrorNoPermissionSupplierInvoiceValidate = Vous n'avez pas la permission de valider les factures fournisseurs.
+DolimateToolErrorNoPermissionProposalRead = Vous n'avez pas la permission de consulter les devis.
+DolimateToolErrorNoPermissionProposalCreate = Vous n'avez pas la permission de créer des devis.
+DolimateToolErrorNoPermissionProposalEdit = Vous n'avez pas la permission de modifier les devis.
+DolimateToolErrorNoPermissionProposalValidate = Vous n'avez pas la permission de valider les devis.
+DolimateToolErrorNoPermissionCustomerInvoiceCreate = Vous n'avez pas la permission de créer des factures clients.
+DolimateToolErrorNoPermissionCustomerInvoiceEdit = Vous n'avez pas la permission de modifier les factures clients.
+DolimateToolErrorNoPermissionCustomerInvoiceValidate = Vous n'avez pas la permission de valider les factures clients.
+DolimateToolErrorDbQuery = Échec de la requête base de données : %s
+DolimateToolErrorThirdpartyNotFound = Le tiers avec l'ID %s est introuvable.
+DolimateToolErrorSupplierInvoiceNotFound = La facture fournisseur avec l'ID %s est introuvable.
+DolimateToolErrorSupplierInvoiceRefNotFound = La facture fournisseur « %s » est introuvable.
+DolimateToolErrorCustomerInvoiceNotFound = La facture client « %s » est introuvable.
+DolimateToolErrorProposalNotFound = Le devis « %s » est introuvable.
+DolimateToolErrorSupplierInvoiceNotDraft = Seules les factures fournisseurs au statut brouillon peuvent être modifiées ou validées.
+DolimateToolErrorSupplierInvoiceNoLines = Impossible de valider une facture fournisseur sans aucune ligne.
+DolimateToolErrorSupplierInvoiceValidateFailed = Échec de la validation de la facture fournisseur : %s
+DolimateToolErrorSupplierInvoiceInvalidLine = L'ID de ligne spécifié n'appartient pas à cette facture fournisseur.
+DolimateToolErrorSupplierInvoiceLineUpdateFailed = Échec de la mise à jour de la ligne de facture fournisseur : %s
+DolimateToolErrorSupplierInvoiceLineDeleteFailed = Échec de la suppression de la ligne de facture fournisseur : %s
+DolimateToolErrorCustomerInvoiceNotDraft = Seules les factures clients au statut brouillon peuvent être modifiées ou validées.
+DolimateToolErrorCustomerInvoiceNoLines = Impossible de valider une facture client sans aucune ligne.
+DolimateToolErrorCustomerInvoiceValidateFailed = Échec de la validation de la facture client : %s
+DolimateToolErrorCustomerInvoiceInvalidLine = L'ID de ligne spécifié n'appartient pas à cette facture client.
+DolimateToolErrorCustomerInvoiceLineUpdateFailed = Échec de la mise à jour de la ligne de facture client : %s
+DolimateToolErrorCustomerInvoiceLineDeleteFailed = Échec de la suppression de la ligne de facture client : %s
+DolimateToolErrorProposalNotDraft = Seuls les devis au statut brouillon peuvent être modifiés ou validés.
+DolimateToolErrorProposalNoLines = Impossible de valider un devis sans aucune ligne.
+DolimateToolErrorProposalValidateFailed = Échec de la validation du devis : %s
+DolimateToolErrorProposalInvalidLine = L'ID de ligne spécifié n'appartient pas à ce devis.
+DolimateToolErrorProposalLineUpdateFailed = Échec de la mise à jour de la ligne de devis : %s
+DolimateToolErrorProposalLineDeleteFailed = Échec de la suppression de la ligne de devis : %s
+DolimateToolErrorReopenNotValidated = Seuls les documents validés peuvent être repassés en brouillon.
+DolimateToolErrorReopenAlreadyPaid = Les factures payées ne peuvent pas être repassées en brouillon.
+DolimateToolErrorReopenAlreadyBooked = Cette facture est déjà transférée dans le grand livre et ne peut pas être repassée en brouillon.
+DolimateToolErrorReopenFailed = Échec du retour du document au statut brouillon : %s
+DolimateToolErrorProductNotFound = Le produit ou service avec l'ID %s est introuvable.
+DolimateToolErrorThirdpartyCreateFailed = Échec de la création du tiers : %s
+DolimateToolErrorThirdpartyUpdateFailed = Échec de la mise à jour du tiers : %s
+DolimateToolErrorThirdpartyNoFieldsToUpdate = Aucun champ à mettre à jour n'a été fourni.
+DolimateToolErrorSupplierInvoiceCreateFailed = Échec de la création du brouillon de facture fournisseur : %s
+DolimateToolErrorSupplierInvoiceLineFailed = Échec de l'ajout de la ligne de facture « %s » : %s
+DolimateToolErrorProposalCreateFailed = Échec de la création du brouillon de devis : %s
+DolimateToolErrorProposalLineFailed = Échec de l'ajout de la ligne de devis « %s » : %s
+DolimateToolErrorCustomerInvoiceCreateFailed = Échec de la création du brouillon de facture client : %s
+DolimateToolErrorCustomerInvoiceLineFailed = Échec de l'ajout de la ligne de facture client « %s » : %s
+DolimateToolErrorExtraFieldSaveFailed = Échec de l'enregistrement de l'attribut supplémentaire de suivi IA sur la facture : %s
+DolimateToolErrorInvalidDate = Format de date invalide pour %s (format attendu AAAA-MM-JJ).
+DolimateToolErrorInvalidLine = Ligne de facture invalide à l'index %s : %s
+DolimateToolErrorInvalidProposalLine = Ligne de devis invalide à l'index %s : %s
+DolimateToolErrorLineMustBeObject = la ligne doit être un objet
+DolimateToolErrorInvalidVatRate = Le taux de TVA doit être compris entre 0 et 100.
+DolimateToolErrorAttachmentDirFailed = Impossible de créer le répertoire de documents de la facture pour la pièce jointe.
+DolimateToolErrorAttachmentWriteFailed = Impossible d'enregistrer le justificatif joint « %s » sur la facture.
+DolimateToolErrorUnexpected = Une erreur inattendue s'est produite lors de l'exécution de l'outil %s.
+
+#
+# Company Registry
+#
+DolimateRegistryNameFiYtj = Finlande YTJ (PRH)
+DolimateRegistryNameEuVies = VIES UE
+DolimateRegistryErrorNetwork = Impossible de joindre le registre des entreprises %s : %s
+DolimateRegistryErrorHttp = Le registre des entreprises %s a renvoyé une erreur (HTTP %s).
+DolimateRegistryErrorUnavailable = Le registre des entreprises %s est temporairement indisponible. Veuillez réessayer ultérieurement.
+DolimateRegistryErrorInvalidResponse = Réponse invalide ou illisible reçue du registre des entreprises %s.
+DolimateRegistryErrorInvalidVatFormat = Format de numéro de TVA intracommunautaire invalide : %s. Préfixe pays UE à 2 lettres suivi de chiffres attendu (par exemple, FI12345678 ou DE123456789).
+DolimateRegistryErrorVatNotValid = Le numéro de TVA %s n'est pas valide selon VIES UE.
+DolimateRegistryErrorNoAdapterForCountry = Aucun adaptateur de registre local n'est disponible pour le pays %s. Vous pouvez toutefois vérifier les entreprises de l'UE en fournissant leur numéro de TVA intracommunautaire.
+DolimateRegistryErrorUnknownRegistry = Registre des entreprises non pris en charge : %s
+DolimateRegistryWarningViesUnavailable = La validation de TVA VIES UE est temporairement indisponible ; les données ont été chargées uniquement depuis %s.
+DolimateRegistryWarningYtjUnavailable = L'enrichissement YTJ Finlande est temporairement indisponible ; les données ont été chargées uniquement depuis VIES UE.
+DolimateWebContactErrorGeminiRequired = La recherche publique de coordonnées sur le Web nécessite que Google Gemini soit configuré comme fournisseur d'IA.
+DolimateWebContactErrorUnavailable = La recherche publique de coordonnées sur le Web est temporairement indisponible : %s
+DolimateWebContactErrorParseFailed = Impossible d'extraire des coordonnées vérifiées depuis la réponse de recherche Web.
+DolimateWebContactNotFound = Aucune coordonnée publique vérifiée n'a été trouvée pour %s.
+DolimateWebContactNoticePublicSources = Les coordonnées ont été récupérées depuis des sources Web publiques.
+
+#
+# About page
+#
+About = À propos
+DolimateAbout = À propos de DoliMate
+DolimateAboutPage = Page À propos de DoliMate
+DolimateAboutModuleInfo = Informations sur le module
+DolimateAboutFieldModule = Module
+DolimateAboutFieldVersion = Version
+DolimateAboutFieldAuthor = Auteur / Éditeur
+DolimateAboutFieldLicense = Licence
+DolimateAboutFieldRequirements = Prérequis
+DolimateAboutFieldPricingModel = Modèle API et facturation
+DolimateAboutLicenseValue = Distribué sous licence %s (voir le fichier COPYING pour plus de détails).
+DolimateAboutRequirementsValue = Dolibarr ERP & CRM 20–24, PHP 8.1+, extension PHP cURL et votre propre clé API Google Gemini ou OpenAI.
+DolimateAboutPricingModelValue = Paiement unique, votre propre clé API (BYOK) — aucun frais mensuel versé à DoliMate.
+DolimateAboutLinkSetup = Ouvrir la configuration
+DolimateAboutLinkChat = Ouvrir le chat DoliMate
+DolimateAboutLinkDocs = Consulter la documentation (README)
+DolimateAboutFeaturesTitle = Fonctionnalités clés
+DolimateAboutFeatureSidePanelTitle = Panneau latéral global avec contexte de page
+DolimateAboutFeatureSidePanelDesc = Tiroir d'assistant IA rétractable et redimensionnable accessible depuis n'importe quelle page Dolibarr avec détection automatique de la fiche ou de la liste active.
+DolimateAboutFeatureOcrTitle = OCR des justificatifs et facturation fournisseur
+DolimateAboutFeatureOcrDesc = Analyse multi-fichiers des reçus et PDF avec arrondi HT de TVA à 6 décimales, création de brouillons de factures fournisseurs, archivage permanent des pièces jointes et marquage IA optionnel.
+DolimateAboutFeatureAccountingTitle = Ventilation comptable
+DolimateAboutFeatureAccountingDesc = Suggestions automatiques issues du plan comptable, outils de ventilation par l'IA et panneau de ventilation comptable intégré en option sur les fiches de factures fournisseurs.
+DolimateAboutFeatureSalesTitle = Facturation client et devis
+DolimateAboutFeatureSalesDesc = Créez des brouillons de factures clients et de devis, ajoutez/modifiez/supprimez des lignes, validez les documents et repassez en brouillon les pièces impayées et non transférées en comptabilité.
+DolimateAboutFeatureRegistryTitle = Recherche YTJ / VIES et enrichissement des contacts
+DolimateAboutFeatureRegistryDesc = Adaptateurs intégrés pour les registres Finlande PRH/YTJ v3 et TVA VIES UE, plus recherche de coordonnées publiques vérifiées via Gemini Google Search Grounding.
+DolimateAboutFeaturePwaTitle = PWA mobile et saisie vocale
+DolimateAboutFeaturePwaDesc = Application Web mobile autonome installable avec capture photo directe des justificatifs, compression d'image côté client et enregistrement vocal dans le navigateur.
+DolimateAboutReadmeTitle = Documentation complète (README)
+
+#
+# Sample page
+#
+DolimateArea = Accueil DoliMate
+MyPageName = Ma page
+
+#
+# Sample widget
+#
+MyWidget = Mon widget
+MyWidgetDescription = Description de mon widget

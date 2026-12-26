@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="DoliMate">
+  <defs>
+    <linearGradient id="dolimateBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d476d"/>
+      <stop offset="100%" stop-color="#1d304b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#dolimateBg)"/>
+  <g fill="#ffffff">
+    <rect x="116" y="132" width="280" height="204" rx="52" ry="52"/>
+    <path d="M174 328 L142 384 L224 336 Z"/>
+  </g>
+  <path d="M256 172 C261 208 274 221 310 226 C274 231 261 244 256 280 C251 244 238 231 202 226 C238 221 251 208 256 172 Z" fill="#263c5c"/>
+</svg>
