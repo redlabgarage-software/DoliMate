@@ -86,8 +86,8 @@ $backtopage = GETPOST('backtopage', 'alpha');
 $defaultProvider = 'gemini';
 $defaultModel = 'gemini-2.5-flash';
 $allowedProviders = array(
-	'gemini' => $langs->trans('DolimateProviderGemini'),
-	'openai' => $langs->trans('DolimateProviderOpenAI'),
+	'gemini' => $langs->transnoentitiesnoconv('DolimateProviderGemini'),
+	'openai' => $langs->transnoentitiesnoconv('DolimateProviderOpenAI'),
 );
 
 /**
@@ -263,7 +263,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			} elseif ($testResult['error'] === 'CURL_MISSING') {
 				setEventMessages($langs->trans('DolimateErrorCurlMissing'), null, 'errors');
 			} else {
-				$detail = $testResult['error'] !== '' ? $testResult['error'] : $langs->trans('DolimateErrorUnknown');
+				$detail = $testResult['error'] !== '' ? $testResult['error'] : $langs->transnoentitiesnoconv('DolimateErrorUnknown');
 				setEventMessages(
 					$langs->trans('DolimateTestConnectionError', $providerLabel, (string) $testResult['http_code'], $detail),
 					null,
@@ -339,6 +339,7 @@ print '<style>'
 	.'.dolimate-setup-guide-body li{margin-bottom:8px;}'
 	.'.dolimate-setup-guide-body ul{margin:6px 0 0 18px;padding:0;list-style-type:disc;}'
 	.'.dolimate-setup-guide-body ul li{margin-bottom:4px;}'
+	.'.dolimate-setup-guide-note{margin:10px 0 0 0;padding:8px 12px;border-radius:4px;background:rgba(38,60,92,0.05);border:1px solid rgba(38,60,92,0.12);}'
 	.'</style>';
 print '<details class="dolimate-setup-guide"'.(!$hasSavedApiKey ? ' open' : '').'>';
 print '<summary><span class="fa fa-info-circle paddingright"></span>'.$langs->trans('DolimateSetupGuideTitle').'</summary>';
@@ -349,12 +350,15 @@ print '<li><strong>'.$langs->trans('DolimateSetupGuideStepGeminiTitle').'</stron
 print '<li><strong>'.$langs->trans('DolimateSetupGuideStepOpenAITitle').'</strong> — '.$langs->trans('DolimateSetupGuideStepOpenAIDesc', $openaiKeyLink).'</li>';
 print '<li><strong>'.$langs->trans('DolimateSetupGuideStepActivateTitle').'</strong>';
 print '<ul>';
-print '<li>'.$langs->trans('DolimateSetupGuideStepActivateSave', $langs->trans('Save'), $langs->trans('DolimateRefreshModels'), $langs->trans('DolimateTestConnection')).'</li>';
-print '<li>'.$langs->trans('DolimateSetupGuideStepActivatePerms', $langs->trans('DolimatePermChatRead')).'</li>';
+print '<li>'.$langs->trans('DolimateSetupGuideStepActivateSave', $langs->transnoentitiesnoconv('Save'), $langs->transnoentitiesnoconv('DolimateRefreshModels'), $langs->transnoentitiesnoconv('DolimateTestConnection')).'</li>';
+print '<li>'.$langs->trans('DolimateSetupGuideStepActivatePerms', $langs->transnoentitiesnoconv('DolimatePermChatRead')).'</li>';
 print '<li>'.$langs->trans('DolimateSetupGuideStepActivatePwa').'</li>';
 print '</ul>';
 print '</li>';
 print '</ol>';
+print '<div class="dolimate-setup-guide-note">';
+print '<strong><span class="fa fa-check-circle paddingright"></span>'.$langs->trans('DolimateSetupGuideRecommendedModelTitle').'</strong> — '.$langs->trans('DolimateSetupGuideRecommendedModelDesc', $langs->transnoentitiesnoconv('DolimateRefreshModels'));
+print '</div>';
 print '</div>';
 print '</details>';
 
@@ -389,7 +393,7 @@ print '<td>';
 print $form->textwithpicto($langs->trans('DolimateAIApiKey'), $langs->trans('DolimateAIApiKeyTooltip'));
 print '</td>';
 print '<td>';
-print '<input type="password" name="dolimate_ai_api_key" id="dolimate_ai_api_key" class="minwidth300" value="" autocomplete="new-password" placeholder="'.dol_escape_htmltag($langs->trans($hasSavedApiKey ? 'DolimateAIApiKeyPlaceholderSaved' : 'DolimateAIApiKeyPlaceholderEmpty')).'">';
+print '<input type="password" name="dolimate_ai_api_key" id="dolimate_ai_api_key" class="minwidth300" value="" autocomplete="new-password" placeholder="'.dol_escape_htmltag($langs->transnoentitiesnoconv($hasSavedApiKey ? 'DolimateAIApiKeyPlaceholderSaved' : 'DolimateAIApiKeyPlaceholderEmpty')).'">';
 print '<br><span class="opacitymedium small">';
 print $langs->trans($hasSavedApiKey ? 'DolimateAIApiKeyConfigured' : 'DolimateAIApiKeyNotConfigured');
 print '</span>';

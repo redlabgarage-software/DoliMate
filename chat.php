@@ -81,8 +81,8 @@ $aiService = new AIService($db, $langs);
 $isConfigured = $aiService->isConfigured();
 $providerKey = $aiService->getProvider();
 $providerLabel = ($providerKey === AIService::PROVIDER_OPENAI)
-	? $langs->trans('DolimateProviderOpenAI')
-	: $langs->trans('DolimateProviderGemini');
+	? $langs->transnoentitiesnoconv('DolimateProviderOpenAI')
+	: $langs->transnoentitiesnoconv('DolimateProviderGemini');
 $modelName = $aiService->getModel();
 
 $csrfToken = newToken();
@@ -293,21 +293,21 @@ print '<div class="dolimate-chat-wrapper" id="dolimate-chat-app">';
 
 if (!$isConfigured) {
 	print '<div class="warning dolimate-chat-config-warning">';
-	print dol_escape_htmltag($langs->trans('DolimateAIErrorNotConfigured'));
+	print dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateAIErrorNotConfigured'));
 	if ($user->admin) {
 		$setupTargetAttr = $isEmbedMode ? ' target="_top"' : '';
-		print ' <a href="'.dol_escape_htmltag($setupUrl).'"'.$setupTargetAttr.'>'.dol_escape_htmltag($langs->trans('DolimateChatOpenSetup')).'</a>';
+		print ' <a href="'.dol_escape_htmltag($setupUrl).'"'.$setupTargetAttr.'>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatOpenSetup')).'</a>';
 	}
 	print '</div>';
 }
 
 if ($convNotFound) {
 	print '<div class="warning dolimate-chat-config-warning">';
-	print dol_escape_htmltag($langs->trans('DolimateChatConversationNotFound'));
+	print dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatConversationNotFound'));
 	print '</div>';
 }
 
-$headerDisplayTitle = ($activeConvTitle !== '') ? $activeConvTitle : $langs->trans('DolimateChatTitle');
+$headerDisplayTitle = ($activeConvTitle !== '') ? $activeConvTitle : $langs->transnoentitiesnoconv('DolimateChatTitle');
 
 print '<div class="dolimate-chat-card">';
 
@@ -317,18 +317,18 @@ print '<div class="dolimate-pwa-topbar-left">';
 print '<span class="dolimate-pwa-brand-icon" aria-hidden="true"><span class="fas fa-robot"></span></span>';
 print '<span class="dolimate-pwa-title" id="dolimate-pwa-header-title">'.dol_escape_htmltag($headerDisplayTitle).'</span>';
 print '</div>';
-print '<nav class="dolimate-pwa-actions" aria-label="'.dol_escape_htmltag($langs->trans('DolimatePwaNavLabel')).'">';
-print '<button type="button" id="dolimate-pwa-new-chat-btn" class="dolimate-pwa-action-btn" title="'.dol_escape_htmltag($langs->trans('DolimateChatNewChatTooltip')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimateChatNewChat')).'">';
+print '<nav class="dolimate-pwa-actions" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaNavLabel')).'">';
+print '<button type="button" id="dolimate-pwa-new-chat-btn" class="dolimate-pwa-action-btn" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatNewChatTooltip')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatNewChat')).'">';
 print '<span class="fas fa-plus" aria-hidden="true"></span>';
-print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->trans('DolimateChatNewChat')).'</span>';
+print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatNewChat')).'</span>';
 print '</button>';
-print '<a href="'.dol_escape_htmltag($historyPwaUrl).'" id="dolimate-pwa-history-link" class="dolimate-pwa-action-btn" title="'.dol_escape_htmltag($langs->trans('DolimatePwaHistoryTooltip')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimatePwaHistory')).'">';
+print '<a href="'.dol_escape_htmltag($historyPwaUrl).'" id="dolimate-pwa-history-link" class="dolimate-pwa-action-btn" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaHistoryTooltip')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaHistory')).'">';
 print '<span class="fas fa-history" aria-hidden="true"></span>';
-print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->trans('DolimatePwaHistory')).'</span>';
+print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaHistory')).'</span>';
 print '</a>';
-print '<a href="'.dol_escape_htmltag($fullDolibarrUrl).'" id="dolimate-pwa-full-erp-link" class="dolimate-pwa-action-btn dolimate-pwa-action-erp" title="'.dol_escape_htmltag($langs->trans('DolimatePwaFullDolibarrTooltip')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimatePwaFullDolibarr')).'">';
+print '<a href="'.dol_escape_htmltag($fullDolibarrUrl).'" id="dolimate-pwa-full-erp-link" class="dolimate-pwa-action-btn dolimate-pwa-action-erp" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaFullDolibarrTooltip')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaFullDolibarr')).'">';
 print '<span class="fas fa-th-large" aria-hidden="true"></span>';
-print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->trans('DolimatePwaFullDolibarr')).'</span>';
+print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaFullDolibarr')).'</span>';
 print '</a>';
 print '</nav>';
 print '</div>';
@@ -343,13 +343,13 @@ print '<span class="dolimate-chat-header-badge">'.dol_escape_htmltag($providerLa
 print '</div>';
 print '</div>';
 print '<div class="dolimate-chat-header-actions">';
-print '<button type="button" id="dolimate-new-chat-btn" class="dolimate-btn-new-chat" title="'.dol_escape_htmltag($langs->trans('DolimateChatNewChatTooltip')).'">';
+print '<button type="button" id="dolimate-new-chat-btn" class="dolimate-btn-new-chat" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatNewChatTooltip')).'">';
 print '<span class="fas fa-plus" aria-hidden="true"></span>';
-print '<span>'.dol_escape_htmltag($langs->trans('DolimateChatNewChat')).'</span>';
+print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatNewChat')).'</span>';
 print '</button>';
-print '<button type="button" id="dolimate-clear-chat-btn" class="dolimate-btn-clear-chat" title="'.dol_escape_htmltag($langs->trans('DolimateChatClearChatTooltip')).'"'.($activeConvId === '' ? ' disabled' : '').'>';
+print '<button type="button" id="dolimate-clear-chat-btn" class="dolimate-btn-clear-chat" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatClearChatTooltip')).'"'.($activeConvId === '' ? ' disabled' : '').'>';
 print '<span class="fas fa-trash-alt" aria-hidden="true"></span>';
-print '<span>'.dol_escape_htmltag($langs->trans('DolimateChatClearChat')).'</span>';
+print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatClearChat')).'</span>';
 print '</button>';
 print '</div>';
 print '</div>';
@@ -359,14 +359,14 @@ print '<div class="dolimate-chat-messages" id="dolimate-chat-messages" role="log
 
 print '<div class="dolimate-chat-empty dolimate-hidden" id="dolimate-chat-empty">';
 print '<div class="dolimate-chat-empty-icon" aria-hidden="true"><span class="fas fa-comments"></span></div>';
-print '<h3>'.dol_escape_htmltag($langs->trans('DolimateChatWelcomeTitle')).'</h3>';
-print '<p>'.dol_escape_htmltag($langs->trans('DolimateChatWelcomeDesc')).'</p>';
+print '<h3>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatWelcomeTitle')).'</h3>';
+print '<p>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatWelcomeDesc')).'</p>';
 print '</div>';
 
 // Loading indicator (hidden by default)
 print '<div class="dolimate-chat-loading dolimate-hidden" id="dolimate-chat-loading" role="status">';
 print '<span class="dolimate-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
-print '<span id="dolimate-chat-loading-text">'.dol_escape_htmltag($langs->trans('DolimateChatThinking')).'</span>';
+print '<span id="dolimate-chat-loading-text">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatThinking')).'</span>';
 print '</div>';
 
 print '</div>'; // .dolimate-chat-messages
@@ -377,7 +377,7 @@ print '<div class="dolimate-chat-error-content">';
 print '<span class="fas fa-exclamation-circle" aria-hidden="true"></span>';
 print '<span id="dolimate-chat-error-text"></span>';
 print '</div>';
-print '<button type="button" class="dolimate-chat-error-close" id="dolimate-chat-error-close" aria-label="'.dol_escape_htmltag($langs->trans('DolimateChatDismissError')).'">&times;</button>';
+print '<button type="button" class="dolimate-chat-error-close" id="dolimate-chat-error-close" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatDismissError')).'">&times;</button>';
 print '</div>';
 
 // Composer form
@@ -388,24 +388,24 @@ print '<input type="hidden" name="token" value="'.dol_escape_htmltag($csrfToken)
 print '<div class="dolimate-context-pill dolimate-hidden" id="dolimate-context-pill" role="status">';
 print '<span class="dolimate-context-pill-icon" aria-hidden="true"><span class="fas fa-compass"></span></span>';
 print '<span class="dolimate-context-pill-text" id="dolimate-context-pill-text"></span>';
-print '<button type="button" class="dolimate-context-pill-close" id="dolimate-context-pill-close" title="'.dol_escape_htmltag($langs->trans('DolimateContextDetach')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimateContextDetach')).'">&times;</button>';
+print '<button type="button" class="dolimate-context-pill-close" id="dolimate-context-pill-close" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateContextDetach')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateContextDetach')).'">&times;</button>';
 print '</div>';
 
 // Active voice recording indicator bar (hidden unless recording)
 print '<div class="dolimate-recording-bar dolimate-hidden" id="dolimate-recording-bar" role="status" aria-live="polite">';
 print '<div class="dolimate-recording-status">';
 print '<span class="dolimate-recording-dot" aria-hidden="true"></span>';
-print '<span class="dolimate-recording-label">'.dol_escape_htmltag($langs->trans('DolimateChatRecording')).'</span>';
+print '<span class="dolimate-recording-label">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatRecording')).'</span>';
 print '<span class="dolimate-recording-timer" id="dolimate-recording-timer">00:00</span>';
 print '</div>';
 print '<div class="dolimate-recording-actions">';
-print '<button type="button" id="dolimate-recording-stop" class="dolimate-btn-rec-stop" title="'.dol_escape_htmltag($langs->trans('DolimateChatStopRecording')).'">';
+print '<button type="button" id="dolimate-recording-stop" class="dolimate-btn-rec-stop" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatStopRecording')).'">';
 print '<span class="fas fa-stop" aria-hidden="true"></span>';
-print '<span>'.dol_escape_htmltag($langs->trans('DolimateChatStopRecording')).'</span>';
+print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatStopRecording')).'</span>';
 print '</button>';
-print '<button type="button" id="dolimate-recording-cancel" class="dolimate-btn-rec-cancel" title="'.dol_escape_htmltag($langs->trans('DolimateChatCancelRecording')).'">';
+print '<button type="button" id="dolimate-recording-cancel" class="dolimate-btn-rec-cancel" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatCancelRecording')).'">';
 print '<span class="fas fa-times" aria-hidden="true"></span>';
-print '<span>'.dol_escape_htmltag($langs->trans('DolimateChatCancelRecording')).'</span>';
+print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatCancelRecording')).'</span>';
 print '</button>';
 print '</div>';
 print '</div>';
@@ -413,7 +413,7 @@ print '</div>';
 // Image compression status indicator (hidden unless compressing)
 print '<div class="dolimate-compressing-status dolimate-hidden" id="dolimate-compressing-status" role="status" aria-live="polite">';
 print '<span class="fas fa-spinner fa-spin" aria-hidden="true"></span>';
-print '<span>'.dol_escape_htmltag($langs->trans('DolimateChatCompressing')).'</span>';
+print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatCompressing')).'</span>';
 print '</div>';
 
 // Multi-file attachments preview strip (hidden until files are added)
@@ -422,32 +422,32 @@ print '<div class="dolimate-attachments-strip dolimate-hidden" id="dolimate-atta
 print '<div class="dolimate-composer-row">';
 print '<input type="file" id="dolimate-file-input" name="attachments[]" multiple class="dolimate-file-input" accept=".jpg,.jpeg,.png,.webp,.pdf,.m4a,.mp4,.webm,.ogg,.oga,.mp3,.wav,.aac,.flac,image/jpeg,image/png,image/webp,application/pdf,audio/*">';
 print '<input type="file" id="dolimate-camera-input" class="dolimate-file-input" accept="image/*" capture="environment">';
-print '<button type="button" id="dolimate-attach-btn" class="dolimate-btn-attach" title="'.dol_escape_htmltag($langs->trans('DolimateChatAttachFile')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimateChatAttachFile')).'">';
+print '<button type="button" id="dolimate-attach-btn" class="dolimate-btn-attach" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatAttachFile')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatAttachFile')).'">';
 print '<span class="fas fa-paperclip" aria-hidden="true"></span>';
 print '</button>';
-print '<button type="button" id="dolimate-camera-btn" class="dolimate-btn-camera" title="'.dol_escape_htmltag($langs->trans('DolimateChatTakePhotoTooltip')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimateChatTakePhoto')).'">';
+print '<button type="button" id="dolimate-camera-btn" class="dolimate-btn-camera" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatTakePhotoTooltip')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatTakePhoto')).'">';
 print '<span class="fas fa-camera" aria-hidden="true"></span>';
 print '</button>';
-print '<button type="button" id="dolimate-mic-btn" class="dolimate-btn-mic" title="'.dol_escape_htmltag($langs->trans('DolimateChatRecordVoice')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimateChatRecordVoice')).'">';
+print '<button type="button" id="dolimate-mic-btn" class="dolimate-btn-mic" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatRecordVoice')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatRecordVoice')).'">';
 print '<span class="fas fa-microphone" aria-hidden="true"></span>';
 print '</button>';
-print '<textarea id="dolimate-message-input" name="message" class="dolimate-message-input" rows="1" placeholder="'.dol_escape_htmltag($langs->trans('DolimateChatPlaceholder')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimateChatPlaceholder')).'"></textarea>';
+print '<textarea id="dolimate-message-input" name="message" class="dolimate-message-input" rows="1" placeholder="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatPlaceholder')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatPlaceholder')).'"></textarea>';
 print '<button type="submit" id="dolimate-send-btn" class="dolimate-btn-send" disabled>';
 print '<span class="fas fa-paper-plane" aria-hidden="true"></span>';
-print '<span class="dolimate-btn-send-label">'.dol_escape_htmltag($langs->trans('DolimateChatSend')).'</span>';
+print '<span class="dolimate-btn-send-label">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatSend')).'</span>';
 print '</button>';
 print '</div>';
 
 print '<div class="dolimate-composer-footer">';
-print '<div class="dolimate-composer-hint">'.dol_escape_htmltag($langs->trans('DolimateChatInputHint')).'</div>';
-print '<div class="dolimate-quality-control" title="'.dol_escape_htmltag($langs->trans('DolimateChatQualityTooltip')).'">';
+print '<div class="dolimate-composer-hint">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatInputHint')).'</div>';
+print '<div class="dolimate-quality-control" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatQualityTooltip')).'">';
 print '<label for="dolimate-quality-select" class="dolimate-quality-label">';
 print '<span class="fas fa-compress-arrows-alt" aria-hidden="true"></span>';
-print '<span>'.dol_escape_htmltag($langs->trans('DolimateChatQualityLabel')).':</span>';
+print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatQualityLabel')).':</span>';
 print '</label>';
-print '<select id="dolimate-quality-select" class="dolimate-quality-select" aria-label="'.dol_escape_htmltag($langs->trans('DolimateChatQualityLabel')).'">';
-print '<option value="receipt" selected>'.dol_escape_htmltag($langs->trans('DolimateChatQualityReceipt')).'</option>';
-print '<option value="high">'.dol_escape_htmltag($langs->trans('DolimateChatQualityHigh')).'</option>';
+print '<select id="dolimate-quality-select" class="dolimate-quality-select" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatQualityLabel')).'">';
+print '<option value="receipt" selected>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatQualityReceipt')).'</option>';
+print '<option value="high">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatQualityHigh')).'</option>';
 print '</select>';
 print '</div>';
 print '</div>';
@@ -462,13 +462,13 @@ print '<div class="dolimate-preview-dialog" id="dolimate-preview-modal-dialog">'
 print '<div class="dolimate-preview-header">';
 print '<span class="dolimate-preview-title" id="dolimate-preview-modal-title"></span>';
 print '<div class="dolimate-preview-actions">';
-print '<a href="#" target="_blank" rel="noopener noreferrer" class="dolimate-preview-open-tab dolimate-hidden" id="dolimate-preview-modal-open-tab" title="'.dol_escape_htmltag($langs->trans('DolimateChatOpenInNewTab')).'">';
+print '<a href="#" target="_blank" rel="noopener noreferrer" class="dolimate-preview-open-tab dolimate-hidden" id="dolimate-preview-modal-open-tab" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatOpenInNewTab')).'">';
 print '<span class="fas fa-external-link-alt" aria-hidden="true"></span>';
-print '<span>'.dol_escape_htmltag($langs->trans('DolimateChatOpenInNewTab')).'</span>';
+print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatOpenInNewTab')).'</span>';
 print '</a>';
-print '<button type="button" class="dolimate-preview-close" id="dolimate-preview-modal-close" title="'.dol_escape_htmltag($langs->trans('DolimateChatClosePreview')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimateChatClosePreview')).'">';
+print '<button type="button" class="dolimate-preview-close" id="dolimate-preview-modal-close" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatClosePreview')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatClosePreview')).'">';
 print '<span class="fas fa-times" aria-hidden="true"></span>';
-print '<span>'.dol_escape_htmltag($langs->trans('DolimateChatClosePreview')).'</span>';
+print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatClosePreview')).'</span>';
 print '</button>';
 print '</div>';
 print '</div>';

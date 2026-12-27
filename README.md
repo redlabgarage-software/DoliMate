@@ -72,6 +72,8 @@ DoliMate integrates Google Gemini or OpenAI directly into your Dolibarr ERP & CR
 4. Click **Test Connection** to confirm that your Dolibarr server can reach the AI provider.
 5. Optionally adjust module toggles (AI extra field tagging, inline supplier invoice accounting binding, and global floating side panel).
 
+> **Recommended Model:** For Google Gemini, use Google's fast, cost-effective everyday model — such as **Gemini Helium** (successor to Hydrogen / Flash) or the latest fast Gemini model returned by **Refresh Models** (for OpenAI, choose a fast mini-tier model such as `gpt-4o-mini`). Heavier, more expensive Pro-tier models are **not** needed for everyday DoliMate ERP tasks (receipt OCR, invoicing, accounting suggestions, and tool calls), keeping API costs minimal and responses fast.
+
 ### 4. Grant User Permissions
 1. Go to **Users & Groups → Users** (or **Groups**) and open the **Permissions** tab.
 2. Enable **Use DoliMate AI chat** (`dolimate->chat->read`) for internal users who should have access to DoliMate.
@@ -101,7 +103,10 @@ Additional translations can be added under `langs/`.
 
 ---
 
-## Author & License
+## Author, Support & License
 
-- **Author / Editor:** Red Lab Garage Oy ([https://redlabgarage.fi](https://redlabgarage.fi))
+- **Publisher / Editor:** Red Lab Garage - Software (a division of Red Lab Garage Oy)
+- **Website & Support:** [https://redlabgarage-software.github.io/DoliMate/](https://redlabgarage-software.github.io/DoliMate/)
+- **Support Email:** [software@redlabgarage.fi](mailto:software@redlabgarage.fi)
+- **Issue Tracker:** [https://github.com/redlabgarage-software/DoliMate/issues](https://github.com/redlabgarage-software/DoliMate/issues)
 - **License:** GNU General Public License v3.0 or later (**GPLv3+**). See the `COPYING` file for full license text.

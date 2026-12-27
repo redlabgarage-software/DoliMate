@@ -60,6 +60,8 @@ DolimateSetupGuideStepActivateTitle = Configurer, tester et activer pour les uti
 DolimateSetupGuideStepActivateSave = Collez votre clé API ci-dessous, cliquez sur « %s », cliquez sur « %s » pour charger les modèles disponibles (puis enregistrez votre modèle préféré), et cliquez sur « %s » pour vérifier la connexion.
 DolimateSetupGuideStepActivatePerms = Accordez la permission « %s » aux utilisateurs internes dans Utilisateurs & Groupes -> Permissions.
 DolimateSetupGuideStepActivatePwa = Facultatif : ouvrez le chat DoliMate sur votre téléphone et choisissez « Ajouter à l'écran d'accueil » pour installer la PWA mobile avec capture photo directe des justificatifs et dictée vocale.
+DolimateSetupGuideRecommendedModelTitle = Modèle recommandé
+DolimateSetupGuideRecommendedModelDesc = Pour Google Gemini, choisissez le modèle rapide et économique de Google pour un usage quotidien — tel que Gemini Helium (successeur de Hydrogen / Flash) ou le dernier modèle Gemini rapide renvoyé par « %s » (pour OpenAI, un modèle rapide de gamme mini tel que gpt-4o-mini). Les modèles Pro, plus lourds et plus coûteux, ne sont pas nécessaires pour les tâches ERP quotidiennes de DoliMate (OCR de justificatifs, facturation, suggestions comptables et appels d'outils), ce qui maintient vos coûts API au minimum et des réponses rapides.
 
 #
 # ExtraFields
@@ -361,6 +363,8 @@ DolimateAboutModuleInfo = Informations sur le module
 DolimateAboutFieldModule = Module
 DolimateAboutFieldVersion = Version
 DolimateAboutFieldAuthor = Auteur / Éditeur
+DolimateAboutFieldSupport = Support
+DolimateAboutFieldIssueTracker = Suivi des problèmes
 DolimateAboutFieldLicense = Licence
 DolimateAboutFieldRequirements = Prérequis
 DolimateAboutFieldPricingModel = Modèle API et facturation

@@ -144,20 +144,20 @@ if ($isPwaForced) {
 	print '<div class="dolimate-pwa-topbar">';
 	print '<div class="dolimate-pwa-topbar-left">';
 	print '<span class="dolimate-pwa-brand-icon" aria-hidden="true"><span class="fas fa-history"></span></span>';
-	print '<span class="dolimate-pwa-title">'.dol_escape_htmltag($langs->trans('DolimateHistoryTitle')).'</span>';
+	print '<span class="dolimate-pwa-title">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryTitle')).'</span>';
 	print '</div>';
-	print '<nav class="dolimate-pwa-actions" aria-label="'.dol_escape_htmltag($langs->trans('DolimatePwaNavLabel')).'">';
-	print '<a href="'.dol_escape_htmltag($chatPwaUrl).'" class="dolimate-pwa-action-btn" title="'.dol_escape_htmltag($langs->trans('DolimatePwaBackToChatTooltip')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimatePwaBackToChat')).'">';
+	print '<nav class="dolimate-pwa-actions" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaNavLabel')).'">';
+	print '<a href="'.dol_escape_htmltag($chatPwaUrl).'" class="dolimate-pwa-action-btn" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaBackToChatTooltip')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaBackToChat')).'">';
 	print '<span class="fas fa-comments" aria-hidden="true"></span>';
-	print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->trans('DolimatePwaBackToChat')).'</span>';
+	print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaBackToChat')).'</span>';
 	print '</a>';
-	print '<a href="'.dol_escape_htmltag($newChatUrl).'" class="dolimate-pwa-action-btn" title="'.dol_escape_htmltag($langs->trans('DolimateChatNewChatTooltip')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimateChatNewChat')).'">';
+	print '<a href="'.dol_escape_htmltag($newChatUrl).'" class="dolimate-pwa-action-btn" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatNewChatTooltip')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatNewChat')).'">';
 	print '<span class="fas fa-plus" aria-hidden="true"></span>';
-	print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->trans('DolimateChatNewChat')).'</span>';
+	print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateChatNewChat')).'</span>';
 	print '</a>';
-	print '<a href="'.dol_escape_htmltag($fullDolibarrUrl).'" class="dolimate-pwa-action-btn dolimate-pwa-action-erp" title="'.dol_escape_htmltag($langs->trans('DolimatePwaFullDolibarrTooltip')).'" aria-label="'.dol_escape_htmltag($langs->trans('DolimatePwaFullDolibarr')).'">';
+	print '<a href="'.dol_escape_htmltag($fullDolibarrUrl).'" class="dolimate-pwa-action-btn dolimate-pwa-action-erp" title="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaFullDolibarrTooltip')).'" aria-label="'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaFullDolibarr')).'">';
 	print '<span class="fas fa-th-large" aria-hidden="true"></span>';
-	print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->trans('DolimatePwaFullDolibarr')).'</span>';
+	print '<span class="dolimate-pwa-action-label">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimatePwaFullDolibarr')).'</span>';
 	print '</a>';
 	print '</nav>';
 	print '</div>';
@@ -182,22 +182,22 @@ if ($action === 'delete' && $convId !== '') {
 $conversations = dolimateListConversations($db, $entityId, $userId, 100, $langs);
 
 if ($conversations === null) {
-	print '<div class="error">'.dol_escape_htmltag($langs->trans('DolimateHistoryLoadError')).'</div>';
+	print '<div class="error">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryLoadError')).'</div>';
 } else {
 	print '<div class="div-table-responsive-no-min">';
 	print '<table class="noborder centpercent">';
 	print '<tr class="liste_titre">';
-	print '<th>'.dol_escape_htmltag($langs->trans('DolimateHistoryColTitle')).'</th>';
-	print '<th class="nowraponall">'.dol_escape_htmltag($langs->trans('DolimateHistoryColDate')).'</th>';
-	print '<th class="center nowraponall">'.dol_escape_htmltag($langs->trans('DolimateHistoryColMessages')).'</th>';
-	print '<th class="right nowraponall">'.dol_escape_htmltag($langs->trans('DolimateHistoryColActions')).'</th>';
+	print '<th>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryColTitle')).'</th>';
+	print '<th class="nowraponall">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryColDate')).'</th>';
+	print '<th class="center nowraponall">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryColMessages')).'</th>';
+	print '<th class="right nowraponall">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryColActions')).'</th>';
 	print '</tr>';
 
 	if (empty($conversations)) {
 		print '<tr class="oddeven">';
 		print '<td colspan="4" class="center opacitymedium">';
-		print dol_escape_htmltag($langs->trans('DolimateHistoryEmpty'));
-		print ' <a href="'.dol_escape_htmltag($newChatUrl).'">'.dol_escape_htmltag($langs->trans('DolimateHistoryStartChat')).'</a>';
+		print dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryEmpty'));
+		print ' <a href="'.dol_escape_htmltag($newChatUrl).'">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryStartChat')).'</a>';
 		print '</td>';
 		print '</tr>';
 	} else {
@@ -222,11 +222,11 @@ if ($conversations === null) {
 			print '<div class="dolimate-history-actions">';
 			print '<a class="dolimate-history-btn-open" href="'.dol_escape_htmltag($openUrl).'">';
 			print '<span class="fas fa-comments" aria-hidden="true"></span>';
-			print '<span>'.dol_escape_htmltag($langs->trans('DolimateHistoryOpen')).'</span>';
+			print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryOpen')).'</span>';
 			print '</a>';
 			print '<a class="dolimate-history-btn-delete" href="'.dol_escape_htmltag($deleteUrl).'">';
 			print '<span class="fas fa-trash-alt" aria-hidden="true"></span>';
-			print '<span>'.dol_escape_htmltag($langs->trans('DolimateHistoryDelete')).'</span>';
+			print '<span>'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateHistoryDelete')).'</span>';
 			print '</a>';
 			print '</div>';
 			print '</td>';

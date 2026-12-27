@@ -1,4 +1,5 @@
 # Translation file
+CHARSET=UTF-8
 
 #
 # Generic
@@ -59,6 +60,8 @@ DolimateSetupGuideStepActivateTitle = Määritä, testaa ja ota käyttöön käy
 DolimateSetupGuideStepActivateSave = Liitä API-avain alle, napsauta "%s", napsauta "%s" ladataksesi saatavilla olevat mallit (ja tallenna haluamasi malli) sekä napsauta "%s" varmistaaksesi yhteyden.
 DolimateSetupGuideStepActivatePerms = Anna sisäisille käyttäjille oikeus "%s" kohdassa Käyttäjät ja ryhmät -> Oikeudet.
 DolimateSetupGuideStepActivatePwa = Valinnainen: Avaa DoliMate-keskustelu puhelimella ja valitse "Lisää aloitusnäyttöön" asentaaksesi mobiili-PWA:n kamerakuvausta ja äänisyötettä varten.
+DolimateSetupGuideRecommendedModelTitle = Suositeltu malli
+DolimateSetupGuideRecommendedModelDesc = Google Geminille suosittelemme Googlen nopeaa ja kustannustehokasta arkikäyttömallia — kuten Gemini Helium (Hydrogen / Flash -mallien seuraaja) tai uusin "%s"-painikkeella haettu nopea Gemini-malli (OpenAI:lle nopea mini-tason malli, kuten gpt-4o-mini). Raskaampia ja kalliimpia Pro-tason malleja ei tarvita DoliMaten jokapäiväisiin ERP-tehtäviin (kuittien OCR, laskutus, tiliöintiehdotukset ja työkalukutsut), joten API-kustannukset pysyvät pieninä ja vastaukset nopeina.
 
 #
 # ExtraFields
@@ -360,6 +363,8 @@ DolimateAboutModuleInfo = Moduulin tiedot
 DolimateAboutFieldModule = Moduuli
 DolimateAboutFieldVersion = Versio
 DolimateAboutFieldAuthor = Tekijä / Julkaisija
+DolimateAboutFieldSupport = Tuki
+DolimateAboutFieldIssueTracker = Vikailmoitukset
 DolimateAboutFieldLicense = Lisenssi
 DolimateAboutFieldRequirements = Vaatimukset
 DolimateAboutFieldPricingModel = API- ja hinnoittelumalli

@@ -910,7 +910,7 @@ class ActionsDoliMate
 					if ($currentAccountId > 0 && $binding['account_active'] === 0 && $binding['account_number'] !== '') {
 						$inactiveLabel = (function_exists('length_accountg') ? length_accountg($binding['account_number']) : $binding['account_number'])
 							.($binding['account_label'] !== '' ? ' - '.$binding['account_label'] : '');
-						$out .= '<br><span class="opacitymedium small">'.$langs->trans('DolimateAccountingInactiveAccountNote', dol_escape_htmltag((string) $inactiveLabel)).'</span>';
+						$out .= '<br><span class="opacitymedium small">'.dol_escape_htmltag($langs->transnoentitiesnoconv('DolimateAccountingInactiveAccountNote', (string) $inactiveLabel)).'</span>';
 					}
 				}
 

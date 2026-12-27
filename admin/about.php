@@ -118,6 +118,10 @@ if ($editorUrl !== '' && !preg_match('#^https?://#i', $editorUrl)) {
 $editorUrlLink = $editorUrl !== ''
 	? '<a href="'.dol_escape_htmltag($editorUrl).'" target="_blank" rel="noopener noreferrer">'.dol_escape_htmltag($editorUrl).'</a>'
 	: '';
+$supportEmail = 'software@redlabgarage.fi';
+$supportEmailLink = '<a href="mailto:'.dol_escape_htmltag($supportEmail).'">'.dol_escape_htmltag($supportEmail).'</a>';
+$issueTrackerUrl = 'https://github.com/redlabgarage-software/DoliMate/issues';
+$issueTrackerLink = '<a href="'.dol_escape_htmltag($issueTrackerUrl).'" target="_blank" rel="noopener noreferrer">'.dol_escape_htmltag($issueTrackerUrl).'</a>';
 $gplLink = '<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPLv3+</a>';
 
 $setupUrl = dol_buildpath('/dolimate/admin/setup.php', 1);
@@ -149,7 +153,17 @@ print '</tr>';
 
 print '<tr class="oddeven">';
 print '<td>'.$langs->trans('DolimateAboutFieldAuthor').'</td>';
-print '<td>'.dol_escape_htmltag((string) $tmpmodule->editor_name).($editorUrlLink !== '' ? ' &mdash; '.$editorUrlLink : '').'</td>';
+print '<td>'.dol_escape_htmltag((string) $tmpmodule->editor_name).' (Red Lab Garage Oy)'.($editorUrlLink !== '' ? ' &mdash; '.$editorUrlLink : '').'</td>';
+print '</tr>';
+
+print '<tr class="oddeven">';
+print '<td>'.$langs->trans('DolimateAboutFieldSupport').'</td>';
+print '<td>'.$supportEmailLink.'</td>';
+print '</tr>';
+
+print '<tr class="oddeven">';
+print '<td>'.$langs->trans('DolimateAboutFieldIssueTracker').'</td>';
+print '<td>'.$issueTrackerLink.'</td>';
 print '</tr>';
 
 print '<tr class="oddeven">';

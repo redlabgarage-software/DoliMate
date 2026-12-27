@@ -1,4 +1,5 @@
 # Translation file
+CHARSET=UTF-8
 
 #
 # Generic
@@ -59,6 +60,8 @@ DolimateSetupGuideStepActivateTitle = Configure, test, and enable for users
 DolimateSetupGuideStepActivateSave = Paste your API key below, click "%s", click "%s" to load available models (then save your preferred model), and click "%s" to verify connectivity.
 DolimateSetupGuideStepActivatePerms = Grant the "%s" permission to internal users under Users & Groups -> Permissions.
 DolimateSetupGuideStepActivatePwa = Optional: Open DoliMate Chat on your phone and choose "Add to Home Screen" to install the Mobile PWA with direct camera receipt capture and voice input.
+DolimateSetupGuideRecommendedModelTitle = Recommended Model
+DolimateSetupGuideRecommendedModelDesc = For Google Gemini, choose Google's fast, cost-effective everyday model — such as Gemini Helium (successor to Hydrogen / Flash) or the latest fast Gemini model returned by "%s" (for OpenAI, a fast mini-tier model such as gpt-4o-mini). Heavier, more expensive Pro-tier models are not needed for everyday DoliMate ERP tasks (receipt OCR, invoicing, accounting suggestions, and tool calls), keeping your API costs minimal and responses fast.
 
 #
 # ExtraFields
@@ -360,6 +363,8 @@ DolimateAboutModuleInfo = Module Information
 DolimateAboutFieldModule = Module
 DolimateAboutFieldVersion = Version
 DolimateAboutFieldAuthor = Author / Editor
+DolimateAboutFieldSupport = Support
+DolimateAboutFieldIssueTracker = Issue Tracker
 DolimateAboutFieldLicense = License
 DolimateAboutFieldRequirements = Requirements
 DolimateAboutFieldPricingModel = API & Billing Model
