@@ -1,421 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DoliMate — Native AI Assistant for Dolibarr ERP (BYOK, Zero Monthly Fees)</title>
-  <meta name="description" content="DoliMate is a native AI assistant module for Dolibarr ERP. Scan receipts, look up company registries, suggest accounting codes, and manage invoices using your own Gemini or OpenAI API key." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoliMate — Native BYOK AI Assistant for Dolibarr ERP</title>
+  <meta name="description" content="Self-hosted AI assistant and receipt automation for Dolibarr ERP. Pay once, BYOK with Google Gemini, OpenAI, Anthropic Claude, Mistral AI (EU), or Ollama/Custom endpoints.">
   <style>
     :root {
       --bg: #0f1115;
-      --surface: #171a21;
-      --surface-alt: #1e222b;
-      --border: #2a303c;
-      --text: #eef1f6;
-      --muted: #9aa4b2;
-      --accent: #e11d48;
-      --accent-hover: #be123c;
-      --green: #10b981;
-      --blue: #3b82f6;
-      --radius: 12px;
-      --max-w: 1040px;
+      --card: #171a21;
+      --border: #262b36;
+      --text: #e6e8ec;
+      --muted: #9aa3b2;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #22c55e;
+      --badge-bg: rgba(59, 130, 246, 0.14);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
-    a { color: #fb7185; text-decoration: none; }
+    a { color: #60a5fa; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
-
-    /* Nav */
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(15, 17, 21, 0.9);
-      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
-    }
-    .brand { font-weight: 800; font-size: 1.15rem; color: var(--text); letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-    /* Buttons */
-    .btn {
-      display: inline-block; padding: 11px 20px; border-radius: 8px;
-      font-weight: 600; font-size: 0.95rem; transition: 0.15s ease;
-      border: 1px solid transparent; cursor: pointer; text-align: center;
-    }
-    .btn:hover { text-decoration: none; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover { border-color: var(--muted); }
-    .btn-sm { padding: 8px 14px; font-size: 0.88rem; }
-
-    /* Hero */
-    .hero { padding: 72px 0 56px; text-align: center; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 1.15rem; color: #fff; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.95rem; }
+    .hero { padding: 64px 0 44px; text-align: center; }
     .pill {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      background: rgba(225, 29, 72, 0.14); color: #fda4af;
-      border: 1px solid rgba(225, 29, 72, 0.35);
-      font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+      display: inline-block;
+      background: var(--badge-bg);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
     }
-    h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
-      line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 18px;
+    h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.18; margin: 0 0 16px; color: #fff; }
+    .subtitle { color: var(--muted); max-width: 720px; margin: 0 auto 28px; font-size: 1.08rem; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: background 0.15s ease;
     }
-    .hero p {
-      max-width: 680px; margin: 0 auto 28px;
-      color: var(--muted); font-size: 1.08rem;
-    }
-    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .hero-meta {
-      margin-top: 22px; font-size: 0.86rem; color: var(--muted);
-      display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;
-    }
-
-    /* Sections */
-    section { padding: 56px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .section-lead { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
-
-    /* Grid cards */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #1f242e; text-decoration: none; }
+    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.55rem; margin: 0 0 16px; color: #fff; }
+    h3 { font-size: 1.12rem; margin: 0 0 8px; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
     }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p, .card li { color: var(--muted); font-size: 0.94rem; }
-    .card ul, .card ol { padding-left: 18px; margin-top: 8px; }
-    .card li { margin-bottom: 6px; }
-
-    /* Pricing cards */
-    .pricing-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 28px; display: flex;
-      flex-direction: column; justify-content: space-between;
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .providers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .provider-tag {
+      background: #1d222c;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #dbeafe;
     }
-    .pricing-card.featured {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(225, 29, 72, 0.35), 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-    .badge {
-      display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.04em; padding: 3px 9px; border-radius: 6px; margin-bottom: 10px;
-    }
-    .badge-free { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
-    .badge-pro { background: rgba(225, 29, 72, 0.18); color: #fda4af; }
-    .price { font-size: 2.2rem; font-weight: 800; margin: 10px 0 4px; }
-    .price small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
-    .pricing-card ul { list-style: none; margin: 18px 0 24px; }
-    .pricing-card li { padding: 6px 0; color: var(--text); font-size: 0.94rem; }
-    .pricing-card li::before { content: "✓ "; color: var(--green); font-weight: 700; }
-
-    /* Comparison table */
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 28px; }
-    table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.93rem; }
-    th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: var(--surface-alt); font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-    .col-center { text-align: center; width: 140px; }
-    .yes { color: var(--green); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: var(--card); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.95rem; }
+    th { background: #1d222c; color: #fff; }
+    .yes { color: var(--green); font-weight: 600; }
     .no { color: #64748b; }
-
-    /* Notice box */
-    .notice {
-      background: var(--surface-alt); border-left: 3px solid var(--accent);
-      border-radius: 8px; padding: 16px 18px; margin-top: 20px; font-size: 0.93rem; color: var(--muted);
-    }
-    .notice strong { color: var(--text); }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border); padding: 36px 0 48px;
-      color: var(--muted); font-size: 0.88rem; text-align: center;
-    }
-
-    @media (max-width: 640px) {
-      .nav-links a:not(.btn) { display: none; }
-      .hero { padding: 48px 0 40px; }
-    }
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 16px; }
+    .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(59,130,246,0.35); }
+    .price { font-size: 2rem; font-weight: 700; color: #fff; margin: 8px 0; }
+    .price small { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+    ul { padding-left: 20px; margin: 10px 0; }
+    li { margin-bottom: 6px; }
+    footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-align: center; }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="container nav">
-    <a href="#" class="brand">Doli<span>Mate</span></a>
-    <nav class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#pro">Lite vs. Pro</a>
-      <a href="#install">Install &amp; Upgrade</a>
-      <a href="#compatibility">Compatibility &amp; Terms</a>
-      <a href="#pro" class="btn btn-primary btn-sm">Get DoliMate Pro</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <!-- HERO -->
-  <div class="container hero">
-    <div class="pill">Native Dolibarr ERP Module · 24 Languages · GPLv3+</div>
-    <h1>AI Assistant &amp; Receipt Automation<br />Inside Your Own Dolibarr</h1>
-    <p>
-      Scan receipts from your phone, look up European company registries, suggest accounting codes,
-      and manage supplier &amp; customer invoices through natural chat — using your own Google Gemini
-      or OpenAI API key with <strong>zero monthly SaaS fees</strong>.
-    </p>
-    <div class="hero-actions">
-      <a href="#pro" class="btn btn-primary">Explore DoliMate Pro (49 €)</a>
-      <!-- TODO: Replace href with Dolistore Lite URL or GitHub Release ZIP -->
-      <a href="#pro" class="btn btn-secondary">Try Free DoliMate Lite (0 €)</a>
+  <header>
+    <div class="container nav">
+      <div class="brand">DoliMate</div>
+      <nav class="nav-links">
+        <a href="#providers">AI Providers</a>
+        <a href="#pro">Lite vs. Pro</a>
+        <a href="#install">Install &amp; Upgrade</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#disclaimer">Compatibility</a>
+      </nav>
     </div>
-    <div class="hero-meta">
-      <span>✓ Pay once, use forever (GPLv3+)</span>
-      <span>✓ 100% Self-Hosted (BYOK)</span>
-      <span>✓ Native Dolibarr User Permissions</span>
-      <span>✓ Tested on Dolibarr 22.0.3 / PHP 8.5</span>
-    </div>
-  </div>
+  </header>
 
-  <!-- FEATURES -->
-  <section id="features">
-    <div class="container">
-      <h2>Built for Real Daily ERP Work</h2>
-      <p class="section-lead">
-        DoliMate runs directly inside Dolibarr using native PHP classes and each logged-in user's
-        existing Dolibarr permissions — no external middleware, no n8n, and no third-party cloud storing your company data.
+  <main class="container">
+    <div class="hero">
+      <div class="pill">Dolibarr ERP Module · 24 Languages · Pay Once, BYOK</div>
+      <h1>Native AI Assistant &amp; Receipt Automation for Dolibarr</h1>
+      <p class="subtitle">
+        Scan supplier receipts and PDFs directly into Dolibarr, look up companies across Europe, automate accounting suggestions, and draft or send customer invoices — 100% self-hosted on your own server with zero monthly SaaS fees.
       </p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Receipt &amp; PDF OCR to Supplier Invoices</h3>
-          <p>Snap a photo on your phone or drop a PDF invoice. DoliMate extracts line items, VAT rates, totals, and optional payer notes, creating a draft supplier invoice with the original file attached.</p>
-        </div>
-        <div class="card">
-          <h3>Multi-Country Company Registries</h3>
-          <p>Native registry lookups for Finland (YTJ), France (api.gouv.fr), Norway (Brønnøysund), UK (Companies House), and EU VIES — plus global Google Search Grounding fallback for any country.</p>
-        </div>
-        <div class="card">
-          <h3>AI Accounting &amp; Inline Binding Panel</h3>
-          <p>Reads your active Dolibarr Chart of Accounts, suggests matching expense accounts per line, binds accounts from chat or via an opt-in inline panel on supplier invoices, and respects General Ledger locks.</p>
-        </div>
-        <div class="card">
-          <h3>End-to-End Customer Invoicing</h3>
-          <p>Draft B2B customer invoices, add/edit/delete draft lines, validate invoices, and send generated PDF invoices directly to the customer's email — always respecting user permissions and explicit confirmation.</p>
-        </div>
-        <div class="card">
-          <h3>Mobile-First PWA &amp; Voice Commands</h3>
-          <p>Install DoliMate directly to your iPhone or Android home screen. Includes direct camera capture with automatic client-side image compression, multi-file uploads, and browser voice recording.</p>
-        </div>
-        <div class="card">
-          <h3>24 Languages &amp; BYOK Privacy</h3>
-          <p>Localized across 24 languages (EU, Nordics, UK/US, Brazil). Your Dolibarr server connects directly to your chosen AI provider (Google Gemini or OpenAI) using your own API key.</p>
-        </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pro">Get DoliMate Pro (49 €)</a>
+        <a class="btn btn-secondary" href="#pro">Try DoliMate Lite Free (0 €)</a>
       </div>
     </div>
-  </section>
 
-  <!-- PRICING & COMPARISON (#pro anchor used by Lite edition) -->
-  <section id="pro">
-    <div class="container">
-      <h2>Choose Your Edition: Lite vs. Pro</h2>
-      <p class="section-lead">
-        Start with free <strong>DoliMate Lite</strong> to verify compatibility on your Dolibarr server,
-        then upgrade seamlessly to <strong>DoliMate Pro</strong> in 15 seconds without losing your settings or chat history.
-      </p>
+    <section id="providers">
+      <h2>5 Built-In BYOK AI Providers</h2>
+      <p class="muted">Connect directly from your Dolibarr server using your own API key or local LLM — no middleware, no per-seat subscriptions, and full control over data residency.</p>
+      <div class="providers">
+        <span class="provider-tag">Google Gemini (Vision, PDF, Audio &amp; Search Grounding)</span>
+        <span class="provider-tag">OpenAI (ChatGPT)</span>
+        <span class="provider-tag">Anthropic Claude (Messages API, Vision &amp; PDF)</span>
+        <span class="provider-tag">Mistral AI (EU / GDPR-Friendly)</span>
+        <span class="provider-tag">Custom OpenAI-Compatible (Ollama, OpenRouter, DeepSeek, Groq, Azure)</span>
+      </div>
+      <div class="grid" style="margin-top: 20px;">
+        <div class="card">
+          <h3>Native Dolibarr Permissions</h3>
+          <p class="muted">Runs strictly on each user's native Dolibarr <code>$user</code> rights with isolated per-user chat history. No shared bot tokens required.</p>
+        </div>
+        <div class="card">
+          <h3>Global Side Panel &amp; PWA</h3>
+          <p class="muted">Open DoliMate on any Dolibarr page with live page context, or install it as a mobile PWA with direct camera receipt capture and voice memos.</p>
+        </div>
+        <div class="card">
+          <h3>24 Languages Out of the Box</h3>
+          <p class="muted">Automatically matches each user's Dolibarr interface language across 24 European and international locales, and reads VAT rates &amp; currency dynamically.</p>
+        </div>
+      </div>
+    </section>
 
-      <div class="grid-2">
-        <div class="pricing-card">
-          <div>
-            <span class="badge badge-free">Free Edition</span>
-            <h3>DoliMate Lite</h3>
-            <div class="price">0 € <small>free forever · GPLv3+</small></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Ideal for testing compatibility and basic receipt drafting for existing suppliers.</p>
-            <ul>
-              <li>Native AI chat inside Dolibarr (Gemini / OpenAI BYOK)</li>
-              <li>Read-only search of existing thirdparties &amp; invoices</li>
-              <li>Receipt/PDF OCR → supplier invoice draft for <strong>existing</strong> suppliers</li>
-              <li>24 languages &amp; internal Dolibarr modal preview links</li>
-              <li>Community edition (no SLA support)</li>
-            </ul>
-          </div>
-          <!-- TODO: Replace with Dolistore Lite URL -->
-          <a href="#install" class="btn btn-secondary">Download DoliMate Lite (0 €)</a>
+    <section id="pro">
+      <h2>DoliMate Lite vs. DoliMate Pro</h2>
+      <p class="muted">Start with free DoliMate Lite to verify compatibility on your Dolibarr server, then upgrade to Pro in 15 seconds without losing any settings or chat history.</p>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>DoliMate Lite</h3>
+          <div class="price">0 € <small>GPLv3+ · Free</small></div>
+          <p class="muted">Ideal for testing compatibility and basic receipt drafting for existing suppliers.</p>
+          <ul>
+            <li>Native AI chat inside Dolibarr (all 5 AI providers)</li>
+            <li>Read-only search of thirdparties &amp; invoices</li>
+            <li>Receipt / PDF OCR to supplier invoice draft (existing suppliers)</li>
+            <li>Internal modal popup links &amp; 24 languages</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://www.dolistore.com/" target="_blank" rel="noopener noreferrer" style="margin-top:10px;">Download Lite on Dolistore</a>
         </div>
 
-        <div class="pricing-card featured">
-          <div>
-            <span class="badge badge-pro">Launch Price · One-Time Purchase</span>
-            <h3>DoliMate Pro</h3>
-            <div class="price">49 € <small>excl. VAT · 0 €/month</small></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Full AI accounting, invoicing, and multi-country automation suite for businesses.</p>
-            <ul>
-              <li>Everything in DoliMate Lite</li>
-              <li>Create/update thirdparties + FI, FR, NO, UK, EU VIES &amp; global registries</li>
-              <li>AI accounting account suggestions, binding &amp; inline supplier invoice panel</li>
-              <li>Customer invoices (create, edit/delete draft lines, validate) &amp; PDF email</li>
-              <li>Supplier invoice validation &amp; AI-created ExtraField tracking (<code>dolimate_ai</code>)</li>
-              <li>Mobile PWA, voice commands &amp; multi-file attachments</li>
-            </ul>
-          </div>
-          <!-- TODO: Replace with Dolistore Pro URL (and/or Lemon Squeezy direct checkout URL) -->
-          <a href="mailto:software@redlabgarage.fi?subject=DoliMate%20Pro%20Order" class="btn btn-primary">Buy DoliMate Pro — 49 € (Excl. VAT)</a>
+        <div class="price-card featured">
+          <h3>DoliMate Pro</h3>
+          <div class="price">49 € <small>excl. VAT · One-Time (v1.x)</small></div>
+          <p class="muted">Full AI ERP workflow for daily bookkeeping, invoicing, and mobile field use.</p>
+          <ul>
+            <li>Everything in Lite + global floating side-panel with page awareness</li>
+            <li>Multi-country company registries (FI YTJ, FR api.gouv.fr, NO Brønnøysund, UK Companies House, EU VIES + Search Grounding)</li>
+            <li>AI accounting suggestions + opt-in inline supplier invoice accounting panel</li>
+            <li>Customer invoice creation, draft line editing, validation &amp; direct PDF email sending</li>
+            <li>Mobile PWA with camera compression, voice input &amp; <code>dolimate_ai</code> tracking</li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.dolistore.com/" target="_blank" rel="noopener noreferrer" style="margin-top:10px;">Buy DoliMate Pro on Dolistore</a>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th class="col-center">DoliMate Lite (0 €)</th>
-              <th class="col-center">DoliMate Pro (49 €)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Native AI Chat in Dolibarr (BYOK: Google Gemini / OpenAI)</td>
-              <td class="col-center yes">✓</td>
-              <td class="col-center yes">✓</td>
-            </tr>
-            <tr>
-              <td>Read-only lookup of existing thirdparties &amp; invoices</td>
-              <td class="col-center yes">✓</td>
-              <td class="col-center yes">✓</td>
-            </tr>
-            <tr>
-              <td>Receipt / PDF OCR → supplier invoice draft (existing suppliers)</td>
-              <td class="col-center yes">✓</td>
-              <td class="col-center yes">✓</td>
-            </tr>
-            <tr>
-              <td>24 languages &amp; in-chat Dolibarr modal pop-ups</td>
-              <td class="col-center yes">✓</td>
-              <td class="col-center yes">✓</td>
-            </tr>
-            <tr>
-              <td>Create/update customers &amp; suppliers + multi-country company registries</td>
-              <td class="col-center no">—</td>
-              <td class="col-center yes">✓</td>
-            </tr>
-            <tr>
-              <td>AI accounting suggestions, chat binding &amp; inline supplier invoice panel</td>
-              <td class="col-center no">—</td>
-              <td class="col-center yes">✓</td>
-            </tr>
-            <tr>
-              <td>Customer invoices (create, edit/delete draft lines, validate)</td>
-              <td class="col-center no">—</td>
-              <td class="col-center yes">✓</td>
-            </tr>
-            <tr>
-              <td>Supplier invoice validation from chat</td>
-              <td class="col-center no">—</td>
-              <td class="col-center yes">✓</td>
-            </tr>
-            <tr>
-              <td>Direct customer invoice PDF email sending</td>
-              <td class="col-center no">—</td>
-              <td class="col-center yes">✓</td>
-            </tr>
-            <tr>
-              <td>Mobile PWA, voice commands &amp; multi-file attachments</td>
-              <td class="col-center">Basic</td>
-              <td class="col-center yes">✓ Full</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+      <table style="margin-top: 24px;">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Lite (0 €)</th>
+            <th>Pro (49 €)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5 AI Providers (Gemini, OpenAI, Claude, Mistral EU, Custom/Ollama)</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>24 Languages &amp; Native Dolibarr User Permissions</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>Receipt / PDF OCR for Existing Suppliers</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>Global Floating Side-Panel &amp; Live Page Context</td><td class="no">—</td><td class="yes">Yes</td></tr>
+          <tr><td>Create/Update Thirdparties &amp; Multi-Country Registry Lookup</td><td class="no">—</td><td class="yes">Yes</td></tr>
+          <tr><td>AI Accounting Suggestions &amp; Inline Supplier Accounting Panel</td><td class="no">—</td><td class="yes">Yes</td></tr>
+          <tr><td>Customer Invoices: Draft, Edit Lines, Validate &amp; Send PDF Email</td><td class="no">—</td><td class="yes">Yes</td></tr>
+          <tr><td>Supplier Invoice Validation &amp; Mobile PWA Camera/Voice</td><td class="no">—</td><td class="yes">Yes</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-  <!-- INSTALL & UPGRADE -->
-  <section id="install">
-    <div class="container">
-      <h2>Installation &amp; Seamless Upgrade (Lite → Pro)</h2>
-      <p class="section-lead">
-        Both editions use the exact same module directory (<code>custom/dolimate/</code>), database tables,
-        and configuration keys.
-      </p>
-      <div class="grid-2">
+    <section id="install">
+      <h2>Installation &amp; Seamless Upgrade</h2>
+      <div class="grid">
         <div class="card">
           <h3>Fresh Installation</h3>
-          <ol>
-            <li>In Dolibarr, go to <strong>Setup → Modules/Applications → Deploy/Install external module</strong>.</li>
-            <li>Upload <code>module_dolimate_lite-1.0.0.zip</code> or <code>module_dolimate_pro-1.0.0.zip</code>.</li>
-            <li>Enable <strong>DoliMate</strong> in the module list.</li>
-            <li>Open <strong>DoliMate → Setup</strong>, paste your Google Gemini or OpenAI API key, and choose your preferred model.</li>
-            <li>Assign DoliMate module permissions to your users under <strong>Users &amp; Groups</strong>.</li>
+          <ol class="muted">
+            <li>Go to <strong>Setup → Modules → Deploy/install external app/module</strong> in Dolibarr.</li>
+            <li>Upload the DoliMate ZIP file and enable the <strong>DoliMate</strong> module.</li>
+            <li>Open DoliMate Setup, select your AI provider, enter your API key, and click <strong>Test Connection</strong>.</li>
           </ol>
         </div>
         <div class="card">
-          <h3>Upgrading from Lite to Pro (15 Seconds)</h3>
-          <ol>
-            <li>Do <strong>not</strong> uninstall DoliMate Lite.</li>
-            <li>Go to <strong>Setup → Modules/Applications → Deploy/Install external module</strong>.</li>
-            <li>Upload <code>module_dolimate_pro-1.0.0.zip</code> and check <strong>Overwrite existing files</strong>.</li>
-            <li>Toggle the <strong>DoliMate</strong> module <strong>OFF</strong> and back <strong>ON</strong> so Pro hooks and ExtraFields register cleanly.</li>
-            <li>All API keys, settings, and conversation history remain intact.</li>
+          <h3>Upgrading from Lite to Pro (or Updating v1.x)</h3>
+          <ol class="muted">
+            <li>Do <strong>not</strong> uninstall Lite. Upload the new Pro ZIP in the same module installer with <strong>Overwrite existing files</strong> checked.</li>
+            <li>Toggle the DoliMate module <strong>OFF</strong> and back <strong>ON</strong>.</li>
+            <li>All API keys, settings, and chat history are preserved automatically.</li>
           </ol>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- COMPATIBILITY & DISCLAIMER -->
-  <section id="compatibility">
-    <div class="container">
+    <section id="changelog">
+      <h2>Changelog</h2>
+      <div class="card">
+        <h3>v1.0.0 — December 2026</h3>
+        <ul class="muted">
+          <li>Initial public release of <strong>DoliMate Lite</strong> and <strong>DoliMate Pro</strong>.</li>
+          <li>Support for 5 BYOK AI providers: Google Gemini, OpenAI, Anthropic Claude, Mistral AI (EU), and Custom OpenAI-compatible endpoints (Ollama, OpenRouter, etc.).</li>
+          <li>Global push side-panel with page awareness, modal popup navigation, mobile PWA with camera/voice, multi-country company registries, accounting suggestions &amp; inline binding panel, and full customer/supplier invoice workflows.</li>
+          <li>24 complete language packs and zero-telemetry update notifications.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="disclaimer">
       <h2>Compatibility, Privacy &amp; Disclaimer</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Tested Environment &amp; Requirements</h3>
-          <ul>
-            <li><strong>Officially Tested On:</strong> Dolibarr <strong>22.0.3</strong> with <strong>PHP 8.5</strong>.</li>
-            <li><strong>Other Versions:</strong> Built with standard Dolibarr APIs (likely compatible with Dolibarr 20+ and PHP 8.1+, but older versions are <em>not</em> officially tested). Please install free <strong>DoliMate Lite</strong> on your server first to verify compatibility before purchasing Pro.</li>
-            <li><strong>Requirements:</strong> PHP <code>curl</code> and <code>json</code> extensions, HTTPS recommended (required for mobile PWA &amp; microphone), and your own Google Gemini or OpenAI API key.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Support &amp; Updates Policy</h3>
-          <ul>
-            <li><strong>One-Time Purchase:</strong> Covers the <code>v1.x</code> release series under the <strong>GPLv3+</strong> license.</li>
-            <li><strong>Email Support:</strong> Best-effort bug support for the tested environment via <a href="mailto:software@redlabgarage.fi">software@redlabgarage.fi</a> (Pro edition). Lite is provided without SLA support.</li>
-            <li><strong>Future Updates:</strong> New features and compatibility with upcoming Dolibarr major versions are provided on a best-effort basis with no guaranteed schedule.</li>
-          </ul>
-        </div>
+      <div class="card muted">
+        <ul>
+          <li><strong>Tested Environment:</strong> Dolibarr <strong>22.0.3</strong> with <strong>PHP 8.5</strong>. Built with standard Dolibarr APIs (likely compatible with Dolibarr 20+ / PHP 8.1+, but older versions are not officially tested). Please test with free <strong>DoliMate Lite</strong> before purchasing Pro.</li>
+          <li><strong>BYOK &amp; Privacy:</strong> DoliMate runs 100% on your own Dolibarr server using your own API key. Red Lab Garage Oy never processes, stores, or accesses your ERP data. Update checks only fetch a static version file from GitHub Pages with zero telemetry and can be disabled in Setup.</li>
+          <li><strong>AI &amp; Liability Disclaimer (GPLv3+):</strong> Provided <strong>"AS IS"</strong>, without warranty of any kind. AI models can make mistakes; the user is solely responsible for reviewing all AI-generated drafts, accounting suggestions, validations, and outgoing emails. Red Lab Garage Oy assumes no liability for financial, accounting, or data errors resulting from AI output.</li>
+          <li><strong>Updates &amp; Support:</strong> One-time purchase covers the <code>v1.x</code> release series. Best-effort email support for Pro bugs in the tested environment: <a href="mailto:software@redlabgarage.fi">software@redlabgarage.fi</a>.</li>
+        </ul>
       </div>
+    </section>
+  </main>
 
-      <div class="notice">
-        <strong>BYOK Privacy &amp; AI Liability Disclaimer (GPLv3+):</strong>
-        DoliMate runs 100% on your own Dolibarr server using your own Google Gemini or OpenAI API key.
-        <strong>Red Lab Garage Oy</strong> never processes, stores, or has access to your ERP data.
-        This software is provided <strong>"AS IS"</strong>, without warranty of any kind. AI models can make mistakes;
-        the user is solely responsible for reviewing all AI-generated drafts, accounting suggestions, validations,
-        and outgoing emails. Red Lab Garage Oy assumes no liability for financial, accounting, or data errors resulting from AI output.
-      </div>
+  <footer>
+    <div class="container">
+      Developed by <strong>Red Lab Garage Oy</strong> (Red Lab Software) · Support: <a href="mailto:software@redlabgarage.fi">software@redlabgarage.fi</a>
     </div>
-  </section>
-</main>
-
-<footer>
-  <div class="container">
-    <p><strong>DoliMate</strong> by Red Lab Garage Oy · Support: <a href="mailto:software@redlabgarage.fi">software@redlabgarage.fi</a> · License: GPLv3+</p>
-    <p style="margin-top: 6px; font-size: 0.82rem;">Dolibarr is a registered trademark of the Dolibarr Foundation. DoliMate is an independent third-party module.</p>
-  </div>
-</footer>
-
+  </footer>
 </body>
 </html>
