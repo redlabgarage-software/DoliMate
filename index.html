@@ -141,7 +141,7 @@
     th, td { padding: 13px 16px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: var(--surface-alt); font-weight: 700; }
     tr:last-child td { border-bottom: none; }
-    .col-center { text-align: center; width: 140px; }
+    .col-center { text-align: center; width: 165px; }
     .yes { color: var(--green); font-weight: 700; }
     .no { color: #64748b; }
 
@@ -192,8 +192,7 @@
     </p>
     <div class="hero-actions">
       <a href="#pro" class="btn btn-primary">Explore DoliMate Pro (49 €)</a>
-      <!-- TODO: Replace href with Dolistore Lite URL or GitHub Release ZIP -->
-      <a href="#pro" class="btn btn-secondary">Try Free DoliMate Lite (0 €)</a>
+      <a href="#lite" class="btn btn-secondary">Try Free DoliMate Lite (0 €)</a>
     </div>
     <div class="provider-strip">
       <span class="provider-chip">Google Gemini</span>
@@ -206,7 +205,7 @@
       <span>✓ Pay once, use forever (GPLv3+)</span>
       <span>✓ 100% Self-Hosted (BYOK)</span>
       <span>✓ Native Dolibarr User Permissions</span>
-      <span>✓ Tested on Dolibarr 22.0.3 / PHP 8.5</span>
+      <span>✓ Tested on Dolibarr 22.0.3 &amp; 24.0.3 / PHP 8.5</span>
     </div>
   </div>
 
@@ -225,7 +224,7 @@
         </div>
         <div class="card">
           <h3>Global Side-Panel &amp; Page Awareness</h3>
-          <p>Open DoliMate from any Dolibarr screen with a resizable push side-panel that automatically sees the invoice, customer, or supplier card you have open — plus quick in-chat modal pop-ups.</p>
+          <p>Open DoliMate from any Dolibarr screen with a resizable push side-panel that automatically sees the invoice, proposal, customer, or supplier card you have open — plus quick in-chat modal pop-ups.</p>
         </div>
         <div class="card">
           <h3>Multi-Country Company Registries</h3>
@@ -236,61 +235,61 @@
           <p>Reads your active Dolibarr Chart of Accounts, suggests matching expense accounts per line, binds accounts from chat or via an opt-in inline panel on supplier invoices, and respects General Ledger locks.</p>
         </div>
         <div class="card">
-          <h3>End-to-End Customer Invoicing</h3>
-          <p>Draft B2B customer invoices, add/edit/delete draft lines, validate invoices, and send generated PDF invoices directly to the customer's email — always respecting user permissions and explicit confirmation.</p>
+          <h3>Customer Invoices &amp; Proposals</h3>
+          <p>Draft B2B customer invoices and commercial proposals, add/edit/delete draft lines, validate documents, and send generated PDF invoices directly to the customer's email — always with explicit confirmation.</p>
         </div>
         <div class="card">
           <h3>5 AI Providers, 24 Languages &amp; Mobile PWA</h3>
-          <p>Choose Google Gemini, OpenAI, Anthropic Claude, Mistral AI (EU), or any OpenAI-compatible endpoint (Ollama, OpenRouter, DeepSeek, Groq). Includes mobile PWA with camera compression and voice input.</p>
+          <p>Choose Google Gemini, OpenAI, Anthropic Claude, Mistral AI (EU), or any OpenAI-compatible endpoint (Ollama, OpenRouter, DeepSeek, Groq). Includes built-in User Guide, mobile PWA camera compression, and voice input.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PRICING & COMPARISON (#pro anchor used by Lite edition) -->
+  <!-- PRICING & COMPARISON (#pro & #lite anchors used by Lite edition & version.json) -->
   <section id="pro">
     <div class="container">
       <h2>Choose Your Edition: Lite vs. Pro</h2>
       <p class="section-lead">
-        Start with free <strong>DoliMate Lite</strong> to verify compatibility on your Dolibarr server,
-        then upgrade seamlessly to <strong>DoliMate Pro</strong> in 15 seconds without losing your settings or chat history.
+        Start with free <strong>DoliMate Lite (v1.0.0)</strong> to verify compatibility on your Dolibarr server,
+        then upgrade seamlessly to <strong>DoliMate Pro (v1.1.0)</strong> in 15 seconds without losing your settings or chat history.
       </p>
 
       <div class="grid-2">
-        <div class="pricing-card">
+        <div id="lite" class="pricing-card">
           <div>
-            <span class="badge badge-free">Free Edition</span>
+            <span class="badge badge-free">Free Edition · v1.0.0</span>
             <h3>DoliMate Lite</h3>
             <div class="price">0 € <small>free forever · GPLv3+</small></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Ideal for testing compatibility and basic receipt drafting for existing suppliers.</p>
+            <p style="color: var(--muted); font-size: 0.92rem;">Ideal for testing server compatibility and basic receipt drafting for existing suppliers.</p>
             <ul>
               <li>Native AI chat inside Dolibarr (all 5 BYOK AI providers)</li>
-              <li>Read-only search of existing thirdparties &amp; invoices</li>
-              <li>Receipt/PDF OCR → supplier invoice draft for <strong>existing</strong> suppliers</li>
-              <li>24 languages &amp; internal Dolibarr modal preview links</li>
+              <li>Read-only search of existing thirdparties, products &amp; invoices</li>
+              <li>Receipt/PDF OCR → supplier invoice draft for <strong>existing</strong> suppliers (up to 10 drafts/month)</li>
+              <li>Built-in User Guide, 24 languages &amp; in-chat modal links</li>
               <li>Community edition (no SLA support)</li>
             </ul>
           </div>
-          <!-- TODO: Replace with Dolistore Lite URL -->
+          <!-- TODO: Replace href with Dolistore Lite URL -->
           <a href="#install" class="btn btn-secondary">Download DoliMate Lite (0 €)</a>
         </div>
 
         <div class="pricing-card featured">
           <div>
-            <span class="badge badge-pro">Launch Price · One-Time Purchase</span>
+            <span class="badge badge-pro">Launch Price · v1.1.0 · One-Time Purchase</span>
             <h3>DoliMate Pro</h3>
             <div class="price">49 € <small>excl. VAT · 0 €/month</small></div>
-            <p style="color: var(--muted); font-size: 0.92rem;">Full AI accounting, invoicing, side-panel, and multi-country automation suite for businesses.</p>
+            <p style="color: var(--muted); font-size: 0.92rem;">Unlimited AI accounting, invoicing, proposals, side-panel, and multi-country automation suite.</p>
             <ul>
-              <li>Everything in DoliMate Lite (all 5 AI providers)</li>
+              <li>Everything in DoliMate Lite — with <strong>unlimited</strong> supplier invoice drafts</li>
               <li>Global floating push side-panel with live Dolibarr page context</li>
               <li>Create/update thirdparties + FI, FR, NO, UK, EU VIES &amp; global registries</li>
-              <li>AI accounting account suggestions, binding &amp; inline supplier invoice panel</li>
-              <li>Customer invoices (create, edit/delete draft lines, validate) &amp; PDF email</li>
+              <li>AI accounting suggestions, binding &amp; opt-in inline supplier invoice panel</li>
+              <li>Customer invoices &amp; proposals (create, edit/delete draft lines, validate) + PDF email</li>
               <li>Supplier invoice validation, <code>dolimate_ai</code> tracking &amp; full mobile PWA + voice</li>
             </ul>
           </div>
-          <!-- TODO: Replace with Dolistore Pro URL (and/or direct checkout URL) -->
+          <!-- TODO: Replace href with Dolistore Pro URL -->
           <a href="mailto:software@redlabgarage.fi?subject=DoliMate%20Pro%20Order" class="btn btn-primary">Buy DoliMate Pro — 49 € (Excl. VAT)</a>
         </div>
       </div>
@@ -311,17 +310,17 @@
               <td class="col-center yes">✓</td>
             </tr>
             <tr>
-              <td>Read-only lookup of existing thirdparties &amp; invoices</td>
+              <td>Read-only lookup of existing thirdparties, products &amp; invoices</td>
               <td class="col-center yes">✓</td>
               <td class="col-center yes">✓</td>
             </tr>
             <tr>
               <td>Receipt / PDF OCR → supplier invoice draft (existing suppliers)</td>
-              <td class="col-center yes">✓</td>
-              <td class="col-center yes">✓</td>
+              <td class="col-center">Up to 10 / month</td>
+              <td class="col-center yes">✓ Unlimited</td>
             </tr>
             <tr>
-              <td>24 languages &amp; in-chat Dolibarr modal pop-ups</td>
+              <td>Built-in User Guide, 24 languages &amp; in-chat Dolibarr modal pop-ups</td>
               <td class="col-center yes">✓</td>
               <td class="col-center yes">✓</td>
             </tr>
@@ -341,17 +340,17 @@
               <td class="col-center yes">✓</td>
             </tr>
             <tr>
-              <td>Customer invoices (create, edit/delete draft lines, validate)</td>
+              <td>Customer invoices &amp; proposals (create, edit/delete draft lines, validate)</td>
               <td class="col-center no">—</td>
               <td class="col-center yes">✓</td>
             </tr>
             <tr>
-              <td>Supplier invoice validation from chat</td>
+              <td>Supplier invoice validation &amp; draft line editing from chat</td>
               <td class="col-center no">—</td>
               <td class="col-center yes">✓</td>
             </tr>
             <tr>
-              <td>Direct customer invoice PDF email sending</td>
+              <td>Direct customer invoice PDF email sending (with confirmation preview)</td>
               <td class="col-center no">—</td>
               <td class="col-center yes">✓</td>
             </tr>
@@ -372,26 +371,26 @@
       <h2>Installation &amp; Seamless Upgrade (Lite → Pro)</h2>
       <p class="section-lead">
         Both editions use the exact same module directory (<code>custom/dolimate/</code>), database tables,
-        and configuration keys.
+        and configuration keys — with clean split versioning (<code>1.0.x</code> Lite / <code>1.1.x+</code> Pro) so ZIP files never collide.
       </p>
       <div class="grid-2">
         <div class="card">
           <h3>Fresh Installation</h3>
           <ol>
             <li>In Dolibarr, go to <strong>Setup → Modules/Applications → Deploy/Install external module</strong>.</li>
-            <li>Upload <code>module_dolimate_lite-1.0.0.zip</code> or <code>module_dolimate_pro-1.0.0.zip</code>.</li>
+            <li>Upload <code>module_dolimate-1.0.0.zip</code> (Lite) or <code>module_dolimate-1.1.0.zip</code> (Pro).</li>
             <li>Enable <strong>DoliMate</strong> in the module list.</li>
-            <li>Open <strong>DoliMate → Setup</strong>, pick your AI provider (Gemini, OpenAI, Claude, Mistral EU, or Custom/Ollama), paste your API key, and click <strong>Test Connection</strong>.</li>
-            <li>Assign DoliMate module permissions to your users under <strong>Users &amp; Groups</strong>.</li>
+            <li>Open <strong>DoliMate → Setup</strong>, choose your AI provider, paste your API key, click <strong>Save</strong>, then <strong>Refresh Models</strong> and <strong>Test Connection</strong>.</li>
+            <li>Grant internal users chat access under <strong>Users &amp; Groups → Permissions</strong>.</li>
           </ol>
         </div>
         <div class="card">
-          <h3>Upgrading from Lite to Pro (or Updating v1.x)</h3>
+          <h3>Upgrading from Lite (1.0.x) to Pro (1.1.x+)</h3>
           <ol>
-            <li>Do <strong>not</strong> uninstall your existing DoliMate module.</li>
+            <li>Do <strong>not</strong> uninstall your existing DoliMate Lite module.</li>
             <li>Go to <strong>Setup → Modules/Applications → Deploy/Install external module</strong>.</li>
-            <li>Upload the new ZIP and check <strong>Overwrite existing files</strong>.</li>
-            <li>Toggle the <strong>DoliMate</strong> module <strong>OFF</strong> and back <strong>ON</strong> so Pro hooks and ExtraFields register cleanly.</li>
+            <li>Upload <code>module_dolimate-1.1.0.zip</code> and check <strong>Overwrite existing files</strong>.</li>
+            <li>Open DoliMate (or toggle the module <strong>OFF</strong> and back <strong>ON</strong>) so Pro hooks and ExtraFields activate cleanly.</li>
             <li>All API keys, settings, and conversation history remain intact.</li>
           </ol>
         </div>
@@ -404,12 +403,12 @@
     <div class="container">
       <h2>Changelog</h2>
       <div class="card">
-        <h3>v1.0.0 — December 2026</h3>
+        <h3>Lite v1.0.0 &amp; Pro v1.1.0 — December 2026</h3>
         <ul>
-          <li>Initial public release of <strong>DoliMate Lite</strong> and <strong>DoliMate Pro</strong>.</li>
-          <li><strong>5 BYOK AI providers:</strong> Google Gemini, OpenAI (ChatGPT), Anthropic Claude (native Messages API), Mistral AI (EU), and Custom OpenAI-compatible endpoints (Ollama, OpenRouter, DeepSeek, Groq, Azure).</li>
-          <li><strong>Pro ERP suite:</strong> Global resizable push side-panel with live page context, multi-country company registries (FI, FR, NO, UK, EU VIES + Search Grounding), AI accounting suggestions &amp; inline supplier invoice panel, customer invoice drafting/editing/validation/PDF email, supplier invoice validation, and mobile PWA with camera compression &amp; voice input.</li>
-          <li><strong>Internationalization &amp; Updates:</strong> 24 complete language packs, dynamic currency/VAT detection, in-chat modal pop-ups with navigation buttons, and zero-telemetry update notifications.</li>
+          <li>Initial public release of <strong>DoliMate Lite (<code>v1.0.0</code>)</strong> and <strong>DoliMate Pro (<code>v1.1.0</code>)</strong> with clean split versioning and seamless overwrite upgrades.</li>
+          <li><strong>5 BYOK AI providers:</strong> Google Gemini, OpenAI (ChatGPT), Anthropic Claude (native Messages API), Mistral AI (EU), and Custom OpenAI-compatible endpoints (Ollama, OpenRouter, DeepSeek, Groq, Azure) with dynamic provider-specific Quick Start guidance.</li>
+          <li><strong>Pro ERP suite:</strong> Global resizable push side-panel with live page context, multi-country company registries (FI, FR, NO, UK, EU VIES + Search Grounding), AI accounting suggestions &amp; opt-in inline supplier invoice panel, customer invoices &amp; proposals (draft/edit/validate/PDF email), supplier invoice validation, and mobile PWA with camera compression &amp; voice input.</li>
+          <li><strong>UX, Security &amp; Compatibility:</strong> Verified on <strong>Dolibarr 22.0.3 &amp; 24.0.3 (PHP 8.5)</strong>, 24 complete language packs, built-in User Guide, in-chat modal pop-ups, and zero-telemetry update notifications.</li>
         </ul>
       </div>
     </div>
@@ -421,10 +420,10 @@
       <h2>Compatibility, Privacy &amp; Disclaimer</h2>
       <div class="grid-2">
         <div class="card">
-          <h3>Tested Environment &amp; Requirements</h3>
+          <h3>Tested Environments &amp; Requirements</h3>
           <ul>
-            <li><strong>Officially Tested On:</strong> Dolibarr <strong>22.0.3</strong> with <strong>PHP 8.5</strong>.</li>
-            <li><strong>Other Versions:</strong> Built with standard Dolibarr APIs (likely compatible with Dolibarr 20+ and PHP 8.1+, but older versions are <em>not</em> officially tested). Please install free <strong>DoliMate Lite</strong> on your server first to verify compatibility before purchasing Pro.</li>
+            <li><strong>Officially Tested On:</strong> Dolibarr <strong>22.0.3</strong> and <strong>24.0.3</strong> with <strong>PHP 8.5</strong>.</li>
+            <li><strong>Other Versions:</strong> Built with standard Dolibarr APIs (likely compatible with Dolibarr 20+ and PHP 8.1+, though older versions are <em>not</em> officially tested). Please install free <strong>DoliMate Lite</strong> on your server first to verify compatibility before purchasing Pro.</li>
             <li><strong>Requirements:</strong> PHP <code>curl</code> and <code>json</code> extensions, HTTPS recommended (required for mobile PWA &amp; microphone), and your own AI provider API key (or self-hosted OpenAI-compatible endpoint).</li>
           </ul>
         </div>
@@ -432,7 +431,7 @@
           <h3>Support &amp; Updates Policy</h3>
           <ul>
             <li><strong>One-Time Purchase:</strong> Covers the <code>v1.x</code> release series under the <strong>GPLv3+</strong> license.</li>
-            <li><strong>Email Support:</strong> Best-effort bug support for the tested environment via <a href="mailto:software@redlabgarage.fi">software@redlabgarage.fi</a> (Pro edition). Lite is provided without SLA support.</li>
+            <li><strong>Email Support:</strong> Best-effort bug support for tested environments via <a href="mailto:software@redlabgarage.fi">software@redlabgarage.fi</a> (Pro edition). Lite is provided without SLA support.</li>
             <li><strong>Future Updates:</strong> New features and compatibility with upcoming Dolibarr major versions are provided on a best-effort basis with no guaranteed schedule.</li>
           </ul>
         </div>
