@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DoliMate — Native AI Assistant for Dolibarr ERP (BYOK, Zero Monthly Fees)</title>
-  <meta name="description" content="DoliMate is a native AI assistant module for Dolibarr ERP. Scan receipts, look up company registries, suggest accounting codes, and manage invoices using Google Gemini, OpenAI, Anthropic Claude, Mistral AI (EU), or Ollama/Custom endpoints." />
+  <meta name="description" content="DoliMate is a native AI assistant module for Dolibarr ERP. Scan receipts, look up company registries, suggest accounting codes, and manage invoices using Google Gemini, OpenAI, Anthropic Claude, Mistral AI (EU), xAI (Grok), OpenRouter, or local Ollama (Experimental)." />
   <style>
     :root {
       --bg: #0f1115;
@@ -95,6 +95,10 @@
       color: var(--text); padding: 6px 12px; border-radius: 8px;
       font-size: 0.84rem; font-weight: 500;
     }
+    .provider-chip.muted-chip {
+      color: var(--muted);
+      border-style: dashed;
+    }
 
     /* Sections */
     section { padding: 56px 0; border-top: 1px solid var(--border); }
@@ -183,11 +187,11 @@
 <main>
   <!-- HERO -->
   <div class="container hero">
-    <div class="pill">Native Dolibarr ERP Module · 5 AI Providers · 24 Languages · GPLv3+</div>
+    <div class="pill">Native Dolibarr ERP Module · 7 AI Providers · 24 Languages · GPLv3+</div>
     <h1>AI Assistant &amp; Receipt Automation<br />Inside Your Own Dolibarr</h1>
     <p>
       Scan receipts from your phone, look up European company registries, suggest accounting codes,
-      and manage supplier &amp; customer invoices through natural chat — using your own API key or local LLM
+      and manage supplier &amp; customer invoices through natural chat — using your own API key
       with <strong>zero monthly SaaS fees</strong>.
     </p>
     <div class="hero-actions">
@@ -196,10 +200,12 @@
     </div>
     <div class="provider-strip">
       <span class="provider-chip">Google Gemini</span>
-      <span class="provider-chip">OpenAI (ChatGPT)</span>
+      <span class="provider-chip">OpenAI (/v1/responses)</span>
       <span class="provider-chip">Anthropic Claude</span>
       <span class="provider-chip">Mistral AI (EU)</span>
-      <span class="provider-chip">Custom / Ollama / OpenRouter</span>
+      <span class="provider-chip">xAI (Grok)</span>
+      <span class="provider-chip">OpenRouter</span>
+      <span class="provider-chip muted-chip">Ollama (Local — Experimental)</span>
     </div>
     <div class="hero-meta">
       <span>✓ Pay once, use forever (GPLv3+)</span>
@@ -215,12 +221,12 @@
       <h2>Built for Real Daily ERP Work</h2>
       <p class="section-lead">
         DoliMate runs directly inside Dolibarr using native PHP classes and each logged-in user's
-        existing Dolibarr permissions — no external middleware, no n8n, and no third-party cloud storing your company data.
+        existing Dolibarr permissions — no external middleware, no Composer dependencies, and no third-party cloud storing your company data.
       </p>
       <div class="grid-3">
         <div class="card">
           <h3>Receipt &amp; PDF OCR to Supplier Invoices</h3>
-          <p>Snap a photo on your phone or drop a PDF invoice. DoliMate extracts line items, VAT rates, totals, and optional payer notes, creating a draft supplier invoice with the original file attached.</p>
+          <p>Snap a photo on your phone or drop a PDF invoice. DoliMate extracts line items, VAT rates, totals, and optional payer notes, creating a draft supplier invoice with the original file attached (including automatic client-side PDF-to-JPEG conversion for xAI and Ollama).</p>
         </div>
         <div class="card">
           <h3>Global Side-Panel &amp; Page Awareness</h3>
@@ -228,20 +234,26 @@
         </div>
         <div class="card">
           <h3>Multi-Country Company Registries</h3>
-          <p>Native registry lookups for Finland (YTJ), France (api.gouv.fr), Norway (Brønnøysund), UK (Companies House), and EU VIES — plus global Google Search Grounding fallback for any country.</p>
+          <p>Automatic 3-step lookup across Dolibarr, 5 official registries — Finland (YTJ), France (api.gouv.fr), Norway (Brønnøysund), UK (Companies House), and EU VIES — plus public web contact fallback via built-in Google Search Grounding (Gemini) or optional free Brave Search API.</p>
         </div>
         <div class="card">
           <h3>AI Accounting &amp; Inline Binding Panel</h3>
-          <p>Reads your active Dolibarr Chart of Accounts, suggests matching expense accounts per line, binds accounts from chat or via an opt-in inline panel on supplier invoices, and respects General Ledger locks.</p>
+          <p>Country- and language-neutral search of your active Dolibarr Chart of Accounts and supplier history, suggesting matching expense accounts per line via chat or an opt-in inline panel on supplier invoices (respecting General Ledger locks).</p>
         </div>
         <div class="card">
           <h3>Customer Invoices &amp; Proposals</h3>
-          <p>Draft B2B customer invoices and commercial proposals, add/edit/delete draft lines, validate documents, and send generated PDF invoices directly to the customer's email — always with explicit confirmation.</p>
+          <p>Draft B2B customer invoices and commercial proposals, add/edit/delete draft lines, validate or reopen drafts, and send generated PDF invoices directly to the customer's email — always with explicit confirmation.</p>
         </div>
         <div class="card">
-          <h3>5 AI Providers, 24 Languages &amp; Mobile PWA</h3>
-          <p>Choose Google Gemini, OpenAI, Anthropic Claude, Mistral AI (EU), or any OpenAI-compatible endpoint (Ollama, OpenRouter, DeepSeek, Groq). Includes built-in User Guide, mobile PWA camera compression, and voice input.</p>
+          <h3>7 AI Providers, 24 Languages &amp; Mobile PWA</h3>
+          <p>Tested recommended models: <strong>Gemini 4 Helium</strong>, <strong>GPT-6 Sol</strong> (OpenAI <code>/v1/responses</code>), <strong>Claude Haiku 5.5</strong>, <strong>Mistral 5 Flash</strong>, and <strong>Grok 4.5</strong> — plus <strong>OpenRouter</strong> and <strong>Ollama (100% Local — Experimental)</strong>. Includes built-in User Guide, mobile PWA camera compression, and voice input.</p>
         </div>
+      </div>
+
+      <div class="notice">
+        <strong>Note on Ollama (100% Local — Experimental):</strong>
+        Local connection without an API key (default Base URL <code>http://localhost:11434/v1</code>) and model listing are verified.
+        Full ERP tool calling and receipt/PDF vision OCR with local models are not fully tested and require capable local hardware and a tool+vision local model.
       </div>
     </div>
   </section>
@@ -263,7 +275,7 @@
             <div class="price">0 € <small>free forever · GPLv3+</small></div>
             <p style="color: var(--muted); font-size: 0.92rem;">Ideal for testing server compatibility and basic receipt drafting for existing suppliers.</p>
             <ul>
-              <li>Native AI chat inside Dolibarr (all 5 BYOK AI providers)</li>
+              <li>Native AI chat inside Dolibarr (all 7 BYOK AI providers)</li>
               <li>Read-only search of existing thirdparties, products &amp; invoices</li>
               <li>Receipt/PDF OCR → supplier invoice draft for <strong>existing</strong> suppliers (up to 10 drafts/month)</li>
               <li>Built-in User Guide, 24 languages &amp; in-chat modal links</li>
@@ -283,7 +295,7 @@
             <ul>
               <li>Everything in DoliMate Lite — with <strong>unlimited</strong> supplier invoice drafts</li>
               <li>Global floating push side-panel with live Dolibarr page context</li>
-              <li>Create/update thirdparties + FI, FR, NO, UK, EU VIES &amp; global registries</li>
+              <li>Create/update thirdparties + FI, FR, NO, UK, EU VIES &amp; web contact search (Gemini / Brave Search API)</li>
               <li>AI accounting suggestions, binding &amp; opt-in inline supplier invoice panel</li>
               <li>Customer invoices &amp; proposals (create, edit/delete draft lines, validate) + PDF email</li>
               <li>Supplier invoice validation, <code>dolimate_ai</code> tracking &amp; full mobile PWA + voice</li>
@@ -305,7 +317,7 @@
           </thead>
           <tbody>
             <tr>
-              <td>5 AI Providers (Gemini, OpenAI, Claude, Mistral EU, Custom/Ollama)</td>
+              <td>7 AI Providers (Gemini, OpenAI, Claude, Mistral EU, xAI, OpenRouter, Ollama Exp.)</td>
               <td class="col-center yes">✓</td>
               <td class="col-center yes">✓</td>
             </tr>
@@ -330,7 +342,7 @@
               <td class="col-center yes">✓</td>
             </tr>
             <tr>
-              <td>Create/update customers &amp; suppliers + multi-country company registries</td>
+              <td>Create/update customers &amp; suppliers + 5 company registries &amp; Brave/Gemini search</td>
               <td class="col-center no">—</td>
               <td class="col-center yes">✓</td>
             </tr>
@@ -380,7 +392,7 @@
             <li>In Dolibarr, go to <strong>Setup → Modules/Applications → Deploy/Install external module</strong>.</li>
             <li>Upload <code>module_dolimate-1.0.0.zip</code> (Lite) or <code>module_dolimate-1.1.0.zip</code> (Pro).</li>
             <li>Enable <strong>DoliMate</strong> in the module list.</li>
-            <li>Open <strong>DoliMate → Setup</strong>, choose your AI provider, paste your API key, click <strong>Save</strong>, then <strong>Refresh Models</strong> and <strong>Test Connection</strong>.</li>
+            <li>Open <strong>DoliMate → Setup</strong>, choose your AI provider, paste your API key (optional for local Ollama), click <strong>Save</strong>, then <strong>Refresh Models</strong> and <strong>Test Connection</strong>.</li>
             <li>Grant internal users chat access under <strong>Users &amp; Groups → Permissions</strong>.</li>
           </ol>
         </div>
@@ -390,7 +402,7 @@
             <li>Do <strong>not</strong> uninstall your existing DoliMate Lite module.</li>
             <li>Go to <strong>Setup → Modules/Applications → Deploy/Install external module</strong>.</li>
             <li>Upload <code>module_dolimate-1.1.0.zip</code> and check <strong>Overwrite existing files</strong>.</li>
-            <li>Open DoliMate (or toggle the module <strong>OFF</strong> and back <strong>ON</strong>) so Pro hooks and ExtraFields activate cleanly.</li>
+            <li>Open DoliMate once (or toggle the module <strong>OFF</strong> and back <strong>ON</strong>) so Pro hooks and ExtraFields activate automatically.</li>
             <li>All API keys, settings, and conversation history remain intact.</li>
           </ol>
         </div>
@@ -403,12 +415,12 @@
     <div class="container">
       <h2>Changelog</h2>
       <div class="card">
-        <h3>Lite v1.0.0 &amp; Pro v1.1.0 — December 2026</h3>
+        <h3>Lite v1.0.0 &amp; Pro v1.1.0 — December 29, 2026</h3>
         <ul>
-          <li>Initial public release of <strong>DoliMate Lite (<code>v1.0.0</code>)</strong> and <strong>DoliMate Pro (<code>v1.1.0</code>)</strong> with clean split versioning and seamless overwrite upgrades.</li>
-          <li><strong>5 BYOK AI providers:</strong> Google Gemini, OpenAI (ChatGPT), Anthropic Claude (native Messages API), Mistral AI (EU), and Custom OpenAI-compatible endpoints (Ollama, OpenRouter, DeepSeek, Groq, Azure) with dynamic provider-specific Quick Start guidance.</li>
-          <li><strong>Pro ERP suite:</strong> Global resizable push side-panel with live page context, multi-country company registries (FI, FR, NO, UK, EU VIES + Search Grounding), AI accounting suggestions &amp; opt-in inline supplier invoice panel, customer invoices &amp; proposals (draft/edit/validate/PDF email), supplier invoice validation, and mobile PWA with camera compression &amp; voice input.</li>
-          <li><strong>UX, Security &amp; Compatibility:</strong> Verified on <strong>Dolibarr 22.0.3 &amp; 24.0.3 (PHP 8.5)</strong>, 24 complete language packs, built-in User Guide, in-chat modal pop-ups, and zero-telemetry update notifications.</li>
+          <li>Initial public release of <strong>DoliMate Lite (<code>v1.0.0</code>)</strong> and <strong>DoliMate Pro (<code>v1.1.0</code>)</strong> with clean split versioning and seamless overwrite upgrades with automatic Pro hook activation.</li>
+          <li><strong>7 BYOK AI providers:</strong> Google Gemini (tested: Gemini 4 Helium), OpenAI native <code>/v1/responses</code> API (tested: GPT-6 Sol), Anthropic Claude (tested: Claude Haiku 5.5), Mistral AI EU (tested: Mistral 5 Flash), xAI Grok with automatic client-side PDF-to-JPEG conversion (tested: Grok 4.5), OpenRouter, and Ollama (100% Local — Experimental).</li>
+          <li><strong>Pro ERP suite:</strong> Global resizable push side-panel with live page context, 3-step multi-country company registries (FI YTJ, FR api.gouv.fr, NO Brønnøysund, UK Companies House, EU VIES + Gemini Search Grounding / Brave Search API), country-neutral AI accounting suggestions &amp; opt-in inline supplier invoice panel, customer invoices &amp; proposals (draft/edit/validate/PDF email), supplier invoice validation, and mobile PWA with camera compression &amp; voice input.</li>
+          <li><strong>UX, Security &amp; Compatibility:</strong> Verified on <strong>Dolibarr 22.0.3 &amp; 24.0.3 (PHP 8.5)</strong>, 24 complete language packs, built-in User Guide, in-chat modal pop-ups, token-optimized prompts, and zero-telemetry update notifications.</li>
         </ul>
       </div>
     </div>
@@ -424,13 +436,13 @@
           <ul>
             <li><strong>Officially Tested On:</strong> Dolibarr <strong>22.0.3</strong> and <strong>24.0.3</strong> with <strong>PHP 8.5</strong>.</li>
             <li><strong>Other Versions:</strong> Built with standard Dolibarr APIs (likely compatible with Dolibarr 20+ and PHP 8.1+, though older versions are <em>not</em> officially tested). Please install free <strong>DoliMate Lite</strong> on your server first to verify compatibility before purchasing Pro.</li>
-            <li><strong>Requirements:</strong> PHP <code>curl</code> and <code>json</code> extensions, HTTPS recommended (required for mobile PWA &amp; microphone), and your own AI provider API key (or self-hosted OpenAI-compatible endpoint).</li>
+            <li><strong>Requirements:</strong> PHP <code>curl</code> and <code>json</code> extensions, HTTPS recommended (required for mobile PWA &amp; microphone), and your own AI provider API key (or local Ollama endpoint, experimental).</li>
           </ul>
         </div>
         <div class="card">
           <h3>Support &amp; Updates Policy</h3>
           <ul>
-            <li><strong>One-Time Purchase:</strong> Covers the <code>v1.x</code> release series under the <strong>GPLv3+</strong> license.</li>
+            <li><strong>One-Time Purchase:</strong> Covers the <code>v1.x</code> release series under the <strong>GPLv3+</strong> license (a future <code>v2.0</code> major series is a separate release).</li>
             <li><strong>Email Support:</strong> Best-effort bug support for tested environments via <a href="mailto:software@redlabgarage.fi">software@redlabgarage.fi</a> (Pro edition). Lite is provided without SLA support.</li>
             <li><strong>Future Updates:</strong> New features and compatibility with upcoming Dolibarr major versions are provided on a best-effort basis with no guaranteed schedule.</li>
           </ul>
@@ -439,7 +451,7 @@
 
       <div class="notice">
         <strong>BYOK Privacy &amp; AI Liability Disclaimer (GPLv3+):</strong>
-        DoliMate runs 100% on your own Dolibarr server using your own AI API key or local LLM.
+        DoliMate runs 100% on your own Dolibarr server using your own AI API key or local Ollama (experimental).
         <strong>Red Lab Garage Oy</strong> never processes, stores, or has access to your ERP data.
         Optional update checks only fetch a static version file from GitHub Pages with zero telemetry and can be disabled in Setup for air-gapped servers.
         This software is provided <strong>"AS IS"</strong>, without warranty of any kind. AI models can make mistakes;
